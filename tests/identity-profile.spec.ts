@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 const canonical = readFileSync(new URL("../public/profile/hang-yu.md", import.meta.url), "utf8");
 const text = (value: string) => value.replace(/\r\n/g, "\n");
 const pdf = readFileSync(new URL("../public/profile/hang-yu.pdf", import.meta.url));
+const onePagePdf = readFileSync(new URL("../public/profile/hang-yu-one-page.pdf", import.meta.url));
 const hash = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
 
 test.use({ reducedMotion: "reduce" });
@@ -25,6 +26,7 @@ test("canonical profile renders safely and native downloads match real bytes", a
   await expect(page.getByRole("link", { name: "Bilibili", exact: true })).toHaveAttribute("href", "https://space.bilibili.com/1526329479");
   for (const [name, expected, filename] of [
     ["下载 PDF", pdf, "hang-yu.pdf"],
+    ["下载一页版 PDF", onePagePdf, "hang-yu-one-page.pdf"],
     ["下载 Markdown", Buffer.from(canonical), "hang-yu.md"],
   ] as const) {
     const anchor = page.getByRole("link", { name, exact: true });
@@ -129,7 +131,9 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport();
     await page.getByRole("link", { name: "下载 PDF" }).scrollIntoViewIfNeeded();
-    for (const el of await page.locator(".profile-actions .pill").all()) {
+    const controls = page.locator(".profile-actions .pill");
+    await expect(controls).toHaveCount(4);
+    for (const el of await controls.all()) {
       const box = await el.boundingBox();
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
@@ -137,6 +141,8 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
     await page.getByRole("link", { name: "下载 PDF" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "下载一页版 PDF" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "下载 Markdown" })).toBeFocused();
     await page.keyboard.press("Tab");
