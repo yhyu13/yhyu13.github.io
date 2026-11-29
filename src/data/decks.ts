@@ -866,28 +866,6 @@ export const DECKS: Deck[] = [
       "把资源管理器那套搬进 DeepSeek Harness：框选、拖拽、文件夹嵌套、标签、回收站。101 秒原片的 13 页拆解。",
   },
   {
-    slug: "huberman-robert-greene-sublime",
-    title: "触及崇高之境 — Robert Greene × Huberman",
-    year: "2026",
-    date: "2026-11-28",
-    source: "Bilibili",
-    sourceUrl: "https://www.bilibili.com/video/BV1zbypzoEXg",
-    pdf: "/decks/huberman-robert-greene-sublime.pdf",
-    description:
-      "2 小时 10 分的对谈压成 14 页：意识是一个圈，崇高在圈外；怎么让感知重新变大，把一生过满。要点重述，不是原片翻译。",
-  },
-  {
-    slug: "huberman-ross-edgley-resilience",
-    title: "把难事做完的人，怎么给自己加油 — Huberman × Ross Edgley",
-    year: "2026",
-    date: "2026-11-28",
-    source: "Bilibili",
-    sourceUrl: "https://www.bilibili.com/video/BV1LWsp6pEj6",
-    pdf: "/decks/huberman-ross-edgley-resilience.pdf",
-    description:
-      "2 小时 36 分的对谈压成 16 页：动力不是一个开关、两个脑区、疼痛与目的，以及把身体和判断都准备好的顺序。",
-  },
-  {
     slug: "prompt-goldmine",
     title: "四万四千星之后 — 提示词仓库现在多大",
     year: "2026",
