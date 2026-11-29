@@ -104,6 +104,7 @@ export function IdentityProfile() {
       </div>
       <div className="profile-actions" aria-label="公开介绍分享">
         <a className="pill" href={PROFILE.pdf} download="hang-yu.pdf">下载 PDF</a>
+        <a className="pill" href={PROFILE.onePagePdf} download="hang-yu-one-page.pdf">下载一页版 PDF</a>
         <a className="pill" href={PROFILE.markdown} download="hang-yu.md">下载 Markdown</a>
         <button className="pill" type="button" onClick={() => void copy()} disabled={markdown === null || copying}>
           {copying ? "正在复制…" : "复制给 Agent"}
