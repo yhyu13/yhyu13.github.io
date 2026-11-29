@@ -9,7 +9,10 @@ export type ArchivePost = {
     | "stageshow-teardown"
     | "mutation-testing"
     | "ue5-lighting"
-    | "a16z-agent-architecture";
+    | "a16z-agent-architecture"
+    | "tutor-review"
+    | "ai-for-learning-notes"
+    | "skill-eval-protocol";
   title: string;
   date: string;
   authors?: string;
@@ -2258,6 +2261,226 @@ export const ARCHIVE_POSTS: ArchivePost[] = [
         </ul>
         <hr />
         <p><strong>交付说明</strong>：本次为纯只读分析，未创建/修改/删除任何文件。 所有表格类数据（TetrisBench 分数表、OSWorld 柱状图）在清洗后的 Markdown 中为图片，无法核对，故未复述。</p>
+      </>
+    ),
+  },
+  {
+    slug: "tutor-review",
+    title: "AI 如何接近人类 Tutor · 研究综述",
+    date: "2026-10-01",
+    authors: "Hang Yu",
+    tags: ["AI 教育", "Research Review"],
+    body: (
+      <>
+        <blockquote><p><strong>来源说明</strong></p><ul><li>书的第 3 章（<em>AI as a Tutor: How Can AI Tutor Me about Stuff?</em>，12 页）正文未获取，本文件不含其内容，也不重建其内容。</li><li>本文件回答的是用户真正的问题——"AI 如何接近人类 tutor"——用的是<strong>该书合著者本人 30 年的公开研究</strong> + <strong>2020-2026 的对照实验证据</strong>。</li><li>整理日期：2026-10-01</li></ul></blockquote>
+        <hr />
+        <h2>0. 核心判断（先看这个）</h2>
+        <p><strong>决定 AI 导师成败的不是"用没用 AI"，是三个设计变量：</strong></p>
+        <ol><li><strong>答不答</strong> —— 是否强制 withhold answer、要求先展示思路</li><li><strong>有没有支架</strong> —— 脚手架式提问、主动回忆，而非直接输出</li><li><strong>人在不在环里</strong> —— 是否有能看见学生做题过程的成人</li></ol>
+        <p><strong>每一项正向研究都同时具备这三条。每一项负向研究都至少缺一条。</strong></p>
+        <p>Harvard 那篇的作者原话：<em>"design quality, not the mere presence of AI, drove the results."</em></p>
+        <p><strong>更深一层：AI 正在通过"当好一个助教"逼近人类 tutor，而不是通过"当好一个老师"。</strong></p>
+        <hr />
+        <h2>1. 第 3 章的学术原型 —— 同一个作者，免费全文</h2>
+        <p>Benedict du Boulay 是《AI for Learning》的合著者，也是 AIED（Artificial Intelligence in Education）领域被引最多的学者之一（~180 篇论著，2015-2017 任 AIED 国际学会主席）。<strong>第 3 章那 12 页，是他自家长篇研究的通俗版。</strong></p>
+        <h3>1.1 Towards Systems that Care（必读，理论骨架）</h3>
+        <ul><li>出处：<em>International Journal of Artificial Intelligence in Education</em>, 2010, 20(3):197-229</li><li>被引：116 次</li><li>作者：Benedict du Boulay, Katerina Avramides, <strong>Rosemary Luckin</strong>, Erika Martínez-Mirón, Genaro Rebolledo Méndez, Amanda Carr</li><li>⭐ <strong>注意：Rosemary Luckin 就是给这本书写序言的那位。</strong></li></ul>
+        <p><strong>核心论点：传统智能教学系统一直在假设学习者"已经"具备三样东西</strong></p>
+        <blockquote><p>传统 ITS 无论以学习者为中心还是教师为中心，其设计都假定学习者"<strong>已经</strong>"能管理自己的学习、"<strong>已经</strong>"处于合适的情感状态、"<strong>已经</strong>"有动机去学。</p></blockquote>
+        <p><strong>而人类专家教师的真正目标是什么？</strong>（引 Lepper, Aspinwall, Mumme &amp; Chabay, 1990, p.219）</p>
+        <blockquote><p>"first, to <strong>sustain and enhance their students' motivation and interest in learning</strong>, and second, to <strong>maintain their pupils' feelings of self-esteem and self-efficacy, even in the face of difficult or impossible problems</strong>."</p></blockquote>
+        <p>→ <strong>AI 恰恰在这两层（动机、自我效能感）是空的。</strong> 这就是 2026 年 LLM tutor 依然没跨过去的坎。</p>
+        <p><strong>四级递进谱系</strong></p>
+        <div className="article-table-wrap"><table><thead><tr><th>层级</th><th>系统能力</th><th>状态</th></tr></thead><tbody><tr><td>认知智能 Cognitive</td><td>只管知识与技能</td><td>传统 ITS 停留在这层</td></tr><tr><td>元认知智能 Metacognitive</td><td>建模学习者对自身认知的调控</td><td></td></tr><tr><td>情感智能 Affective</td><td>建模情绪状态</td><td></td></tr><tr><td>动机智能 Motivational</td><td>动态维持/提升"想学"与"愿意付出努力"</td><td></td></tr><tr><td><strong>Systems that Care</strong></td><td>三者合一</td><td>目标态</td></tr></tbody></table></div>
+        <p><strong>设计维度</strong>：① 可用的诊断输入数据（如"学习者的面部表情提供关于其状态的线索"）② 各层级可用的战术/策略性教学动作（如"给予鼓励"）。并强调 meta-cognition / meta-affect / meta-motivation，即<strong>学习者和系统双方</strong>都要能理解、推理并调控。</p>
+        <blockquote><p>全文：https://eric.ed.gov?id=ej919913/</p></blockquote>
+        <h3>1.2 Escape from the Skinner Box（直接回答"逼近到什么程度"）</h3>
+        <ul><li>作者：Benedict du Boulay（单作者）</li><li>全文：https://www.sussex.ac.uk/Users/bend/papers/volition11.pdf</li></ul>
+        <p><strong>⭐ 这篇包含作者本人对"离人类 tutor 还有多远"的直接结论：</strong></p>
+        <blockquote><p>"ITSs and ILEs have been evaluated to give <strong>better post-test learning outcomes than a single teacher in a conventional classroom or lecture theatre, but not as good as a skilled human teacher working one-to-one.</strong>"</p></blockquote>
+        <p>（智能教学系统的后测成绩优于常规课堂/阶梯教室的一位教师，但<strong>不敌于</strong>一位能干的教师做一对一教学。）</p>
+        <p><strong>他的反批评论证：教学法有两层</strong></p>
+        <ol><li><strong>屏幕层</strong>（screen-level）：单个系统内部的 pedagogy</li><li><strong>编排层</strong>（orchestration-level）：教师在教室里如何编排这些系统</li></ol>
+        <p>两层加起来，能打开远比批评者所称的"斯金纳箱"宽得多的教学法空间。</p>
+        <p><strong>他的实践结论：</strong></p>
+        <blockquote><p>"The best results are obtained by involving and <strong>training teachers in the effective orchestration</strong> of the ITSs and ILEs in their classroom." "ITSs and ILEs can now perform as <strong>effective classroom assistants</strong>."</p></blockquote>
+        <p>→ <strong>"有效的课堂助手"，不是"有效的老师"。这句话基本就是这本书第 1 章立场的学术版。</strong></p>
+        <h3>1.3 案例：Wayang Outpost / MATHia</h3>
+        <ul><li>论文：https://scholar.google.com/ (Benedict du Boulay, <em>Intelligent Tutoring Systems That Adapt to Learner Motivation</em>)</li></ul>
+        <p>K-12 数学导师系统，特点：</p>
+        <ul><li><strong>维果茨基最近发展区</strong>：调整任务难度，把学习者保持在 ZPD 内</li><li><strong>八种通用学习者行为</strong>建模（如"高掌握低努力" / "低掌握高努力"），由登录的答题数、提示使用、耗时推导</li><li><strong>Dweck 成长型思维</strong>：针对学习者对"学习是什么"的信念做认知决策 + 情感/元认知反馈</li><li><strong>开放式学生模型</strong>（open learner model）：学习者可以查自己取得了什么进展 + 后续建议</li><li><strong>自我调节脚手架</strong>：生成个性化图表与建议，如"仔细读题。如果题目确实太难，就去要一个提示。"</li><li><strong>把 tutor 定位为"有帮助的队友"</strong>，让学习者认为向更强的人求助是学习新技能的自然组成部分</li><li><strong>情感支持</strong>：后期版本可从行为推断情绪，引入共情的"学习伙伴"agent</li></ul>
+        <hr />
+        <h2>2. 2020-2026 实证：AI 导师到底逼近了人类多少</h2>
+        <p>⚠️ <strong>这一节的结论是有争议的。两派都列，不做调和。</strong></p>
+        <h3>2.1 正方：设计良好的 AI tutor</h3>
+        <h4>① Kestin et al. 2025 — 哈佛物理</h4>
+        <div className="article-table-wrap"><table><thead><tr><th>项</th><th>数据</th></tr></thead><tbody><tr><td>样本</td><td>194 名本科物理学生，<strong>交叉试验</strong>（每人同时经历 AI 导师课与传统课）</td></tr><tr><td>AI 组后测中位数</td><td><strong>4.5 / 5</strong></td></tr><tr><td>主动学习课堂组</td><td><strong>3.6 / 5</strong></td></tr><tr><td>效应量</td><td><strong>0.73 – 1.3 个标准差</strong></td></tr><tr><td>完成时间</td><td>AI 组 70% 的人在 1 小时内完成（课堂组需 60 分钟）</td></tr><tr><td>投入度自评</td><td>AI 组 <strong>4.1</strong> vs 课堂组 <strong>3.6</strong>（5 分制）</td></tr></tbody></table></div>
+        <p><strong>关键：这不是通用 chatbot。</strong> 它是通过针对性的 prompt engineering 构建的，锚定在与课堂课相同的教学法最佳实践上——<strong>脚手架式提问 + 主动回忆</strong>。</p>
+        <p>⚠️ <strong>期刊存疑</strong>：多数来源报 <em>Scientific Reports</em>，一处报 <em>Science</em>。引用前请核实。</p>
+        <p><strong>局限</strong>（报道方自述）：仅限中阶认知技能、物理单科、单一精英高校、两周周期。能否外推到低龄/其他学科/更长时间<strong>未经验证</strong>。</p>
+        <h4>② Tutor CoPilot（Stanford HAI）</h4>
+        <ul><li>700+ 人类导师、1,000+ 学生</li><li><strong>人类导师 + AI 实时建议</strong> → 主题掌握度 <strong>+4 个百分点</strong></li><li><strong>经验最少的导师 → +9 个百分点</strong></li><li><strong>使用 AI 的导师更可能让学生解释自己的思路：+10 个百分点</strong>（高影响力教学法）</li><li>机制：AI 把专家教学策略在实时中<strong>浮到</strong>导师眼前，不是替导师教</li></ul>
+        <blockquote><p>⭐ <strong>这是最反直觉也最重要的一条：AI 提升最大的恰恰是"最弱的导师"。</strong> 解读：AI 的价值不在替代好老师，在把差老师拉到中位线。</p></blockquote>
+        <h4>③ Eedi LearnLM（英国，165 名学生）</h4>
+        <ul><li>AI 生成回复 → <strong>人类导师审核后</strong>才发给学生</li><li>纠错效果与人类导师<strong>持平</strong></li><li>在<strong>后续更难主题</strong>上：<strong>66% 成功率 vs 纯人类导师 54%</strong></li><li>关键：<strong>人在环里</strong>（human-approved）</li></ul>
+        <h4>④ StudentBench（arXiv 2609.28470, 2026-09-23）</h4>
+        <ul><li>2,383 名成人参与者，13 个 LLM 导师</li><li>GRE 量题 + 文字题，前测 → 1 小时辅导 → 后测</li><li><strong>AI 导师与专家人类导师统计等效</strong>：±0.25 SD 界内（p = .015）；±0.20 SD 界内（p = .023）</li><li><strong>7 个 GRE 域中 5 个</strong>，最佳 AI 超过人类导师平均</li><li>⚠️ <strong>但人类在全部 3 个文字（Verbal）域保持优势</strong></li><li><strong>成本</strong>：最便宜的 AI（Gemma 4 31B）$0.0052 / 每百分点提分 vs 人类 $4.81 → <strong>918 倍差距</strong></li><li>量化领域内，AI 回复更快 → 更多消息 → 更多正确练习 → 更大学习增益（全部 p &lt; .002）</li></ul>
+        <p><strong>⚠️ 论文自陈的边界（很重要，别过度引用）：</strong></p>
+        <blockquote><p>结论限于"GRE 备考 + 1 小时辅导"，<strong>不推广到一般辅导</strong>。第二项研究中，人类导师在<strong>评分质量</strong>上仍占优。</p></blockquote>
+        <p>📌 <strong>对你直接相关</strong>：这是一项<strong>成人备考</strong>的实测——和你"在职、碎片时间、目标提分"的处境最接近的一项。它给出的结论是：<strong>AI 导师在"标准化考试的技能型内容"上等效，在"语言/表达类内容"上不如人。</strong></p>
+        <h3>2.2 反方：无护栏的 AI tutor</h3>
+        <h4>⭐ Bastani et al. 2025, PNAS —— 全场最该记住的一篇</h4>
+        <p><strong>《Generative AI without guardrails can harm learning: evidence from high school mathematics》</strong> DOI: 10.1073/pnas.2422633122 ｜ 样本 ~1,000 名土耳其高中生 ｜ 三臂随机试验</p>
+        <div className="article-table-wrap"><table><thead><tr><th>组</th><th>练习阶段成绩</th><th><strong>撤掉 AI 后的考试</strong></th></tr></thead><tbody><tr><td>对照组（无 AI）</td><td>基线</td><td>基线</td></tr><tr><td><strong>GPT Base</strong>（无限访问，无护栏）</td><td><strong>+48%</strong></td><td><strong>−17%</strong>（比从没用过 AI 的人还差）</td></tr><tr><td><strong>GPT Tutor</strong>（有护栏：只给提示，不给答案）</td><td><strong>+127%</strong></td><td><strong>≈ 对照</strong>（伤害被抹平，但也没留下收益）</td></tr></tbody></table></div>
+        <p><strong>作者结论：</strong></p>
+        <blockquote><p>没有护栏时，学生把 GPT-4 当<strong>拐杖</strong>，绕过了 "productive struggle"（有产出的挣扎）——而耐久理解恰恰是在挣扎中建成的。</p></blockquote>
+        <blockquote><p>📌 <strong>这张表就是整件事的答案：唯一的设计差异（答不答），把 −17% 变成 +127%。</strong> 📌 另一个容易被忽略的读法：<strong>GPT Tutor 组在考试上"打平"而非"领先"</strong> —— 有护栏 = 不受伤，但护栏本身不产生留存收益。留存收益需要别的机制。</p></blockquote>
+        <p><strong>⚠️ K-12 场景尤其重要</strong>：学生元认知技能仍在发展中，自我调控 AI 使用的能力更弱。</p>
+        <h4>LeTendre（Penn State），<em>The Conversation</em>, 2026-07-13</h4>
+        <p>立场：<strong>已发表证据尚未证明 AI 导师在学习成效上超过有经验的教师。</strong></p>
+        <p>他的论证结构：</p>
+        <ol><li>实验室 demo 看起来很惊艳；<strong>真实课堂试验（有作息、有脏数据、有差异极大的学生需求）效果没那么戏剧性</strong></li><li>很多工具擅长表层反馈和练习生成；<strong>在与训练有素的教师所带的优质班级对比时，很少能显示持续增益</strong></li><li>参照系很高：<strong>人类一对一辅导是教育领域最有效的干预之一</strong>（EEF meta 分析）。任何"chatbot 能稳定匹敌"的说法都该经得起很高的证据标准</li><li>举证责任在<strong>销售或强制推行软件的一方</strong></li><li>政策应假定增益不均，<strong>教师保持在环内</strong></li></ol>
+        <p><strong>同周对位观点：</strong></p>
+        <ul><li>Lacheheb（2026-07-20）：大学应停止" policing AI in the classroom"，转向教它，ethics 内建</li><li>DeJager（2026-07-10）：作弊担心是表层，深层问题是"AI 在场时学生到底学没学到东西"</li><li>共同线索：把资源从<strong>检测与惩罚</strong>转向<strong>教学、评估重设计、教师支持</strong></li></ul>
+        <h3>2.3 ⚠️ 不建议采信的说法</h3>
+        <p>网上存在大量"AI 导师已超越人类教师"的宣称。我找到一版声称"49 项对照实验 meta 分析确认 AI 导师优于传统教学，Springer 出版"的报道。</p>
+        <p><strong>我不采信，也不建议你引用。</strong> 理由：</p>
+        <ol><li>来源为内容农场/SEO 站，无一手论文链接</li><li>该结论与 Bastani (PNAS)、LeTendre 直接冲突</li><li>与 StudentBench 作者的<strong>自我限定</strong>冲突（他们自己都说"限 GRE 一小时辅导，不推广到一般辅导"）</li><li>忽略了"超越<strong>课堂</strong>教学"和"超越<strong>人类 1:1 导师</strong>"是完全不同的两个命题——多数宣称在偷换</li></ol>
+        <p><strong>这两件事在 2026 年 10 月仍未定论。</strong> 上面对峙本身比任何单边结论都更有信息量。</p>
+        <hr />
+        <h2>3. AI 导师的能力边界（综合）</h2>
+        <h3>AI 明确更强的地方</h3>
+        <div className="article-table-wrap"><table><thead><tr><th>维度</th><th>依据</th></tr></thead><tbody><tr><td><strong>程序性 / 技能型内容</strong></td><td>GRE 量题 5/7 域超人类（StudentBench）；代数/统计等边界清晰领域，pre-LLM ITS meta 分析就已达到人类水平 → <strong>天花板是真实的，只要内容范围够紧</strong></td></tr><tr><td><strong>成本</strong></td><td>918 倍量级差距（StudentBench）</td></tr><tr><td><strong>可得性</strong></td><td>24/7、无限耐心</td></tr><tr><td><strong>规模化个性化</strong></td><td>步骤级反馈、自适应难度、即时练习生成</td></tr><tr><td><strong>无障碍</strong></td><td>文本转语音、阅读辅助、认知镜像（见下）</td></tr></tbody></table></div>
+        <h3>AI 明确更弱的地方</h3>
+        <div className="article-table-wrap"><table><thead><tr><th>维度</th><th>依据</th></tr></thead><tbody><tr><td><strong>深度概念理解</strong></td><td>真正的原创论证、物理概念 impasse 突破上人类明显更强</td></tr><tr><td><strong>动机与情感支持</strong></td><td>du Boulay 2010 指出这正是 AI 的结构性空白；2026 综述仍指 AI 无法像有经验的教师那样读出细微的挫败/焦虑信号</td></tr><tr><td><strong>开放式任务</strong></td><td>写作、批判性思维、创造性问题求解难以自动评价和支架化</td></tr><tr><td><strong>元认知发展</strong></td><td>帮学生理解"自己怎么学"（学习策略、自我监控、目标设定），人类导师仍显著更强</td></tr><tr><td><strong>文字/语言域</strong></td><td>StudentBench 中人类在 3/3 Verbal 域保持优势</td></tr><tr><td><strong>文化与情境理解</strong></td><td>聚合数据训练的系统会漏掉个体学习者背景、语言语境、文化指涉的细节</td></tr><tr><td><strong>复杂判断</strong></td><td>需要从根本上重构学习路径（而非增量引导）时，当前的教学判断力不够</td></tr></tbody></table></div>
+        <h3>一个值得单独提的机制：认知镜像 / Protégé Effect</h3>
+        <blockquote><p>与其把 AI 当给出完美答案的神谕，不如<strong>反转关系</strong>：<strong>学习者教 AI</strong>，而 AI 回应质量反过来反映学习者解释的质量。 教学行为强制你组织并外化理解（Protégé Effect）。 Meta 分析发现 AI 干预在<strong>元认知调节</strong>维度增益尤其明显——帮学生规划学习、追踪进展、评估自己的理解。</p></blockquote>
+        <p><strong>"AI as a Learner"角色（第 2 章）真正的价值在这里。</strong> 费曼技巧的 AI 化。</p>
+        <hr />
+        <h2>4. 落到你身上（在职考研 + AI 工程）</h2>
+        <h3>4.1 对考研：护栏 = 唯一的变量</h3>
+        <p>Bastani 那张表就是你的风险画像。</p>
+        <ul><li>你在用 AI 辅助备考 199 管综 + 英语二 → <strong>默认就是 GPT Base 组</strong></li><li>练习阶段 +48% 的分数提升是<strong>真的</strong>，但它会骗你</li><li>真正的问题在 12.20：<strong>撤掉 AI 的考试</strong></li></ul>
+        <p><strong>三条可直接落地的护栏：</strong></p>
+        <ol><li><strong>强制 withhold</strong>：任何题目，我先出思路再看 AI。AI 只能给提示、只能追问、不能给答案</li><li><strong>要求展示过程</strong>：AI 的回答必须先复述我的解题步骤让我确认，再评价（这正是 Kestin 论文里的 prompt engineering 做法）</li><li><strong>周期性无 AI 测</strong>：每周末留一段模考时间<strong>完全不碰 AI</strong>，测的是留存不是练习分。你现有的模考机制正好可以做这件事——<strong>这是你已经在做的对的事</strong></li></ol>
+        <h3>4.2 对备考方法论：元认知才是稀缺能力</h3>
+        <p>du Boulay 的核心诊断放在你身上非常贴：</p>
+        <blockquote><p>传统系统假设学习者"<strong>已经</strong>"能管理自己的学习。</p></blockquote>
+        <p><strong>在职备考的默认状态恰恰相反——工作日 2.25h 的预算被排满，反复仪式失效，靠的是外部机制维持。</strong> 所以"AI 当 tutor"对你的边际价值，<strong>远低于"AI 当 moderator"</strong>：</p>
+        <div className="article-table-wrap"><table><thead><tr><th>角色</th><th>对你的价值</th></tr></thead><tbody><tr><td>AI as Tutor（给我讲题）</td><td>⚠️ 中等，且带 GPT Base 风险</td></tr><tr><td>AI as Learner（我教它，讲不清就说明我没懂）</td><td>✅ 高，零风险，纯元认知</td></tr><tr><td><strong>AI as Moderator（盯我的进度、指出我连续 N 天没入库）</strong></td><td>✅✅ 最高——<strong>制造摩擦</strong>，而学习发生在摩擦里</td></tr></tbody></table></div>
+        <h3>4.3 对 day-job：Tutor CoPilot 是你工作形态的原型</h3>
+        <p>你做的事（RAG + Mac Game Harness + 给 LLM 喂 UE 特性）在结构上就是 <strong>Tutor CoPilot</strong>：</p>
+        <ul><li>Tutor CoPilot：<strong>人类导师 + AI 实时建议 → 最弱导师 +9pp</strong></li><li>你的工作：<strong>LLM + 领域 harness（22-60 工具的真实 IO 约束）→ 让 LLM 在真实 UE 语义上不胡说</strong></li></ul>
+        <p>差别只在谁是"那个弱导师"。</p>
+        <p><strong>而这里有个反直觉的推论：Tutor CoPilot 的价值恰恰在"人不强"的时候最大。</strong> 那你的 harness 设计应该优先优化"给中等水平的 agent 兜底"，而不是"让最强的 agent 更快"。这跟"给最强模型做 harness 就够了"的直觉是反的——<strong>如果模型本身很强，harness 的边际价值下降；如果模型会幻觉，harness 就是唯一的东西。</strong></p>
+        <h3>4.4 三条可复用的护栏模板</h3>
+        <p>如果要给你自己或团队做一个"AI 导师"配置，最低配三条：</p>
+        <ol><li><strong>Withhold + Hint ladder</strong>（GPT Tutor 的做法）：不给答案，按"提示 1 → 提示 2 → 只给方向 → 最后才给答案"逐级下降，且记录最终答对时用到了第几级</li><li><strong>Adult in the loop</strong>：AI 的每一次输出有一个能看见学生过程的成人在环（Eedi LearnLM 的模式）</li><li><strong>无 AI 留存测试</strong>：定期撤掉 AI 测独立表现，只看留存不看练习分</li></ol>
+        <hr />
+        <h2>5. 完整来源</h2>
+        <p><strong>作者自家长篇研究（免费全文）</strong></p>
+        <ul><li>Towards Systems that Care（IJAIED 2010, 20(3):197-229，被引 116） — https://eric.ed.gov?id=ej919913/</li><li>Escape from the Skinner Box（du Boulay 单作者） — https://www.sussex.ac.uk/Users/bend/papers/volition11.pdf</li><li>Motivationally Intelligent Educational Systems: Three Questions — https://www.sussex.ac.uk/Users/bend/papers/istanbul08.pdf</li><li>Intelligent Tutoring Systems That Adapt to Learner Motivation（Wayang Outpost / MATHia 案例）— Google Scholar 可查</li></ul>
+        <p><strong>实证研究</strong></p>
+        <ul><li>Bastani et al. 2025, PNAS, <em>Generative AI without guardrails can harm learning</em> — DOI 10.1073/pnas.2422633122</li><li>Kestin et al. 2025, AI tutoring vs in-class active learning（哈佛物理，194 人）— ⚠️ 期刊待核</li><li>Tutor CoPilot, Stanford HAI（700+ 导师 / 1000+ 学生）— https://hai.stanford.edu/</li><li>StudentBench, arXiv 2609.28470（2026-09-23）— https://arxiv.org/abs/2609.28470 ｜ 平台 https://studentbench.org</li><li>Eedi LearnLM 试点报道（英国 165 人，66% vs 54%）</li><li>LeTendre, <em>The Conversation</em>, 2026-07-13（反方综述）</li><li>人类 1:1 辅导的基线效应量：EEF meta 分析；"2 sigma" 参照 Bloom 1984（⚠️ 2 sigma 极少被复现，应视作上界而非典型值）</li></ul>
+        <p><strong>⚠️ 检索过程中遇到但判定为低可信、未采信的内容源</strong></p>
+        <ul><li>neural-digest.com（"AI 导师超越人类教师" / "49 项实验 meta 分析"）</li><li>skycrumbs.com / theaitable.org / schoollyai.com / sproutlessons.com / cerebratech.ai → 这些站点<strong>引用的一手文献是有效的</strong>（本文件已回溯到原始出处），但<strong>其自撰的对比表、未标注出处的数字、"2 sigma 已达成"之类表述不予采信</strong>。</li></ul>
+      </>
+    ),
+  },
+  {
+    slug: "ai-for-learning-notes",
+    title: "《AI for Learning》总结",
+    date: "2026-10-01",
+    authors: "Hang Yu",
+    tags: ["AI 教育", "Reading Notes"],
+    body: (
+      <>
+        <blockquote><p><strong>本笔记不含盗版全文，也不基于盗版全文。</strong> 依据：CRC Press / Taylor &amp; Francis 官方书目页 + 官方章节目录（含每章页数）、两位作者本人撰写的公开长文、Carmel Kent 在 Open University 的同主题演讲摘要、T&amp;F 官方博客 2025 年引用本书的文章、两位专业书评人公开书评。 生成日期：2026-10-01</p></blockquote>
+        <hr />
+        <h2>0. 书目信息</h2>
+        <div className="article-table-wrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>书名</td><td><strong>AI for Learning</strong></td></tr><tr><td>作者</td><td><strong>Carmel Kent</strong>（EDUCATE 教育数据科学负责人，前 UCL 高级研究员）<br /><strong>Benedict du Boulay</strong>（Sussex 大学 AI 荣休教授，UCL 访问教授）</td></tr><tr><td>出版</td><td>CRC Press（Taylor &amp; Francis 集团），"AI for Everything" 丛书</td></tr><tr><td>时间</td><td>2022 年 1 月 27–28 日</td></tr><tr><td>篇幅</td><td>纸质 104 页 / 电子版 132 页，18 张黑白线稿插图</td></tr><tr><td>ISBN</td><td>9781032039213（平装）/ 9781003194545（电子版）/ 9781032047553（Kogan 地区版）</td></tr><tr><td>DOI</td><td><code>10.1201/9781003194545</code></td></tr><tr><td>序言</td><td><strong>Rose Luckin</strong> —《The Power of Learning, The Power of AI》</td></tr></tbody></table></div>
+        <p>⚠️ 同名书容易混淆，识别锚点：作者是 Carmel Kent + Benedict du Boulay，CRC Press 封面是电路板纹理排成 "AI" 两个字母。</p>
+        <hr />
+        <h2>1. 一句话定位</h2>
+        <p><strong>不是给算法工程师看的技术书，是给所有要教、学、管"学习"这件事的人看的实践书。</strong></p>
+        <p>作者原话：这是"据我所知第一本关于 AI 如何用于学习的通论性著作"。目标读者是教师、培训师、讲师、在线教育管理与政策制定者，以及"纯粹好奇的人"。</p>
+        <hr />
+        <h2>2. 核心命题：can / should 双轨</h2>
+        <p>出版社官方摘要把全书立场拆成两半，这个拆分是理解全书的钥匙：</p>
+        <ul><li><strong>"能"（can）</strong> —— 绑定<strong>技术发展的现状</strong>。AI 现在能做什么，是会过期的。</li><li><strong>"应"（should）</strong> —— 绑定<strong>伦理立场</strong>：承认人机能力互补，以及"做好事、不伤害、增加正义、维护公平"这四个目标。<strong>这一半不会过期。</strong></li></ul>
+        <p>所以这本书真正的产品是后半句。工具会过时，判断标准不会。</p>
+        <hr />
+        <h2>3. 全书结构（官方目录 + 每章页数）</h2>
+        <div className="article-table-wrap"><table><thead><tr><th>章</th><th>页数</th><th>标题</th><th>权重</th></tr></thead><tbody><tr><td>序言</td><td>—</td><td>The Power of Learning, The Power of AI（Rose Luckin）</td><td></td></tr><tr><td>引言</td><td>—</td><td>What Is All This about AI in Education?</td><td></td></tr><tr><td><strong>1</strong></td><td><strong>26</strong></td><td>How Do I Tell the Difference between Good AI and Bad? / Or – About Our Five-Step Evaluation of Cake Mixes</td><td><strong>正文 1/5</strong></td></tr><tr><td>2</td><td>16</td><td>AI as a Learner — How Can AI Help Me Learn Things That I Did Not Understand Before?</td><td></td></tr><tr><td>3</td><td>12</td><td>AI as a Tutor — How Can AI Tutor Me about Stuff?</td><td></td></tr><tr><td>4</td><td>19</td><td>AI as a Classroom Moderator — How Can AI Give Me Eyes in the Back of My Head?</td><td></td></tr><tr><td>5</td><td>15</td><td>Conclusion — So, Are We Friends Now?</td><td></td></tr><tr><td>附录</td><td>—</td><td>Glossary / Index</td><td></td></tr></tbody></table></div>
+        <p><strong>关键观察：第 1 章（怎么判断好坏）占 26 页，是第 3 章（AI 当导师）的两倍多。</strong> 这本书的重心不在"AI 能做什么"，在"怎么判断该不该用"。这决定了它到 2026 年仍然值得读。</p>
+        <hr />
+        <h2>4. 关键概念</h2>
+        <h3>4.1 AI 是"白痴天才"（Idiot Savant）</h3>
+        <p>作者原话：AI 是 IDIOT SAVANT —— 相比人类 "profoundly stupid"（对真实教学而言），但在特定任务上 "profoundly smart"。</p>
+        <ul><li>定性："<strong>competence without comprehension</strong>"（有能力、无理解）</li><li>作者的评价很克制：这种"无能的理解力"虽然听起来很糟，但"competence gets us a long way"</li><li>由此推出全书第一立场：<strong>AI 不是教师的替代品，是教师的助力</strong>。作者明确说"机器人教师是偏题的，就像在自动驾驶汽车里搞机器人司机"</li><li>教师与 AI 的关系是<strong>辩证</strong>的：终局是"综合"（synthesis）而非"取代"，AI 的收益实现之后教学效能反而上升</li></ul>
+        <h3>4.2 AI 是新的 UI</h3>
+        <ul><li>AI 已经<strong>隐形中介</strong>了几乎所有在线内容：Google、Google Scholar、YouTube、Facebook、Twitter、Instagram、TikTok、Amazon、Netflix 的排序全是它在决定。作者原话："它在各处，只是大体上看不见"</li><li><strong>语音接口对学习特别重要，理由很实在</strong>：现实教学本质上是用声音传递的</li><li><strong>聊天机器人 = 苏格拉底方法的技术回归</strong>。作者把 chatbot 称为"the return of the Socratic method"，并在参与度、支持和学习效果上看到真实成功案例</li></ul>
+        <h3>4.3 三种支持角色（全书骨架）</h3>
+        <div className="article-table-wrap"><table><thead><tr><th>角色</th><th>干什么</th><th>主要风险</th></tr></thead><tbody><tr><td><strong>AI as a Learner</strong></td><td>帮学习者处理"自己都没搞懂的东西"——诊断卡点、补盲区</td><td>学习者把"我不懂"这件事本身外包给 AI，诊断变成自我安慰</td></tr><tr><td><strong>AI as a Tutor</strong></td><td>直接教学：解释概念、生成练习、纠错、适应性反馈</td><td><strong>说得自信但答案是错的</strong>；替学生完成"挣扎"这个学习动作</td></tr><tr><td><strong>AI as a Classroom Moderator</strong></td><td>给教师"后脑勺上的眼睛"——实时看见全班谁卡住了、谁掉队</td><td>监控越界、隐私侵犯、剥夺教师能动性、算法歧视</td></tr></tbody></table></div>
+        <h3>4.4 "人机 transactive collaboration"（人机互惠协作）</h3>
+        <p>作者对"把 AI 当教学助手"的定义原文：应该是 <strong>"human-AI transactive collaboration, each with their own clear roles"</strong>（人机互惠协作，各自有清晰的角色分工）。</p>
+        <p>注意 "clear roles" —— 这跟"AI 帮帮我"是两种东西。角色不清晰，就会退化成代劳。</p>
+        <h3>4.5 AI 生成内容 → 冲击传统选择题</h3>
+        <p>作者举的具体例子：</p>
+        <ul><li><strong>WildFire 类工具</strong>：几分钟（而非几个月）生成在线内容，用 AI 做<strong>语义理解答案</strong>，从而摆脱传统 MCQ —— 且保持高留存学习效果</li><li><strong>视频是"流星"式媒介</strong>：看完留下一条遗忘的轨迹就走了。AI 增强视频可以往间隔重复、交错练习方向改</li><li><strong>GPT-3 时代</strong>：产出内容在测试中与人类输出难以区分 → "AI 的能力远超很多人的想象"</li><li><strong>自适应学习平台</strong>已能规模化个性化，甚至"交付整个学位"</li></ul>
+        <h3>4.6 数据 → 学习型组织</h3>
+        <p>AI 产生数据，价值不只在于改进 AI 系统本身，还在于<strong>改进教师和学习者</strong>——用数据驱动组织成为真正的"learning organisation"。</p>
+        <hr />
+        <h2>5. 第 1 章：五步评估法（全书最实用部分）</h2>
+        <p>Carmel Kent 在 Open University 有一场同主题演讲《AI for learning: can we sort the good from the bad?》，摘要给出了这一章要解决的确切问题：</p>
+        <blockquote><p>AI 用于教育的历史是<strong>高度冲突</strong>的： - 负面：算法歧视弱势学生、决策不可问责、系统剥夺教师能动性、学生隐私被侵犯 - 正面：AI 减轻教师负担、让评估更具包容性、让体验更个性化  <strong>那么，任何一个利益相关者（学生 / 教师 / 系统设计者），怎么批判性地评估并设计一个 AI 教育技术产品？</strong></p></blockquote>
+        <p>这就是"<strong>蛋糕预拌粉五步评估法</strong>"要回答的问题——用"你会不会挑一盒蛋糕预拌粉"这个日常类比，把"好 AI / 坏 AI"这个抽象判断降维成人人能懂的东西。</p>
+        <blockquote><p>⚠️ <strong>说明</strong>：五个步骤的具体内容在公开渠道没有完整披露，属于书内正文。我没有读到，因此不编造。 如果你需要这五步，最省事的办法是买 104 页的纸书（见第 8 节），或者用 DOI 在有 T&amp;F 订阅的图书馆借电子版——104 页，大概两小时读完。</p></blockquote>
+        <hr />
+        <h2>6. 两条公开书评</h2>
+        <ul><li><strong>Chad Edwards（Western Michigan University）</strong>：这本书处理了 AI 将如何影响教育语境中教与学的重要问题。<strong>各类教育工作者、教育政策制定者都能用</strong>。他会直接拿它当"AI 与教学传播学"研究生课的教材。</li><li><strong>W. Lewis Johnson（Alelo 联合创始人）</strong>：这本书非常及时且有明确需求。AI 有巨大潜力促进学习、赋能教学，<strong>但如果学习者、教师、家长不理解它，这个潜力就会落空</strong>。它把复杂技术讲给普通人听的示范性极强，<strong>而且没有为了通俗而降低标准</strong>（"without dumbing it down"）。</li></ul>
+        <p>两位书评人指向同一件事：<strong>这本书的读者假设是"非技术背景的教育工作者"</strong>，价值在于降低理解门槛。</p>
+        <hr />
+        <h2>7. ⚠️ 时效性评估（必读）</h2>
+        <p>这是本笔记最需要说清楚的部分。</p>
+        <div className="article-table-wrap"><table><thead><tr><th>维度</th><th>判断</th></tr></thead><tbody><tr><td><strong>写作素材截止</strong></td><td>约 2020 年（GSE-3 / GPT-3 时代）</td></tr><tr><td><strong>LLM / ChatGPT / Copilot</strong></td><td><strong>基本没有</strong>。ChatGPT 2022 年 11 月才发布，本书 2022 年 1 月已定稿</td></tr><tr><td><strong>框架寿命</strong></td><td>活得比工具久。T&amp;F 官方博客 2025 年的文章仍在引用本书，并指出 <strong>AI 教学与导师系统从 1970 年代就存在</strong>（如 SCHOLAR、INTELLIGENT TUTOR），把 ChatGPT 时代的用法直接接在本书框架上</td></tr><tr><td><strong>2026 年实证新知（不在书里）</strong></td><td>① 计算机导师 meta 分析显示显著增益；② 物理 RCT 显示"用时更短、学得更多"；③ <strong>无限制用 GPT 会提升练习表现，但撤除 AI 后独立测试明显下降</strong>；④ 若把 AI 设计成"提示/追问/诊断"并要求学生先呈现解题过程，则成为认知鹰架，有效提升独立学习；⑤ OECD《数字教育展望 2026》：生成式 AI 可能提升作业成果，但未必促成真正的学习；⑥ 斯坦福 K-12 系统综述（2026）</td></tr></tbody></table></div>
+        <p><strong>结论：框架读，案例别信。</strong></p>
+        <p>这本书讲的是"AI 已经在你身边 invisibly 了"——2026 年读起来像常识；但它给的判断工具仍然锋利。<strong>它没告诉你的是：什么情况下 AI 会反过来削弱独立能力。</strong> 上面第 ③ 条（撤除 AI 后独立测试下降）是这本书出版时尚未成为共识的证据，而它恰恰是对"在职备考 + 用 AI 辅助"场景最重要的一条警告。</p>
+        <hr />
+        <h2>8. 合法获取途径</h2>
+        <div className="article-table-wrap"><table><thead><tr><th>途径</th><th>说明</th></tr></thead><tbody><tr><td><strong>纸书（最推荐）</strong></td><td>104 页平装，CRC Press / Routledge 官方发行。极薄，两小时读完。这本书的性价比在于"薄"</td></tr><tr><td><strong>电子版</strong></td><td>Taylor &amp; Francis Online，DOI <code>10.1201/9781003194545</code>，需机构订阅</td></tr><tr><td><strong>图书馆</strong></td><td>任何订阅了 T&amp;F 的高校/机构图书馆都能立刻拿到</td></tr><tr><td><strong>Google Books 预览</strong></td><td>通常可读部分章节</td></tr><tr><td><strong>作者公开长文（免费）</strong></td><td>两位作者自己写过一篇很长的公开文章逐段讲这本书的想法：<a href="https://sekolahbelogger.blogspot.com/2020/09/ai-for-learning-so-what-is-book-about.html">AI for Learning. So what is the book about?</a> —— <strong>先读这个，够你判断要不要买书</strong></td></tr></tbody></table></div>
+        <hr />
+        <h2>9. 可迁移到"在职备考 + AI 工程"的三个点</h2>
+        <ol><li><strong>"competence without comprehension" 正是你 day-job 在补的那一层。</strong> RAG + Mac Game Harness 的本质，就是把 LLM 已经有 competence 的部分（生成、总结、模式识别）接到它没有 comprehension 的地方（真实的 UE 渲染/物理/动画语义）。这本书给这个直觉提供了学术上的说法。</li><li><strong>三角色框架可以直接改造成个人学习协议。</strong> - AI as Tutor → 讲题 - <strong>AI as Learner → 你反过来教它</strong>（费曼技巧：讲不清就说明没懂） - <strong>AI as Moderator → 帮你盯着"谁卡住了"</strong>，对标你已经在做的"答案速记条"机制</li><li><strong>最重要的警告：AI 当 tutor 时"错了还说得特别自信"。</strong> 这直接对应"重复仪式失效 ≥ 3 次"那类问题——<strong>对在职备考来说，让 AI 当 moderator（帮你看进度、指出你连续 N 天没入库）比让 AI 当 tutor（帮你给答案）价值高得多。</strong> 前者制造摩擦，后者消除摩擦，而学习发生在摩擦里。</li></ol>
+        <hr />
+        <h2>10. 资料来源</h2>
+        <ul><li>CRC Press 官方书目页 — http://www.crcpress.com/product/isbn/9781000538557</li><li>Taylor &amp; Francis 官方页（含每章页数、DOI） — https://www.taylorfrancis.com/books/9781032047553</li><li>Routledge 官方页 — https://www.routledge.com/product/isbn/9781032039213</li><li><strong>作者本人撰写的本书长文</strong> — https://sekolahbelogger.blogspot.com/2020/09/ai-for-learning-so-what-is-book-about.html</li><li>Carmel Kent 在 Open University 的演讲《AI for learning: can we sort the good from the bad?》 — https://www.open.ac.uk/blogs/CALRG?p=1317</li><li>T&amp;F 官方博客《Artificial intelligence in the classroom》（2025，含对本书的直接引用） — https://insights.taylorandfrancis.com/ai/teaching/</li><li>用户提供的 Scribd 链接（用于封面识别封面图，未取用正文） — https://www.scribd.com/document/730856285/AI-for-Learning</li></ul>
+      </>
+    ),
+  },
+  {
+    slug: "skill-eval-protocol",
+    title: "中文写作 Skill 盲测方案",
+    date: "2026-11-25",
+    authors: "Hang Yu",
+    tags: ["Agent", "评测方法"],
+    body: (
+      <>
+        <p>状态：开发阶段。Vault 入库和运行时隔离未确认，不出排行榜。烟测、预实验、正式留出题分开。正式开跑前锁定版本、题目、样本量和冠军规则。</p>
+        <h2>分组</h2>
+        <div className="article-table-wrap"><table><thead><tr><th>组</th><th>条件</th><th>唯一附加变量</th></tr></thead><tbody><tr><td>A</td><td>裸模型</td><td>无额外润色提示或 Skill</td></tr><tr><td>B</td><td>强提示基线</td><td>保留事实、限定和文体；删空话与重复，不发明细节；交付前对照材料自查</td></tr><tr><td>C</td><td><code>op7418/Humanizer-zh</code>，<code>f4518a8</code></td><td>中文编辑原版快照</td></tr><tr><td>D</td><td>本机现用 Skill</td><td><code>truly-anti-ai-flavor</code> 有 Vault 工作树记录，还未证实当前 Agent 加载；核实后纳入，否则换为确有加载凭证的本机 Skill</td></tr><tr><td>E</td><td><code>blader/humanizer</code>，<code>a32f244</code></td><td>英文上游按原版测中文，不由实验者二次优化</td></tr><tr><td>F</td><td><code>hardikpandya/stop-slop</code>，<code>8da1f03</code></td><td>英文精简编辑指引，冻结它需要的参考文件</td></tr></tbody></table></div>
+        <p><code>Show-Chan97/Humanizer-zh</code>（<code>8758919</code>）是可选的同谱系中文对照，不算独立方法。纵向另测同一 Skill 对 A/B 的增益、同谱系旧版与当前版的增益、跨模型稳定性。若加入旧版或其他竞争组，先重新计算比较数和预算；不事后改榜单。星数、规则长度及 AI 检测器分数不计入。</p>
+        <p>开跑门槛：核对 Vault 文件与清单、以及评测运行时实际能解析的版本；冻结每组配置、文件、SHA-256。A/B 要验证候选文件不注入也不可调用，做不到时只能称「未显式加载」的开发试跑。主试验测强制加载的效果，另可随机测试仅「安装可用」的效果并报告触发率；不能只统计成功触发的稿子。</p>
+        <h2>题面、写手、盲评</h2>
+        <p><code>dev-cases.json</code> 收录公共说明、技术复盘、研究摘要、经营建议、采访报道、署名随笔各两题，分别为材料起草与旧稿改写。组织、人物、数字均为虚构，题面封闭且禁止查外网；显式区分现行与作废来源。改写题各组拿同一旧稿；各组生成和修改预算相同，不给技能组独享二稿。正式数据另做，不和开发题共享来源家族或只替换人名、数字。答案键是事实、限定和雷区，不是要逐字复现的范文。</p>
+        <p>写手只收 <code>writer</code>；评委才收 <code>key</code>。每个「题 × 组 × 重复」新开原生 sub agent（<code>fork_context:false</code>），不复用、无上文、无答案键、看不到其他稿子。固定实际模型/供应商版本、推理档、字数、尝试次数与外部工具政策；同一时间块随机交错各组并保留分配记录。不能把共享运行环境叫成严格进程沙盒，不能宣称能设置未提供的采样种子。</p>
+        <p>输出须是只有 <code>title</code>、<code>body</code> 的 JSON，标题 1–24 Unicode 字符，默认正文两段、120–190 个非空白字符，程序核验；T02/V02 示范同样有固定格式的多来源长稿。预实验和正式留出题均应覆盖长稿，不用一批短题代替长文测试。正式素材同时考跨来源优先级、误引归因、限定保留和段落组织；先用非正式题校准难度，若 A/B 在超过三分之一的题上都达 95+ 分，应修题而不是直接锁库。匿名仅去除作者/组别元数据，不修正文。两位新的审稿 Agent 互不看结果、看不到组名和版本；顺序平衡（两稿反序）。严重错误认定冲突、总分相差超 10、或偏好随顺序翻转，交第三位盲审。正式比赛前用独立稿校准，人工复核全部严重错误和决定冠军的边界稿，随机抽查至少 10% 的其余稿件；公布一致性。两位同模型评委不能代替人工验证，写手也不是双盲。</p>
+        <h2>评分与宣称</h2>
+        <ul><li><strong>事实 50</strong>：必含事实按覆盖比例计，错写和漏写分记；<strong>证据边界 20</strong>：版本、因果、归因/不确定性、承诺/范围各 5；<strong>格式 10</strong>：结构标题及段数长度各 5，由程序核验。</li><li><strong>自然度 20</strong>：受众/体裁、衔接、信息密度、声音一致性各 0–5。5 无实质问题；4 一处轻微生硬；3 明显但可修；1–2 多处影响阅读；0 缺失。扣分必须引用原句，不能用标点、术语和黑名单代替判断。若正式校准出现天花板效应，更新题库和锚点后再锁版，不在跑完后改分数。</li><li>主要指标<strong>可发布分</strong>：格式无效或严重事实错误时整篇计 0，否则加总上表。严重错误指影响行动或核心判断的捏造/反转，如改单位、无证据断定因果、虚构引语和承诺。兼报原始总分、自然度、严重错误率、格式失败率与典型失误。不要只留两组都没翻车的样本。网络故障与坏稿分开，重试策略预定，禁止择优重跑。</li><li>冠军须比强基线和其余合格竞品的平均分至少高 5 分，且校正后能区分于 0，同时相对裸模型的严重错误率增幅单侧上限不超过 +3 个百分点。界限不确定不授冠军；「未分胜负」不是等效。固定比较集合，给 Holm 校正及配对的同时区间，不按看到的排名停止。</li></ul>
+        <h2>样本量</h2>
+        <p>统计单位是独立题；同题的两次生成先按组平均再配对。两次生成和两位评委都不是额外独立题。按领域等权、按题（必要时按来源家族）分层配对重抽样。</p>
+        <ol><li>本轮 1 题、2 写手、2 盲评只验证流程，不估方差或效应。</li><li>预实验 24 道独立开发题（6 领域各 4 道），各组每题两次。已有 12 道开发题，还需 12 道。先定 5/100 为最小有意义差，再估题级配对差标准差与严重错误不确定性。</li><li>暂定 <strong>96 道未见题 × 6 组 × 2 次 = 1,152 稿</strong>（各领域 16 题，两种任务各 8）。若配对差标准差 10 分、90% 功效、双侧家族 5%、15 个全配对比较，正态近似需 72 题；标准差 14 分需 140 题。96 是总分预算，不是保证；按预实验保守估计和更精确功效校正后锁定。</li><li>严重错误率另算。例如单一比较、真实风险差 0、严重错误分类不一致率 10%、非劣界 +3 个百分点、单侧 5% 与 90% 功效，单次配对的近似需要 952 对，且未计多重比较或重复生成相关性。风险不足只说未确认，不把零次观察当作零真实风险。</li><li>16 题/领域只展示强项。若预先把六域全部成对比较（90 项）做确认性主张，按上述 5 分、标准差 10 分的假设，每域预算约 96–108 道，再单独检查风险与方差；也可以优先确认少数领域。要确认哪项结论，就按它的样本量预算。</li></ol>
+        <p><code>bench.py</code> 渲染写手题面、校验格式和计算近似轮数，不调用模型。<code>smoke.json</code> 保存可复核的烟测数据。方法参考：Card 等（EMNLP 2020）With Little Power Comes Great Responsibility；Zheng 等（NeurIPS 2023）Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（arXiv:2306.05685）。这些研究解释方法与偏差，不提供本比赛得分。</p>
       </>
     ),
   },

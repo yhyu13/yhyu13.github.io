@@ -102,6 +102,30 @@ export default function App() {
           </Suspense>
         }
       />
+      <Route
+        path="/archive/tutor-review"
+        element={
+          <Suspense fallback={null}>
+            <ArticlePage slug="tutor-review" />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/archive/ai-for-learning-notes"
+        element={
+          <Suspense fallback={null}>
+            <ArticlePage slug="ai-for-learning-notes" />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/archive/skill-eval-protocol"
+        element={
+          <Suspense fallback={null}>
+            <ArticlePage slug="skill-eval-protocol" />
+          </Suspense>
+        }
+      />
       <Route path="/decks" element={<Library openId="decks" />} />
       <Route
         path="/decks/:slug"

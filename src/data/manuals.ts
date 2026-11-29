@@ -116,12 +116,12 @@ export const MANUALS: Manual[] = [
     kicker: "Field Manual · III",
     coverTitle: "Archive",
     subtitle: "2017 · 2026",
-    footer: "Eight field notes",
+    footer: "Eleven field notes",
     coverColor: "#566044",
     coverInk: "#293024",
     year: "2017–2026",
     description:
-      "Two 2017 field notes and six recent research notes, ending with a line-cited deep read of nineteen a16z posts on agent architecture. The rest: Matrix Capsules, DeepMind Rainbow, AI tutors versus human 1:1 tutoring, an AI-driven 3D scene pipeline, a Stageshow agent-skill teardown, mutation testing, and a UE5 lighting course map.",
+      "Two 2017 field notes and nine recent research notes: Matrix Capsules, DeepMind Rainbow, AI tutors versus human 1:1 tutoring (a long report and a companion literature review), an AI-driven 3D scene pipeline, a Stageshow agent-skill teardown, mutation testing, a UE5 lighting course map, a line-cited a16z deep read, a book summary of AI for Learning, and a blind-test protocol for writing skills.",
     stepsLabel: "How to read this volume",
     steps: [
       {
@@ -153,6 +153,18 @@ export const MANUALS: Manual[] = [
         body: "2026-11-12. Hang Yu. A course map for Vertex School’s lighting course plus three lecture transcripts: theory, exteriors, and what to measure.",
       },
       {
+        title: "AI 如何接近人类 Tutor · 研究综述",
+        body: "2026-10-01. Hang Yu. The companion literature review: du Boulay's three decades of AIED work plus the 2020–2026 controlled experiments, organised around three design variables — withhold the answer, scaffold, keep a human in the loop.",
+      },
+      {
+        title: "《AI for Learning》总结",
+        body: "2026-10-01. Hang Yu. A book summary built from the official table of contents, both authors' public essays and two professional reviews — no pirated text: what the book argues, chapter by chapter.",
+      },
+      {
+        title: "中文写作 Skill 盲测方案",
+        body: "2026-11-25. Hang Yu. A blind-test protocol for writing skills: six arms, paired tasks, two blind judges — and the sample-size arithmetic that says a 96-task budget cannot settle every comparison.",
+      },
+      {
         title: "深读切片 · Agent 架构",
         body: "2026-10-06. Hang Yu. Nineteen a16z posts read end to end, with line-number citations: what agents can and cannot do yet, where leaky abstractions actually bite, and one correction to the brief.",
       },
@@ -171,6 +183,9 @@ export const MANUALS: Manual[] = [
       { label: "Mutation", href: "/archive/mutation-testing" },
       { label: "UE5", href: "/archive/ue5-lighting" },
       { label: "Agent 切片", href: "/archive/a16z-agent-architecture" },
+      { label: "Tutor 综述", href: "/archive/tutor-review" },
+      { label: "AI for Learning", href: "/archive/ai-for-learning-notes" },
+      { label: "Skill 盲测", href: "/archive/skill-eval-protocol" },
     ],
   },
   {

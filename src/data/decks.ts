@@ -821,6 +821,94 @@ export const DECKS: Deck[] = [
     description:
       "Garry Tan 与 Walter Isaacson 的 36 分钟对谈：YC 如何在十分钟里看一个创始人、为什么 AI 代理不是功能而是新的操作系统，以及从 Palantir 到 YC 的二十年。",
   },
+  {
+    slug: "dsh-agent-soul-v2",
+    title: "dsh-agent-soul V2 — 会忘事、也会被救回来的记忆",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili · 砚hylight",
+    sourceUrl: "https://www.bilibili.com/video/BV1SMxq6XE5N",
+    pdf: "/decks/dsh-agent-soul-v2.pdf",
+    description:
+      "14 分钟发布片拆成 15 页：记忆怎么写入、怎么遗忘，以及会话被压缩后怎么把它救回来。四个关键数字都指回原片。",
+  },
+  {
+    slug: "dsh-images-plugin-v06",
+    title: "dsh-images 0.6 — 填两个空就出图",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili · Kada玩AI",
+    sourceUrl: "https://www.bilibili.com/video/BV1CKyUzBE7o",
+    pdf: "/decks/dsh-images-plugin-v06.pdf",
+    description:
+      "70 秒发布片的 11 页拆解：插件把验证过效果的提示词做成 40 个内置玩法，选一个、填两个空就出图；顺带看清它在 DSH 里怎么注册工具、怎么交回图片。",
+  },
+  {
+    slug: "dsh-research-plugin",
+    title: "dsh-research — AI 动手之前，先上网查社区",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili · 奇迹与你_WONDER",
+    sourceUrl: "https://www.bilibili.com/video/BV1pasG6TENm",
+    pdf: "/decks/dsh-research-plugin.pdf",
+    description:
+      "72 秒一支片讲一个很小的插件：改文件、跑命令之前，先逼 agent 上网查一次社区。说清它解决什么问题、怎么拦，以及拦下来给什么提示。",
+  },
+  {
+    slug: "dsh-session-navigator",
+    title: "DSH Session Navigator — 像文件一样管理会话",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili · Anlerway",
+    sourceUrl: "https://www.bilibili.com/video/BV1QH4M65Eqe",
+    pdf: "/decks/dsh-session-navigator.pdf",
+    description:
+      "把资源管理器那套搬进 DeepSeek Harness：框选、拖拽、文件夹嵌套、标签、回收站。101 秒原片的 13 页拆解。",
+  },
+  {
+    slug: "huberman-robert-greene-sublime",
+    title: "触及崇高之境 — Robert Greene × Huberman",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili",
+    sourceUrl: "https://www.bilibili.com/video/BV1zbypzoEXg",
+    pdf: "/decks/huberman-robert-greene-sublime.pdf",
+    description:
+      "2 小时 10 分的对谈压成 14 页：意识是一个圈，崇高在圈外；怎么让感知重新变大，把一生过满。要点重述，不是原片翻译。",
+  },
+  {
+    slug: "huberman-ross-edgley-resilience",
+    title: "把难事做完的人，怎么给自己加油 — Huberman × Ross Edgley",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili",
+    sourceUrl: "https://www.bilibili.com/video/BV1LWsp6pEj6",
+    pdf: "/decks/huberman-ross-edgley-resilience.pdf",
+    description:
+      "2 小时 36 分的对谈压成 16 页：动力不是一个开关、两个脑区、疼痛与目的，以及把身体和判断都准备好的顺序。",
+  },
+  {
+    slug: "prompt-goldmine",
+    title: "四万四千星之后 — 提示词仓库现在多大",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili",
+    sourceUrl: "https://www.bilibili.com/video/BV1n47M6BEH7",
+    pdf: "/decks/prompt-goldmine.pdf",
+    description:
+      "一个冰岛业余爱好者把各家产品的系统提示词一条条扒下来，公开放在网上。今天它成了最好的一份提示工程教材，也成了最大的一份攻击面清单。",
+  },
+  {
+    slug: "state-machine-architecture",
+    title: "状态机 — 优势、局限与突破",
+    year: "2026",
+    date: "2026-11-28",
+    source: "Bilibili · BBB呵",
+    sourceUrl: "https://www.bilibili.com/video/BV1Gtsp6SEWt",
+    pdf: "/decks/state-machine-architecture.pdf",
+    description:
+      "从规则清晰的离散过程，走到并行动作、分层、槽位与黑板：一支 21 分钟的架构课，讲清「为什么难维护，又该怎么改」。",
+  },
 ];
 
 // The shelf reads in array order; sorting by slug means a deck lands
