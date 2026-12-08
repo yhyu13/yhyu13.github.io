@@ -887,6 +887,94 @@ export const DECKS: Deck[] = [
     description:
       "从规则清晰的离散过程，走到并行动作、分层、槽位与黑板：一支 21 分钟的架构课，讲清「为什么难维护，又该怎么改」。",
   },
+  {
+    slug: "composer-design",
+    title: "设计一个 AI 聊天输入框 — 从第一条消息到失败恢复",
+    year: "2026",
+    date: "2026-12-06",
+    source: "Pablo Stanley · B 站新像素中文字幕版 BV1XNyoz3E3T",
+    sourceUrl: "https://www.bilibili.com/video/BV1XNyoz3E3T",
+    pdf: "/decks/composer-design.pdf",
+    description:
+      "Pablo Stanley 的 composer 课程导读：输入、附件、模型选择、提交、失败恢复、停止生成。每个阶段给出可观察的取舍，附窄屏、中文输入法和长文本的检查点。",
+  },
+  {
+    slug: "fable52-aesthetics",
+    title: "Claude Fable 5.2 的审美为什么强？",
+    year: "2026",
+    date: "2026-12-06",
+    source: "Bilibili · BV12ZWi6kEdF",
+    sourceUrl: "https://www.bilibili.com/video/BV12ZWi6kEdF",
+    pdf: "/decks/fable52-aesthetics.pdf",
+    description:
+      "同一 Harness、同一组题，差异出在开放题：把「审美」拆成视觉表达、时间编排、实现预测、评价修订四件事，再用一套可复用的视觉反馈流程检查。",
+  },
+  {
+    slug: "home-repo",
+    title: "Home Repo — 多仓协作的共享入口",
+    year: "2026",
+    date: "2026-12-06",
+    source: "Matt Pocock · The Home Repo Pattern（B 站 BV14RyRzFE5v）",
+    sourceUrl: "https://www.bilibili.com/video/BV14RyRzFE5v",
+    pdf: "/decks/home-repo.pdf",
+    description:
+      "当 Agent 同时处理几个仓库，相同规则会散在各处。Home Repo 把共享 Skill、规则、仓库职责和路径写进一个入口，业务规则仍跟仓库走。",
+  },
+  {
+    slug: "papercraft-diorama",
+    title: "纸艺小镇 — 一句话搭一座纸艺场景",
+    year: "2026",
+    date: "2026-11-30",
+    source: "牧羊人AILab · BV1jS1UzAEYU",
+    sourceUrl: "https://www.bilibili.com/video/BV1jS1UzAEYU",
+    pdf: "/decks/papercraft-diorama.pdf",
+    description:
+      "同一仓库、两次跑法：32 分钟按说明书走完 22 项检查，64 分钟没走检查余额耗尽仍未完成。决定成败的是流程，不是模型；14 页拆开流程、数字和质量闸门。",
+  },
+  {
+    slug: "sheep-domestication",
+    title: "羊的驯化 — 从西亚羊群到餐桌、织物与身份符号",
+    year: "2026",
+    date: "2026-12-06",
+    source: "大圆镜科普 · BV1HY1GzMEBB（含独立核对）",
+    sourceUrl: "https://www.bilibili.com/video/BV1HY1GzMEBB",
+    pdf: "/decks/sheep-domestication.pdf",
+    description:
+      "一块瓦朗塞奶酪引出两条证据：产品规格可查，拿破仑削顶的故事只能当传说。再从古基因组、乳品与羊毛用途，核对「驯化」到底发生在哪一层。",
+  },
+  {
+    slug: "spatial-continuity",
+    title: "跨段切镜，空间不乱 — AI 分段生成的尾帧桥接",
+    year: "2026",
+    date: "2026-12-05",
+    source: "泽央zeyang · BV1UokvzuEJ1",
+    sourceUrl: "https://www.bilibili.com/video/BV1UokvzuEJ1",
+    pdf: "/decks/spatial-continuity.pdf",
+    description:
+      "AI 视频按段生成，切点最容易露馅。用上一段的真实尾帧做下一段首帧，先在分镜里留住人物、目标和地标，再截实际尾帧；8 页方法 + 可播网页。",
+    links: [{ label: "可播网页 · 2:12", href: "/labs/spatial-continuity/index.html" }],
+  },
+  {
+    slug: "ue-mcp-workbench",
+    title: "UE MCP Workbench — Agent 接管 UE 5.8/5.9",
+    year: "2026",
+    date: "2026-12-04",
+    source: "Epic 版本化文档 · 5.8 公开捕获",
+    pdf: "/decks/ue-mcp-workbench.pdf",
+    description:
+      "3、830 和 4 不是同一口径：用 5.8 已验收补丁做主线，5.9 Preview 2 放项目副本。11 页覆盖版本证据、MCP 能力盘点、实操验收和多 Agent 开发。",
+  },
+  {
+    slug: "workbuddy-expert-team",
+    title: "WorkBuddy 专家团 — 专家是提示词包，专家团是协作规矩",
+    year: "2026",
+    date: "2026-11-29",
+    source: "硅基比特 · BV1s3ns6eE9j",
+    sourceUrl: "https://www.bilibili.com/video/BV1s3ns6eE9j",
+    pdf: "/decks/workbuddy-expert-team.pdf",
+    description:
+      "点一下召唤七八个角色，拆开看：专家是本地插件目录里的提示词，专家团是把分工、阶段、裁决写进团长提示词的一套协作规矩。16 页逐段对照原片。",
+  },
 ];
 
 // The shelf reads in array order; sorting by slug means a deck lands

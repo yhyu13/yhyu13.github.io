@@ -126,6 +126,14 @@ export default function App() {
           </Suspense>
         }
       />
+      <Route
+        path="/archive/dsh-plugin-kb"
+        element={
+          <Suspense fallback={null}>
+            <ArticlePage slug="dsh-plugin-kb" />
+          </Suspense>
+        }
+      />
       <Route path="/decks" element={<Library openId="decks" />} />
       <Route
         path="/decks/:slug"

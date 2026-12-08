@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { DshPluginBody } from "./dshPlugins";
 
 export type ArchivePost = {
   slug:
@@ -12,7 +13,8 @@ export type ArchivePost = {
     | "a16z-agent-architecture"
     | "tutor-review"
     | "ai-for-learning-notes"
-    | "skill-eval-protocol";
+    | "skill-eval-protocol"
+    | "dsh-plugin-kb";
   title: string;
   date: string;
   authors?: string;
@@ -2483,6 +2485,14 @@ export const ARCHIVE_POSTS: ArchivePost[] = [
         <p><code>bench.py</code> 渲染写手题面、校验格式和计算近似轮数，不调用模型。<code>smoke.json</code> 保存可复核的烟测数据。方法参考：Card 等（EMNLP 2020）With Little Power Comes Great Responsibility；Zheng 等（NeurIPS 2023）Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（arXiv:2306.05685）。这些研究解释方法与偏差，不提供本比赛得分。</p>
       </>
     ),
+  },
+  {
+    slug: "dsh-plugin-kb",
+    title: "DSH 插件知识库 — 安装、测试与 14 个插件的坑位",
+    date: "2026-12-08",
+    authors: "Hang Yu",
+    tags: ["Agent", "DSH", "插件"],
+    body: <DshPluginBody />,
   },
 ];
 
