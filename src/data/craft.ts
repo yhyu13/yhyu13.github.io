@@ -441,4 +441,14 @@ export const CRAFT_WORKS: CraftWork[] = [
     meta: "1.7 MB · p5 + three.js",
     tags: ["程序化生成", "Three.js"],
   },
+  {
+    id: "edithere",
+    kind: "工具 · 视觉反馈",
+    title: "EditHere — 把修改意见写在画面上",
+    description:
+      "用原图、标记、几何变化和时间点，让 AI 读懂你想要的结果：点/框/全局意见、组图评审、视频时间点与结构化报告。1 分 43 秒口播、9 页拆解、一个可下载的 skill 包。",
+    href: "/labs/edithere/index.html",
+    meta: "4.5 MB 片 · 725 KB PDF · 14 KB skill",
+    tags: ["视觉反馈", "Agent"],
+  },
 ];

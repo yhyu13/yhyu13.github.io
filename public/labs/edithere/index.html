@@ -1,0 +1,141 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#29251d">
+<title>EditHere — 把修改意见写在画面上 · Hang Yu</title>
+<meta name="description" content="用原图、标记、几何变化和时间点，让 AI 读懂你想要的结果。1 分 43 秒口播、9 页拆解，以及一个可下载的 EditHere 视觉反馈 skill 包。">
+<style>
+:root{
+  --ink:#29251d;--ink-deep:#1d1a15;--paper:#eadfc7;--text:#eee2ca;
+  --muted:#c5b79e;--brass:#c3a47b;--brass-bright:#dbc39c;--line:rgba(195,164,123,.28);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Baskerville,Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{
+  margin:0;background:
+    radial-gradient(1200px 700px at 78% -10%,rgba(195,164,123,.10),transparent 60%),
+    linear-gradient(180deg,var(--ink),var(--ink-deep));
+  color:var(--text);font-family:var(--serif);min-height:100svh;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:1080px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(18px,5vw,40px) 56px}
+.kicker{
+  margin:0 0 14px;font-family:var(--sans);font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--brass);
+}
+h1{
+  margin:0;font-size:clamp(34px,6.4vw,64px);line-height:1.08;font-weight:600;
+  letter-spacing:-.02em;text-wrap:balance;
+}
+.dek{
+  margin:18px 0 0;max-width:760px;font-size:clamp(16px,2.2vw,20px);line-height:1.75;
+  color:var(--muted);font-family:var(--sans);
+}
+figure{margin:clamp(26px,5vw,44px) 0 0}
+.video-wrap{
+  position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:#0f0d0a;box-shadow:0 24px 80px rgba(0,0,0,.38);
+}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0f0d0a}
+figcaption{
+  margin-top:12px;font-family:var(--sans);font-size:13px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:6px 18px;
+}
+figcaption a{color:var(--brass-bright)}
+a{color:var(--brass-bright);text-underline-offset:.2em}
+section{margin-top:clamp(34px,5vw,52px)}
+h2{
+  margin:0 0 14px;font-family:var(--sans);font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--brass);font-weight:600;
+}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px)}
+ol,ul{margin:0;padding-left:1.15em;color:var(--muted);font-family:var(--sans);font-size:15px;line-height:1.8}
+li+li{margin-top:10px}
+li strong{color:var(--text);font-weight:600}
+.downloads{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(30px,5vw,46px)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;
+  border:1px solid var(--line);border-radius:10px;background:rgba(195,164,123,.06);
+  color:var(--text);text-decoration:none;font-family:var(--sans);font-size:14px;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.btn:hover,.btn:focus-visible{background:rgba(195,164,123,.14);border-color:var(--brass);transform:translateY(-1px)}
+.btn span{color:var(--muted);font-size:12px}
+.note{
+  margin-top:28px;padding-top:18px;border-top:1px solid rgba(195,164,123,.16);
+  font-family:var(--sans);font-size:13px;line-height:1.8;color:var(--muted);
+}
+footer{
+  margin-top:34px;padding-top:18px;border-top:1px solid rgba(195,164,123,.16);
+  font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--muted);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px;
+}
+footer a{text-decoration:none;color:var(--brass)}
+@media (max-width:700px){
+  .cols{grid-template-columns:1fr;gap:30px}
+  .btn{width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Craft · 视觉反馈</p>
+    <h1>把修改意见写在画面上</h1>
+    <p class="dek">用原图、标记、几何变化和时间点，让 AI 读懂你想要的结果。一支 1 分 43 秒的口播片，一份 9 页拆解，和一个可下载的 skill 包。</p>
+  </header>
+
+  <figure>
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata" poster="./showreel-poster.jpg" aria-label="EditHere 中文口播">
+        <source src="./EditHere-Showreel.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="zh" label="中文要点" src="./showreel.zh.vtt" default>
+        你的浏览器不支持视频播放。<a href="./EditHere-Showreel.mp4">下载 MP4</a>
+      </video>
+    </div>
+    <figcaption>
+      <span>EditHere 中文口播 · 1:43 · 1080p</span>
+      <span>原片：<a href="https://www.bilibili.com/video/BV1hU1kzzEmk/">网络宝藏社 BV1hU1kzzEmk</a></span>
+    </figcaption>
+  </figure>
+
+  <section class="cols">
+    <div>
+      <h2>一条反馈走完三步</h2>
+      <ol>
+        <li><strong>圈出对象。</strong>在原图上点一个目标，或框出一片范围；编号把坐标和你的原话连起来。</li>
+        <li><strong>写下结果。</strong>改文案、对齐、尺寸、范围；拖动与缩放会记录原位置和最终矩形。</li>
+        <li><strong>交付并复核。</strong>把结构化反馈交给 Agent，改完回到同一张画面检查，再导出报告。</li>
+      </ol>
+    </div>
+    <div>
+      <h2>片子里拆了什么</h2>
+      <ul>
+        <li><strong>适用场景。</strong>网页、桌面、HUD、生图和视频，同一套批注语言。</li>
+        <li><strong>静态与动态。</strong>图片用点/框/全局意见；视频多一个时间点。</li>
+        <li><strong>组图评审。</strong>一次看一组画面，把跨图问题写成一条全局意见。</li>
+        <li><strong>本地优先。</strong>批注与导出在本地完成，只有你主动交付的反馈才离开机器。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="downloads" aria-label="下载">
+    <a class="btn" href="./EditHere-Showreel.mp4" download>下载口播 MP4 <span>4.5 MB</span></a>
+    <a class="btn" href="./EditHere-Visual-Feedback.pdf" download>下载 9 页拆解 <span>725 KB</span></a>
+    <a class="btn" href="./edithere-visual-feedback-v1.0.2.zip" download>下载 skill 包 <span>14 KB · 9 files</span></a>
+  </section>
+
+  <p class="note">skill 包把「圈选 → 结构化反馈 → 修改 → 复核」固化成可复用步骤，附带图片组与视频反馈的示例 JSON。工具本身的安装与接口以 EditHere 官方仓库为准；这里发布的是流程说明与我们自己的 skill 封装。</p>
+
+  <footer>
+    <span>Hang Yu · Field Manuals</span>
+    <span><a href="/decks">全部 deck</a> · <a href="/craft">作品</a> · <a href="/">返回首页</a></span>
+  </footer>
+</main>
+</body>
+</html>
+
