@@ -1,0 +1,27 @@
+{
+  "id": "voice_b5_01",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 130.0,
+  "target_end": 142.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 35000000,
+      "text": "社交产品如何盈利并走向现实？"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 35500000,
+      "duration": 62875000,
+      "text": "我们接入了 Waffo X Pancake 支付端口，构建了‘到场防爽约保证金’体系。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 98375000,
+      "duration": 70250000,
+      "text": "用户相约线下场馆时存入小额保证金，准时赴约即刻全额原路退还。"
+    }
+  ]
+}

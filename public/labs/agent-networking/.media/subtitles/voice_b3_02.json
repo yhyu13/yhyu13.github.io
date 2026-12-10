@@ -1,0 +1,21 @@
+{
+  "id": "voice_b3_02",
+  "speaker": "晓晓",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "target_start": 65.0,
+  "target_end": 78.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 43625000,
+      "text": "更关键的是，我们设立了代码级的隐私硬护栏。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 44125000,
+      "duration": 84250000,
+      "text": "无论是用户的聊天记录还是问卷，涉及性取向、政治、宗教、健康与财务的敏感内容——"
+    }
+  ]
+}

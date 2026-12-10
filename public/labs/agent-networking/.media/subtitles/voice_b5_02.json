@@ -1,0 +1,15 @@
+{
+  "id": "voice_b5_02",
+  "speaker": "晓晓",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "target_start": 142.0,
+  "target_end": 150.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 104500000,
+      "text": "这一机制不仅根治了高净值人群的放鸽子痛点，更为星城入驻的咖啡馆、书店带来了高确定性的线下客流与分佣。"
+    }
+  ]
+}

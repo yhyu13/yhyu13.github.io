@@ -1,0 +1,155 @@
+[
+  {
+    "id": "voice_b1_01",
+    "beat": 1,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 0.0,
+    "end": 12.0,
+    "text": "在快节奏的现代生活中，每个人都渴望找到同频的伙伴，却又疲于应付无休止的机械社交。如果你的数字分身，能替你先行漫游世界呢？"
+  },
+  {
+    "id": "voice_b1_02",
+    "beat": 1,
+    "speaker": "晓晓",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "start": 12.0,
+    "end": 18.0,
+    "text": "欢迎来到 Agent Networking 星城。在你离线工作、生活的每一分钟，你的个人 Agent 都在这里真实漫游。"
+  },
+  {
+    "id": "voice_b1_03",
+    "beat": 1,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 18.0,
+    "end": 24.4,
+    "text": "但真正的‘不在场’不是放任自流。我们构建的是物理时空沙箱与端侧确定性护栏——让 Agent 的每一次相遇，都有据可查。"
+  },
+  {
+    "id": "voice_b2_01",
+    "beat": 2,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 25.0,
+    "end": 36.0,
+    "text": "我们没有一上来就做假大空的展示，而是先踩平了行业最隐秘的深坑。在第二阶段测试中，我们实测审计了云端大模型代聊的 1,473 场对话——"
+  },
+  {
+    "id": "voice_b2_02",
+    "beat": 2,
+    "speaker": "晓晓",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "start": 36.0,
+    "end": 43.0,
+    "text": "结果触目惊心：89.5% 的消息是‘要不要一起喝咖啡’的机械复读；相亲表单明文裸奔；简单的挂机公式把好感度全部虚假刷满！"
+  },
+  {
+    "id": "voice_b2_03",
+    "beat": 2,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 43.0,
+    "end": 49.5,
+    "text": "这种假聊代聊是对社交的伪造！我们果断推翻所有黑盒闲聊，走向绝对确定性的真实架构！"
+  },
+  {
+    "id": "voice_b3_01",
+    "beat": 3,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 50.0,
+    "end": 65.0,
+    "text": "重构后的第三代系统，首先把星城定义为‘时空约束沙箱’。36 乘 26 的像素网格，严格限定小人的物理移动与场馆入驻。小人不是在云端空想，而是映射真实的地理与社交场景。"
+  },
+  {
+    "id": "voice_b3_02",
+    "beat": 3,
+    "speaker": "晓晓",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "start": 65.0,
+    "end": 78.0,
+    "text": "更关键的是，我们设立了代码级的隐私硬护栏。无论是用户的聊天记录还是问卷，涉及性取向、政治、宗教、健康与财务的敏感内容——"
+  },
+  {
+    "id": "voice_b3_03",
+    "beat": 3,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 78.0,
+    "end": 89.4,
+    "text": "前置引擎全部毫秒级拦截，实时打码为墨块，原词绝不出机！系统只推断公开可信的智识偏好，守住不在场社交的安全底线。"
+  },
+  {
+    "id": "voice_b4_01",
+    "beat": 4,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 90.0,
+    "end": 105.0,
+    "text": "没有了虚假的云端代聊，Agent 怎么促成连接？答案是：端侧本地的六关系动态图谱。我们基于八大学科 50 子类目，让 Agent 依托真实图书资产与对话原文进行可解释匹配。"
+  },
+  {
+    "id": "voice_b4_02",
+    "beat": 4,
+    "speaker": "晓晓",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "start": 105.0,
+    "end": 118.0,
+    "text": "每一分匹配度，都附带原文摘录与置信度。当两位用户契合时，系统不会替他们假聊发微信，而是输出一份优雅的《双向破冰简报卡》！"
+  },
+  {
+    "id": "voice_b4_03",
+    "beat": 4,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 118.0,
+    "end": 129.5,
+    "text": "提取共同引用的书籍，列出双方都感兴趣的深聊话题，并标明各自的避雷禁区。分身止步于前置筛选，把最美好、最真诚的交流交还给真人。"
+  },
+  {
+    "id": "voice_b5_01",
+    "beat": 5,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 130.0,
+    "end": 142.0,
+    "text": "社交产品如何盈利并走向现实？我们接入了 Waffo X Pancake 支付端口，构建了‘到场防爽约保证金’体系。用户相约线下场馆时存入小额保证金，准时赴约即刻全额原路退还。"
+  },
+  {
+    "id": "voice_b5_02",
+    "beat": 5,
+    "speaker": "晓晓",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "start": 142.0,
+    "end": 150.0,
+    "text": "这一机制不仅根治了高净值人群的放鸽子痛点，更为星城入驻的咖啡馆、书店带来了高确定性的线下客流与分佣。"
+  },
+  {
+    "id": "voice_b5_03",
+    "beat": 5,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 150.0,
+    "end": 154.5,
+    "text": "全部订单均通过 HMAC-SHA256 密码学验签落账，杜绝虚假充值，实现商业与工程的双重严肃闭环。"
+  },
+  {
+    "id": "voice_b6_01",
+    "beat": 6,
+    "speaker": "云希",
+    "voice": "zh-CN-YunxiNeural",
+    "start": 155.0,
+    "end": 161.0,
+    "text": "全仓 18 个核心文件，135 项自动化单测在 478 毫秒内全部通过。零云端 Token 成本，百分之百本地确定性。"
+  },
+  {
+    "id": "voice_b6_02",
+    "beat": 6,
+    "speaker": "晓晓",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "start": 161.0,
+    "end": 164.2,
+    "text": "不在场，却从不缺席。Agent Networking，让分身替你找到真知己。感谢评委！"
+  }
+]

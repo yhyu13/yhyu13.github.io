@@ -1,0 +1,21 @@
+{
+  "id": "voice_b2_01",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 25.0,
+  "target_end": 36.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 57714288,
+      "text": "我们没有一上来就做假大空的展示，而是先踩平了行业最隐秘的深坑。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 58214288,
+      "duration": 67261907,
+      "text": "在第二阶段测试中，我们实测审计了云端大模型代聊的 1,473 场对话——"
+    }
+  ]
+}

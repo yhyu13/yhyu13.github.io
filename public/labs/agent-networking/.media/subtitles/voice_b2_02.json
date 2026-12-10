@@ -1,0 +1,15 @@
+{
+  "id": "voice_b2_02",
+  "speaker": "晓晓",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "target_start": 36.0,
+  "target_end": 43.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 118642862,
+      "text": "结果触目惊心：89.5% 的消息是‘要不要一起喝咖啡’的机械复读；相亲表单明文裸奔；简单的挂机公式把好感度全部虚假刷满！"
+    }
+  ]
+}

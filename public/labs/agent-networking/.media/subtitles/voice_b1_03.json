@@ -1,0 +1,21 @@
+{
+  "id": "voice_b1_03",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 18.0,
+  "target_end": 24.4,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 31875000,
+      "text": "但真正的‘不在场’不是放任自流。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 32375000,
+      "duration": 73375000,
+      "text": "我们构建的是物理时空沙箱与端侧确定性护栏——让 Agent 的每一次相遇，都有据可查。"
+    }
+  ]
+}

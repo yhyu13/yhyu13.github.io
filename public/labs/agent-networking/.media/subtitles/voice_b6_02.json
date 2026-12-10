@@ -1,0 +1,27 @@
+{
+  "id": "voice_b6_02",
+  "speaker": "晓晓",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "target_start": 161.0,
+  "target_end": 164.2,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 25750000,
+      "text": "不在场，却从不缺席。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 26250000,
+      "duration": 39000000,
+      "text": "Agent Networking，让分身替你找到真知己。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 65250000,
+      "duration": 15875000,
+      "text": "感谢评委！"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "voice_b4_01",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 90.0,
+  "target_end": 105.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 41000000,
+      "text": "没有了虚假的云端代聊，Agent 怎么促成连接？"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 41500000,
+      "duration": 38625000,
+      "text": "答案是：端侧本地的六关系动态图谱。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 80125000,
+      "duration": 81125000,
+      "text": "我们基于八大学科 50 子类目，让 Agent 依托真实图书资产与对话原文进行可解释匹配。"
+    }
+  ]
+}

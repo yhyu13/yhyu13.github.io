@@ -1,0 +1,21 @@
+{
+  "id": "voice_b3_03",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 78.0,
+  "target_end": 89.4,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 63625000,
+      "text": "前置引擎全部毫秒级拦截，实时打码为墨块，原词绝不出机！"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 64125000,
+      "duration": 64375000,
+      "text": "系统只推断公开可信的智识偏好，守住不在场社交的安全底线。"
+    }
+  ]
+}

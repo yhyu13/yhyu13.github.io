@@ -1,0 +1,21 @@
+{
+  "id": "voice_b1_02",
+  "speaker": "晓晓",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "target_start": 12.0,
+  "target_end": 18.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 30750000,
+      "text": "欢迎来到 Agent Networking 星城。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 31250000,
+      "duration": 64000000,
+      "text": "在你离线工作、生活的每一分钟，你的个人 Agent 都在这里真实漫游。"
+    }
+  ]
+}

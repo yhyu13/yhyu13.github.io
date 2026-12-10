@@ -1,0 +1,21 @@
+{
+  "id": "voice_b4_03",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 118.0,
+  "target_end": 129.5,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 71750000,
+      "text": "提取共同引用的书籍，列出双方都感兴趣的深聊话题，并标明各自的避雷禁区。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 72250000,
+      "duration": 65500000,
+      "text": "分身止步于前置筛选，把最美好、最真诚的交流交还给真人。"
+    }
+  ]
+}

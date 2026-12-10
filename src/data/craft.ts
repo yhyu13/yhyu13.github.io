@@ -481,4 +481,14 @@ export const CRAFT_WORKS: CraftWork[] = [
     meta: "1.2 MB · 单文件",
     tags: ["游戏原型", "交互"],
   },
+  {
+    id: "agent-networking",
+    kind: "黑客松决赛 · 全景路演",
+    title: "Agent Networking — 离开电脑后让数字分身破冰",
+    description:
+      "坚决推翻 89.5% 假聊复读，以 36×26 端侧时空沙箱、代码级五类敏感词硬拦截、六维可解释图谱与 Waffo 到场防爽约保证金重构社交新基建。包含 3 分钟带秒时钟确定性路演视频与 8 屏 Demo Day 胶片。",
+    href: "/labs/agent-networking/index.html",
+    meta: "全套套件 · 视频 + 胶片 + 说明书",
+    tags: ["Agent", "黑客松", "确定性架构"],
+  },
 ];

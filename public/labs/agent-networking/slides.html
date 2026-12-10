@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Networking · Demo Day 5分钟路演（全新8屏·大字推焦版）</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --bg-card: rgba(15, 23, 42, 0.85);
+    --bg-card-hover: rgba(30, 41, 59, 0.95);
+    --border: rgba(148, 163, 184, 0.16);
+    --border-accent: rgba(56, 189, 248, 0.45);
+    --text-1: #f8fafc;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --ok: #34d399;
+    --ok-bg: rgba(52, 211, 153, 0.12);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.12);
+    --danger: #fb7185;
+    --danger-bg: rgba(251, 113, 133, 0.15);
+    --purple: #a855f7;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --bg-card-hover: #ffffff;
+    --border: rgba(15, 23, 42, 0.12);
+    --border-accent: rgba(2, 132, 199, 0.4);
+    --text-1: #0f172a;
+    --text-2: #334155;
+    --text-3: #64748b;
+    --accent: #0284c7;
+    --accent-glow: rgba(2, 132, 199, 0.15);
+    --ok: #059669;
+    --ok-bg: rgba(5, 150, 105, 0.1);
+    --warn: #d97706;
+    --warn-bg: rgba(217, 119, 6, 0.1);
+    --danger: #e11d48;
+    --danger-bg: rgba(225, 29, 72, 0.1);
+    --purple: #7e22ce;
+    --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* Fixed 1920x1080 Stage Viewport */
+  #stage-viewport {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: center center;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.8);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    padding: 60px 80px 48px 80px;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.06), transparent 50%),
+                radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.04), transparent 50%),
+                var(--bg);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide.is-active {
+    display: flex;
+    opacity: 1;
+    z-index: 10;
+  }
+
+  /* Header & Navigation Bar */
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-tag {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid var(--border-accent);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .header-subtag {
+    font-size: 15px;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .time-budget {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text-3);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .page-indicator {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  /* Content Body */
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Big Punchy Titles */
+  .title-hero {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-1);
+    margin-bottom: 16px;
+  }
+
+  .title-hero span.highlight {
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .title-hero span.danger {
+    color: var(--danger);
+    text-decoration: underline;
+    text-decoration-color: rgba(251, 113, 133, 0.4);
+  }
+
+  .subtitle-hero {
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--text-2);
+    max-width: 1400px;
+    margin-bottom: 36px;
+  }
+
+  /* Layout Utilities */
+  .split-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .split-2-1 {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .split-1-2 {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+  }
+
+  .card-danger {
+    border-color: rgba(251, 113, 133, 0.4);
+    background: linear-gradient(160deg, var(--danger-bg), var(--bg-card) 70%);
+  }
+
+  .card-ok {
+    border-color: rgba(52, 211, 153, 0.4);
+    background: linear-gradient(160deg, var(--ok-bg), var(--bg-card) 70%);
+  }
+
+  .card-accent {
+    border-color: var(--border-accent);
+    background: linear-gradient(160deg, rgba(56, 189, 248, 0.12), var(--bg-card) 70%);
+  }
+
+  /* Big Metric Numbers */
+  .big-metric {
+    font-family: var(--font-mono);
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+  }
+
+  .metric-label {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-2);
+    margin-bottom: 8px;
+  }
+
+  .metric-desc {
+    font-size: 15px;
+    color: var(--text-3);
+    line-height: 1.5;
+  }
+
+  /* UI Frame & Screenshot Zoom */
+  .ui-frame {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-accent);
+    background: #000;
+    box-shadow: var(--shadow);
+  }
+
+  .ui-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .ui-badge-overlay {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-accent);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ui-badge-overlay .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  /* Big Punchy Steps */
+  .step-box {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    position: relative;
+  }
+
+  .step-idx {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .step-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-1);
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    font-size: 14px;
+    color: var(--text-3);
+    line-height: 1.45;
+  }
+
+  /* Footer Controls & Progress Bar */
+  .slide-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  .footer-hints {
+    display: flex;
+    gap: 16px;
+  }
+
+  .kbd {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-2);
+  }
+
+  .progress-rail {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer (N key) */
+  #notes-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 240px;
+    background: rgba(10, 15, 29, 0.96);
+    border-top: 2px solid var(--accent);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 24px 80px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -20px 40px rgba(0,0,0,0.6);
+  }
+
+  #notes-drawer.is-open {
+    transform: translateY(0);
+  }
+
+  .notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .notes-header h4 {
+    font-size: 15px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .notes-content {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-2);
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .notes-content strong {
+    color: var(--text-1);
+    background: rgba(56, 189, 248, 0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  /* Video Backup Overlay (V key) */
+  #video-backup-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  #video-backup-modal.is-active {
+    display: flex;
+  }
+
+  #backup-video-element {
+    width: 85%;
+    max-width: 1600px;
+    border-radius: 12px;
+    box-shadow: 0 0 80px rgba(56, 189, 248, 0.3);
+    border: 1px solid var(--border-accent);
+  }
+</style>
+</head>
+<body>
+
+<div id="stage-viewport">
+
+  <!-- ==================== SLIDE 1 · 开篇定义与核心痛点 (30s) ==================== -->
+  <section class="slide is-active" data-index="0" data-budget="30" data-title="1｜开篇定义与核心痛点">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag">01 · 产品定义与痛点</span>
+        <span class="header-subtag">TwinCity / Agent Networking · Floatboat v0.5.0</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 0:00 - 0:30 (30s)</span>
+        <span class="page-indicator">01 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="split-2-1">
+        <div>
+          <h1 class="title-hero">
+            离开电脑后，让数字孪生替你<br>
+            完成<span class="highlight">确定性社交破冰与真实履约</span>
+          </h1>
+          <p class="subtitle-hero">
+            传统陌生人社交效率低下、隐私裸奔；丢给通用大模型又陷入<strong>复读机式的假聊狂欢</strong>。<br>
+            我们需要一套在端侧运行、具备严苛隐私红线、并能最终交付到场履约的社交新基建。
+          </p>
+
+          <div class="grid-3" style="margin-top: 32px;">
+            <div class="card card-danger">
+              <div class="metric-label" style="color:var(--danger)">痛点 1 · 重复破冰</div>
+              <div class="metric-desc">跨平台翻记录、聊相同天气与爱好，耗费高净值用户海量注意力与社交心力。</div>
+            </div>
+            <div class="card card-danger">
+              <div class="metric-label" style="color:var(--danger)">痛点 2 · 隐私裸奔</div>
+              <div class="metric-desc">聊天记录被传到云端，体检、财务、政治立场等隐私无界限存储，用户不敢托付。</div>
+            </div>
+            <div class="card card-danger">
+              <div class="metric-label" style="color:var(--danger)">痛点 3 · 假聊泡沫</div>
+              <div class="metric-desc">通用大模型代聊 30 轮，产生 90% 语义复读与虚假关系，根本无法走向线下真实见面。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-frame" style="height: 600px; display: flex; align-items: center; justify-content: center; background: #0b1120;">
+          <img src="./assets/01-pixel-city-v0.5.png" alt="Pixel City SandBox" style="width: 100%; height: 100%; object-fit: contain;" />
+          <div class="ui-badge-overlay">
+            <span class="dot"></span>
+            <span>物理时空锚定沙箱 · 36×26 本地星城</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span><kbd>Space</kbd> / <kbd>→</kbd> 下一步</span>
+        <span><kbd>N</kbd> 讲稿提词</span>
+        <span><kbd>V</kbd> 应急实录</span>
+        <span><kbd>F</kbd> 全屏 1920×1080</span>
+      </div>
+      <div>Agent-Networking · 决赛冲刺唯一事实源基准</div>
+    </div>
+
+    <aside class="notes-content">
+      各位评委好，我是 Agent Networking 的产品负责人 Daisy。今天我们重新定义“不在场”的真正含义：<br>
+      当高净值知识工作者离开屏幕后，不是让 AI 替你无休止地和别人闲聊，而是由本地沙箱替你完成<strong>隐私硬过滤、六维知识图谱匹配、装配《破冰简报卡》并锁定到场防爽约保证金</strong>。<br>
+      你回来时，只需要看一份确定性的回执，零摩擦决定是否线下相见。
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 2 · 现有方案不足 vs 20s闪击试错 (30s) ==================== -->
+  <section class="slide" data-index="1" data-budget="30" data-title="2｜20秒闪击试错：告别假聊泡沫">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag" style="background:var(--danger-bg); border-color:var(--danger); color:var(--danger)">02 · 战略决断 · 20秒闪击试错</span>
+        <span class="header-subtag">从 Phase 2 假聊相亲死穴，果断推翻重构</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 0:30 - 1:00 (30s)</span>
+        <span class="page-indicator">02 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="title-hero">
+        我们曾实测 <span class="danger">1,473 场 AI 代聊</span>，发现 89.5% 全是废话复读
+      </h2>
+      <p class="subtitle-hero">
+        现有方案企图用云端大模型做“虚拟代聊”与“星盘玄学配对”。我们曾亲手做过这个版本，实测证明：<strong>这条路是死胡同！</strong>
+      </p>
+
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="card card-danger">
+          <div class="ui-frame" style="height: 280px; margin-bottom: 20px;">
+            <img src="./assets/phase2-pitfalls/01-restaurant-30rounds-slop.png" alt="30 Rounds Slop" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div class="big-metric" style="color:var(--danger)">89.5%</div>
+          <div class="metric-label" style="color:var(--danger)">语义精确重复</div>
+          <div class="metric-desc">两台 Agent 在餐厅代聊 19 轮，反复问“喜欢什么咖啡”、“今晚月色真美”，关系虚高刷满，无法转化为线下行动。</div>
+        </div>
+
+        <div class="card card-danger">
+          <div class="ui-frame" style="height: 280px; margin-bottom: 20px;">
+            <img src="./assets/phase2-pitfalls/03-privacy-plaintext-form.png" alt="Plaintext Form" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div class="big-metric" style="color:var(--danger)">0 防护</div>
+          <div class="metric-label" style="color:var(--danger)">敏感隐私裸奔</div>
+          <div class="metric-desc">相亲表单明文收集性取向、资产与三观，数据直传公有云，造成极大的合规风险与用户心理防线崩溃。</div>
+        </div>
+
+        <div class="card card-danger">
+          <div class="ui-frame" style="height: 280px; margin-bottom: 20px;">
+            <img src="./assets/phase2-pitfalls/02-bazi-astrology-score.png" alt="Bazi Astrology" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div class="big-metric" style="color:var(--danger)">黑盒</div>
+          <div class="metric-label" style="color:var(--danger)">玄学算命打分</div>
+          <div class="metric-desc">通过生辰八字与星盘生造匹配度，缺乏事实依据与知识图谱支撑，无法向高认知用户自圆其说。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span>结论：<strong>坚决推翻假聊与黑盒算命！</strong>转向 Phase 3 端侧确定性重构与真实履约</span>
+      </div>
+      <div>Phase 2 踩坑实录 · 真实审计数据源自初赛数据库</div>
+    </div>
+
+    <aside class="notes-content">
+      评委老师们可能会问：很多项目都在做 Agent 代聊，你们为什么不做？<br>
+      因为我们亲手踩过这个坑！在 Phase 2，我们实测了 1,473 场多轮代聊，发现 89.5% 都在复读，而且用户隐私在明文表单里裸奔，匹配分沦为八字算命。<br>
+      我们团队只用了 20 秒做出战略决断：<strong>彻底砍掉虚假代聊！</strong>把 AI 的能力收缩到端侧特征提炼，用确定性图谱防刷分。
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 3 · 解法与差异化优势：Phase 3 确定性重构 (35s) ==================== -->
+  <section class="slide" data-index="2" data-budget="35" data-title="3｜解法与差异化优势">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag" style="background:var(--ok-bg); border-color:var(--ok); color:var(--ok)">03 · 我们的解法 · Phase 3 确定性重构</span>
+        <span class="header-subtag">端侧混合推理 · 严密治理闭环</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 1:00 - 1:35 (35s)</span>
+        <span class="page-indicator">03 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="title-hero">
+        四大差异化壁垒：<span class="highlight">不代聊、只建联、重隐私、真履约</span>
+      </h2>
+      <p class="subtitle-hero">
+        我们在 Floatboat v0.5.0 中完成架构全面换代，将系统打造成安全、可信、高效的离线社交协议。
+      </p>
+
+      <div class="grid-4" style="margin-top: 24px;">
+        <div class="card card-accent">
+          <div class="big-metric" style="color:var(--accent)">端侧</div>
+          <div class="metric-label">混合推理架构</div>
+          <div class="metric-desc">端侧小模型与本地 Embedding 负责语义提炼，结合确定性六关系图谱算法防刷分，<strong>0 云端 Token 泄漏</strong>。</div>
+        </div>
+
+        <div class="card card-ok">
+          <div class="big-metric" style="color:var(--ok)">代码级</div>
+          <div class="metric-label">五类敏感词硬拦截</div>
+          <div class="metric-desc">性、政、宗、身、财在输入端直接打码 <code>[▓▓▓]</code>，留存红色 <code>blocked</code> 审计，任何隐私绝不进知识库。</div>
+        </div>
+
+        <div class="card card-accent">
+          <div class="big-metric" style="color:var(--purple)">简报卡</div>
+          <div class="metric-label">双向破冰凭证</div>
+          <div class="metric-desc">绝不伪造对话，仅产出双方共同阅读书影引文与<strong>明确话题避雷禁区</strong>，将破冰成本压缩至 0。</div>
+        </div>
+
+        <div class="card card-ok">
+          <div class="big-metric" style="color:var(--ok)">HMAC</div>
+          <div class="metric-label">防爽约保证金闭环</div>
+          <div class="metric-desc">集成 Waffo 真实支付，双方预存到场防爽约保证金，扫码到场自动解冻，形成不可篡改的商业履约。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span>单一事实源：18 个测试文件 / 135 个单测 481ms 持续全绿通过</span>
+      </div>
+      <div>Floatboat v0.5.0 架构升级</div>
+    </div>
+
+    <aside class="notes-content">
+      基于前期教训，我们在 Phase 3 确立了四大不可动摇的差异化壁垒：<br>
+      第一，<strong>端侧混合推理</strong>：用端侧模型提炼特征，零云端 Token 成本；<br>
+      第二，<strong>代码级硬拦截</strong>：五类敏感词在入口直接打码，留存审计；<br>
+      第三，<strong>双向破冰简报卡</strong>：这是我们的核心交付物，不假聊，只提供真实共同引文与避雷禁区；<br>
+      第四，<strong>防爽约保证金</strong>：用 Waffo 解决陌生人社交最大的痛点——线下爽约。
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 4 · 产品逻辑流 1-7 步 (40s) ==================== -->
+  <section class="slide" data-index="3" data-budget="40" data-title="4｜产品逻辑流 1-7 步">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag">04 · 产品闭环体系</span>
+        <span class="header-subtag">1-7 步产品核心逻辑流（端到端）</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 1:35 - 2:15 (40s)</span>
+        <span class="page-indicator">04 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="title-hero">
+        从脱敏输入到线下履约的 <span class="highlight">7 步确定性流转</span>
+      </h2>
+      <p class="subtitle-hero">
+        系统遵循严格的“判·名·证”治理三问，每一步都产生可持久化、不可篡改的审计回执。
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; margin-top: 24px;">
+        <div class="step-box">
+          <div class="step-idx">STEP 01</div>
+          <div class="step-title">脱敏输入</div>
+          <div class="step-body">用户提交自由文本，混合个人兴趣与生活偏好。</div>
+        </div>
+
+        <div class="step-box" style="border-color: var(--danger);">
+          <div class="step-idx" style="color:var(--danger);">STEP 02</div>
+          <div class="step-title">红线拦截</div>
+          <div class="step-body">五类敏感词硬过滤，打码 <code>[▓]</code> 并生成 blocked 审计。</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-idx">STEP 03</div>
+          <div class="step-title">档案抽取</div>
+          <div class="step-body">端侧模型抽取 7 维高精属性与置信度证据。</div>
+        </div>
+
+        <div class="step-box" style="border-color: var(--accent);">
+          <div class="step-idx">STEP 04</div>
+          <div class="step-title">图谱计算</div>
+          <div class="step-body">六关系知识图谱 + 六维动态加权，毫秒可解释匹配。</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-idx">STEP 05</div>
+          <div class="step-title">沙箱锚定</div>
+          <div class="step-body">星城居民沿 36×26 地图进馆，回传 appliedCommandId。</div>
+        </div>
+
+        <div class="step-box" style="border-color: var(--purple);">
+          <div class="step-idx" style="color:var(--purple);">STEP 06</div>
+          <div class="step-title">装配简报</div>
+          <div class="step-body">装配《破冰简报卡》，提取共同书影引文与避雷清单。</div>
+        </div>
+
+        <div class="step-box" style="border-color: var(--ok);">
+          <div class="step-idx" style="color:var(--ok);">STEP 07</div>
+          <div class="step-title">履约锁定</div>
+          <div class="step-body">双方支付防爽约押金，HMAC-SHA256 签名入总账。</div>
+        </div>
+      </div>
+
+      <div class="card card-accent" style="margin-top: 32px; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-size: 16px; font-weight: 700; color: var(--text-1);">
+          🔒 严格人机分权：Agent 负责前置计算与沙箱模拟，第 6 步破冰授权与第 7 步押金支付必须由真人签字确认！
+        </div>
+        <span class="header-tag" style="background:var(--ok-bg); color:var(--ok); border-color:var(--ok);">符合合规三原则</span>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span>全流程通过本地 SQLite 与事务回执落盘，断网断电数据无损</span>
+      </div>
+      <div>治理三问：判（动作清单）· 名（身份隔离） · 证（凭证落盘）</div>
+    </div>
+
+    <aside class="notes-content">
+      评委请看大屏幕，这是我们端到端的 7 步逻辑流：<br>
+      从用户输入、代码级打码拦截、抽取 7 维属性，到六关系图谱计算；然后沙箱小人寻路进馆映射真实物理状态；<br>
+      最关键的是第 6 步和第 7 步：系统装配出带共同引文的《破冰简报卡》，并由双方签署确认，支付防爽约押金。<br>
+      Agent 绝不越权替人做社交决策，人机边界极度分明。
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 5 · 理想客户旅程 1-7 步：Alex 的真实故事 (45s) ==================== -->
+  <section class="slide" data-index="4" data-budget="45" data-title="5｜客户旅程：独立开发者 Alex 的故事">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag">05 · 真实落地场景</span>
+        <span class="header-subtag">理想客户旅程：独立开发者 Alex 的半日相遇</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 2:15 - 3:00 (45s)</span>
+        <span class="page-indicator">05 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="split-2">
+        <div>
+          <h2 class="title-hero">
+            Alex 离开电脑后的 <span class="highlight">4 小时真实旅程</span>
+          </h2>
+          <p class="subtitle-hero">
+            独立开发者 Alex 正在上海写代码，周末想找人聊《三体》与系统架构，但厌倦了刷匹配软件。
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="step-box">
+              <span class="step-idx">14:00 · 离席委托</span>
+              <div class="step-title">提交原始笔记并合上电脑</div>
+              <div class="step-body">文中包含对科幻书单的喜爱，也随手记下了“最近收入浮动”与“体检甲状腺”的焦虑。</div>
+            </div>
+            <div class="step-box" style="border-color:var(--danger)">
+              <span class="step-idx" style="color:var(--danger)">14:02 · 本地守护</span>
+              <div class="step-title">端侧拦截收入与健康敏感词</div>
+              <div class="step-body">系统就地打码，收入与健康词汇被阻断在沙箱之外，生成透明审计单。</div>
+            </div>
+            <div class="step-box" style="border-color:var(--accent)">
+              <span class="step-idx">15:30 · 图谱匹配</span>
+              <div class="step-title">在书店节点与同频者匹配</div>
+              <div class="step-body">与同样在书店分身的 Elena 命中六维交集（系统架构 92 分、硬科幻 95 分）。</div>
+            </div>
+            <div class="step-box" style="border-color:var(--ok)">
+              <span class="step-idx" style="color:var(--ok)">18:00 · 回归决策</span>
+              <div class="step-title">打开电脑，收到《破冰简报》与押金确认</div>
+              <div class="step-body">清晰看到两人的共同书单，一键支付 20 元防爽约保证金，约定晚间在先锋书店见。</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="ui-frame" style="height: 290px;">
+            <img src="./assets/02-knowledge-graph-evidence.png" alt="Knowledge Graph" style="width:100%; height:100%; object-fit:cover;" />
+            <div class="ui-badge-overlay"><span class="dot"></span><span>六维知识图谱证据（双语原文证据）</span></div>
+          </div>
+          <div class="ui-frame" style="height: 290px;">
+            <img src="./assets/03-sensitive-blocked-audit.png" alt="Sensitive Blocked Audit" style="width:100%; height:100%; object-fit:cover;" />
+            <div class="ui-badge-overlay"><span class="dot"></span><span>五类敏感词红色 blocked 审计硬凭证</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span>Alex 无需花费 2 小时在线刷人，回来直接拿到带证据的最终交付物</span>
+      </div>
+      <div>真实客户画像：高知、注重隐私、反感低效闲聊的知识工作者</div>
+    </div>
+
+    <aside class="notes-content">
+      请大家跟随 Alex 的视角：下午 2 点他合上电脑专心工作；系统在后台自动守护，把他的收入和健康焦虑完全阻断；<br>
+      在后台沙箱中，系统帮他匹配到了同样喜欢《三体》和分布式架构的设计师 Elena。<br>
+      下午 6 点 Alex 回来，看到的不是成百上千条未读消息，而是一张装配好的《破冰简报卡》：上面列出了他们都读过的三本书，并标明了避雷话题。<br>
+      Alex 爽快地付了 20 元防爽约押金，晚上 7 点准时在书店见面。
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 6 · 核心卖点高密摘要：破冰简报 + 押金闭环 (45s) ==================== -->
+  <section class="slide" data-index="5" data-budget="45" data-title="6｜核心卖点两页摘要：破冰简报与押金">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag" style="background:var(--ok-bg); color:var(--ok); border-color:var(--ok);">06 · 核心卖点高密摘要</span>
+        <span class="header-subtag">两大杀手锏：双向破冰简报卡 + Waffo 防爽约押金</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 3:00 - 3:45 (45s)</span>
+        <span class="page-indicator">06 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="split-2">
+        <!-- 卖点 A：破冰简报卡 -->
+        <div class="card card-accent" style="display:flex; flex-direction:column; justify-content:space-between; height: 100%;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <span class="header-tag">杀手锏 01 · 社交交付物</span>
+              <span style="font-family:var(--font-mono); font-size:14px; color:var(--accent);">NETWORKING BRIEF</span>
+            </div>
+            <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 16px; color: var(--text-1);">
+              双向《破冰简报卡》
+            </h3>
+            <p style="font-size: 16px; line-height: 1.6; color: var(--text-2); margin-bottom: 24px;">
+              彻底废除 AI 代聊，给双方交付一张<strong>“零尴尬破冰指南”</strong>：
+            </p>
+
+            <div style="background:rgba(0,0,0,0.4); border:1px solid var(--border-accent); border-radius:12px; padding:20px; font-family:var(--font-mono); font-size:14px; line-height:1.7;">
+              <div style="color:var(--ok); font-weight:700; margin-bottom:8px;">✓ 共同阅读交集（自动提取原文）</div>
+              <div style="color:var(--text-2); margin-bottom:12px;">• 《Designing Data-Intensive Applications》第 5 章多副本复制</div>
+              <div style="color:var(--danger); font-weight:700; margin-bottom:8px;">⚠️ 双方禁区白名单（红线严格避雷）</div>
+              <div style="color:var(--text-3);">• 禁止讨论：薪资收入、公司裁员、情感婚恋、宗教倾向</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; font-size: 14px; color: var(--text-3);">
+            价值：把线下第一次打招呼的准备时间从 30 分钟压缩至 30 秒。
+          </div>
+        </div>
+
+        <!-- 卖点 B：防爽约保证金闭环 -->
+        <div class="card card-ok" style="display:flex; flex-direction:column; justify-content:space-between; height: 100%;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <span class="header-tag" style="background:var(--ok-bg); color:var(--ok); border-color:var(--ok);">杀手锏 02 · 商业履约闭环</span>
+              <span style="font-family:var(--font-mono); font-size:14px; color:var(--ok);">WAFFO LEDGER</span>
+            </div>
+            <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 16px; color: var(--text-1);">
+              双向到场防爽约保证金
+            </h3>
+            <p style="font-size: 16px; line-height: 1.6; color: var(--text-2); margin-bottom: 24px;">
+              绝非硬凑的“空气 VIP”，而是针对陌生人社交爽约顽疾的<strong>真实金融契约</strong>：
+            </p>
+
+            <div class="ui-frame" style="height: 240px; margin-bottom: 16px;">
+              <img src="./assets/04-waffo-hmac-ledger.png" alt="Waffo Ledger" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+
+            <div style="font-size: 14px; color: var(--text-2); line-height: 1.5;">
+              • <strong>履约闭环：</strong>双方锁定 20-50 元保证金，场馆前台扫码解冻，爽约方押金划归守约方与场馆佣金。<br>
+              • <strong>安全保障：</strong>全流程通过 HMAC-SHA256 签名，账本不可篡改。
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; font-size: 14px; color: var(--text-3);">
+            商业本质：从陌生人社交跃迁为高净值线下场景流量分发与履约履约体系。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span>两页核心摘要：用产品机制取代虚假对话，用经济手段保障真实见面</span>
+      </div>
+      <div>Waffo 商业闭环 · 线下场馆分账佣金体系</div>
+    </div>
+
+    <aside class="notes-content">
+      这是整场路演最具商业说服力的一页！请评委看我们的两大杀手锏：<br>
+      左边是《破冰简报卡》：我们不让 Agent 代聊，而是提取出双方都读过的专业书章节，以及绝对不能聊的禁区话题。见面直接聊干货，彻底避免尴尬；<br>
+      右边是我们的商业闭环：Waffo 防爽约保证金。陌生人社交最大的成本是“被放鸽子”。我们用真金白银做押金锁定，双方到场扫码退还，爽约则扣除作为场馆赔偿。这才是可落地的商业模式！
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 7 · 关键卡点突破：大词提炼与架构蜕变 (40s) ==================== -->
+  <section class="slide" data-index="6" data-budget="40" data-title="7｜关键卡点突破：大词提炼">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag">07 · 工程卡点攻坚</span>
+        <span class="header-subtag">四大关键卡点突破 · 拒绝枝节，大词提炼</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 3:45 - 4:25 (40s)</span>
+        <span class="page-indicator">07 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="title-hero">
+        四大硬核卡点突破：<span class="highlight">大词提炼与技术攻坚</span>
+      </h2>
+      <p class="subtitle-hero">
+        我们不讲琐碎 Bug，仅提炼团队在黑客松期间死磕打穿的四大架构级卡点：
+      </p>
+
+      <div class="grid-4" style="margin-top: 24px;">
+        <div class="card">
+          <div style="font-family:var(--font-mono); font-size:14px; color:var(--danger); margin-bottom:8px;">CHALLENGE 01</div>
+          <div class="metric-label" style="font-size:24px; color:var(--text-1);">长程语义漂移</div>
+          <div style="margin: 12px 0; height: 2px; background: var(--danger);"></div>
+          <div class="metric-desc">
+            <strong>突破方式：</strong>彻底废除多轮自由代聊，转向<strong>端侧混合推理 + 确定性六关系图谱</strong>，将语义漂移率从 89.5% 压缩至 0。
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-family:var(--font-mono); font-size:14px; color:var(--warn); margin-bottom:8px;">CHALLENGE 02</div>
+          <div class="metric-label" style="font-size:24px; color:var(--text-1);">隐私无边界裸奔</div>
+          <div style="margin: 12px 0; height: 2px; background: var(--warn);"></div>
+          <div class="metric-desc">
+            <strong>突破方式：</strong>前置部署<strong>代码级五类敏感词硬拦截</strong>，执行 <code>[▓▓▓]</code> 打码并写入审计日志，任何私密绝对不进知识库。
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-family:var(--font-mono); font-size:14px; color:var(--accent); margin-bottom:8px;">CHALLENGE 03</div>
+          <div class="metric-label" style="font-size:24px; color:var(--text-1);">端口漂移与断连</div>
+          <div style="margin: 12px 0; height: 2px; background: var(--accent);"></div>
+          <div class="metric-desc">
+            <strong>突破方式：</strong>攻克动态 Host 环境下 403 端口漂移顽疾，自研心跳重试机制，实现<strong>8 秒跨端口无损自愈</strong>。
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-family:var(--font-mono); font-size:14px; color:var(--ok); margin-bottom:8px;">CHALLENGE 04</div>
+          <div class="metric-label" style="font-size:24px; color:var(--text-1);">假虚拟与假闭环</div>
+          <div style="margin: 12px 0; height: 2px; background: var(--ok);"></div>
+          <div class="metric-desc">
+            <strong>突破方式：</strong>拒绝空气 VIP，接通 <strong>Waffo 真实支付 + HMAC-SHA256 签名</strong>，锁定到场防爽约保证金，构建线下真实分账。
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-ok" style="margin-top: 36px; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size:16px; font-weight:700; color:var(--text-1);">
+          🛠 质量实证：18 个测试套件 / 135 个单测用例 481ms 全自动化跑通，代码库已具备工业级交付基准！
+        </span>
+        <span class="header-tag" style="background:var(--ok-bg); color:var(--ok); border-color:var(--ok);">NODE 22 全绿</span>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span>工程文化：用确定性系统工程解决不确定性大模型顽疾</span>
+      </div>
+      <div>Floatboat Workbench v0.5.0 架构升级</div>
+    </div>
+
+    <aside class="notes-content">
+      很多评委非常关心我们的工程能力。在比赛期间，我们用大词提炼了四大卡点的突破：<br>
+      第一，<strong>长程语义漂移</strong>：我们砍掉自由对话，用混合图谱降到 0 漂移；<br>
+      第二，<strong>隐私裸奔</strong>：用代码级硬拦截筑起红线；<br>
+      第三，<strong>端口漂移断连</strong>：实现了 8 秒跨端口无损自愈；<br>
+      第四，<strong>假闭环</strong>：接通 Waffo 真实 HMAC 支付账本。<br>
+      全工程 135 个测试用例持续全绿，这是我们对技术的最大敬畏。
+    </aside>
+  </section>
+
+  <!-- ==================== SLIDE 8 · 下一步规划与天使轮融资 (35s) ==================== -->
+  <section class="slide" data-index="7" data-budget="35" data-title="8｜下一步规划与天使轮融资">
+    <div class="slide-header">
+      <div class="header-left">
+        <span class="header-tag" style="background:linear-gradient(135deg,var(--accent),var(--purple)); color:#fff; border:none;">08 · 未来路线与融资</span>
+        <span class="header-subtag">商业路线图 · 开启天使轮融资</span>
+      </div>
+      <div class="header-right">
+        <span class="time-budget">⏱ 4:25 - 5:00 (35s)</span>
+        <span class="page-indicator">08 / 08</span>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="split-2">
+        <div>
+          <h2 class="title-hero">
+            从黑客松冠军原型，走向<br>
+            <span class="highlight">新一代可信社交基础设施</span>
+          </h2>
+          <p class="subtitle-hero">
+            我们正在开启天使轮融资，加速核心算法迭代与线下高净值场馆联盟拓展。
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card" style="padding:20px;">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+                <span class="header-tag" style="font-size:12px; padding:3px 10px;">Q1-Q2 规划</span>
+                <strong style="font-size:18px; color:var(--text-1);">上海 50+ 精品独立书店/咖啡馆网络接入</strong>
+              </div>
+              <div style="font-size:14px; color:var(--text-3);">打通线下场馆 POS 扫码核销接口，实现防爽约保证金自动化核销与双向分账。</div>
+            </div>
+
+            <div class="card" style="padding:20px;">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+                <span class="header-tag" style="font-size:12px; padding:3px 10px;">Q3-Q4 规划</span>
+                <strong style="font-size:18px; color:var(--text-1);">开源端侧 Agent 社交协议规范</strong>
+              </div>
+              <div style="font-size:14px; color:var(--text-3);">向开发者社区开放六关系图谱与隐私脱敏标准，让每个人都能运行自己的端侧社交分身。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-accent" style="display:flex; flex-direction:column; justify-content:center; padding:48px; text-align:center;">
+          <div style="font-size:20px; font-weight:700; color:var(--accent); margin-bottom:12px;">ANGEL ROUND FINANCING</div>
+          <div class="big-metric" style="color:var(--text-1); font-size:64px; margin-bottom:16px;">
+            ¥ 300 - 500 <span style="font-size:32px; font-weight:600; color:var(--text-2);">万</span>
+          </div>
+          <div style="font-size:16px; color:var(--text-2); margin-bottom:32px; line-height:1.6;">
+            出让 10% - 15% 股权<br>
+            资金用途：60% 端侧隐私架构与算法研发 · 30% 线下高净值场馆BD · 10% 合规与团队运营
+          </div>
+
+          <div style="background:rgba(255,255,255,0.06); padding:20px; border-radius:12px; border:1px solid var(--border);">
+            <div style="font-size:18px; font-weight:800; color:var(--text-1);">联系我们 · 共筑可信社交未来</div>
+            <div style="font-family:var(--font-mono); font-size:15px; color:var(--accent); margin-top:8px;">Daisy YU (Product Lead) · daisy@twin-city.ai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-hints">
+        <span>谢谢各位评委与投资人！欢迎提问交流与体验演示。</span>
+      </div>
+      <div>Agent Networking 团队 · 全体致谢</div>
+    </div>
+
+    <aside class="notes-content">
+      最后是我们的路线图与融资规划：<br>
+      在未来半年，我们将深耕上海 50 家以上的精品书店与咖啡馆，落地防爽约履约网络；同时我们将开源端侧社交协议。<br>
+      我们正在寻求 300 到 500 万人民币的天使轮融资，用于进一步巩固端侧混合推理算法壁垒和线下场景拓展。<br>
+      感谢各位评委的时间，我们期待与您一起，把人类从无休止的算法信息流中解放出来，回归真实、可信的现实连接！
+    </aside>
+  </section>
+
+</div>
+
+<!-- Speaker Notes Drawer (Toggled by 'N' key) -->
+<div id="notes-drawer">
+  <div class="notes-header">
+    <h4><span>🎙 主讲人逐屏黄金口播提词器</span> <span style="font-size:12px; color:var(--text-3); font-weight:normal;">(按 N 键关闭/打开)</span></h4>
+    <span id="drawer-timer" style="font-family:var(--font-mono); font-size:16px; color:var(--accent); font-weight:bold;">00:00 / 05:00</span>
+  </div>
+  <div class="notes-content" id="active-note-text">
+    提词器内容加载中...
+  </div>
+</div>
+
+<!-- Video Failover Modal (Toggled by 'V' key) -->
+<div id="video-backup-modal">
+  <div style="margin-bottom:16px; display:flex; align-items:center; gap:16px;">
+    <span style="font-size:18px; font-weight:bold; color:var(--accent);">⚠️ 容灾视频回放通道 (按 V 退出 · Space 播放/暂停)</span>
+  </div>
+  <iframe id="backup-video-element" src="./showreel.html" style="width:85%; max-width:1600px; aspect-ratio:16/9; border:none; border-radius:12px; box-shadow:0 0 80px rgba(56,189,248,0.3);"></iframe>
+</div>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage-viewport');
+  const drawer = document.getElementById('notes-drawer');
+  const activeNoteText = document.getElementById('active-note-text');
+  const drawerTimer = document.getElementById('drawer-timer');
+  const videoModal = document.getElementById('video-backup-modal');
+  const videoEl = document.getElementById('backup-video-element');
+
+  let current = 0;
+  let timerInterval = null;
+  let elapsedSeconds = 0;
+
+  // Fit Stage to Window (1920x1080 fixed aspect)
+  function resizeStage() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const scale = Math.min(w / 1920, h / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
+  window.addEventListener('resize', resizeStage);
+  resizeStage();
+
+  // Update Notes Display
+  function updateNotes() {
+    const activeSlide = slides[current];
+    const notesSource = activeSlide.querySelector('aside.notes-content');
+    if (notesSource) {
+      activeNoteText.innerHTML = notesSource.innerHTML;
+    } else {
+      activeNoteText.innerHTML = "当前页无额外提词。";
+    }
+  }
+
+  // Go to Slide
+  function go(index) {
+    if (index < 0 || index >= slides.length) return;
+    slides[current].classList.remove('is-active');
+    current = index;
+    slides[current].classList.add('is-active');
+    updateNotes();
+    history.replaceState(null, '', `#/${current + 1}`);
+  }
+
+  // Timer logic
+  function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const s = String(elapsedSeconds % 60).padStart(2, '0');
+      drawerTimer.textContent = `${m}:${s} / 05:00`;
+    }, 1000);
+  }
+
+  // Keyboard Navigation
+  window.addEventListener('keydown', (e) => {
+    startTimer();
+
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      go(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      go(slides.length - 1);
+    } else if (e.key === 'n' || e.key === 'N') {
+      drawer.classList.toggle('is-open');
+    } else if (e.key === 'v' || e.key === 'V') {
+      videoModal.classList.toggle('is-active');
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    } else if (e.key === 'Escape') {
+      drawer.classList.remove('is-open');
+      videoModal.classList.remove('is-active');
+    }
+  });
+
+  // URL hash sync
+  function syncFromHash() {
+    const match = location.hash.match(/#\/(\d+)/);
+    if (match) {
+      const idx = parseInt(match[1], 10) - 1;
+      go(idx);
+    } else {
+      go(0);
+    }
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  syncFromHash();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "voice_b4_02",
+  "speaker": "晓晓",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "target_start": 105.0,
+  "target_end": 118.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 43375000,
+      "text": "每一分匹配度，都附带原文摘录与置信度。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 43875000,
+      "duration": 80875000,
+      "text": "当两位用户契合时，系统不会替他们假聊发微信，而是输出一份优雅的《双向破冰简报卡》！"
+    }
+  ]
+}

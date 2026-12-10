@@ -1,0 +1,21 @@
+{
+  "id": "voice_b6_01",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 155.0,
+  "target_end": 161.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 68625000,
+      "text": "全仓 18 个核心文件，135 项自动化单测在 478 毫秒内全部通过。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 69125000,
+      "duration": 41625000,
+      "text": "零云端 Token 成本，百分之百本地确定性。"
+    }
+  ]
+}

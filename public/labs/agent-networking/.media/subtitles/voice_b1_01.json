@@ -1,0 +1,21 @@
+{
+  "id": "voice_b1_01",
+  "speaker": "云希",
+  "voice": "zh-CN-YunxiNeural",
+  "target_start": 0.0,
+  "target_end": 12.0,
+  "boundaries": [
+    {
+      "type": "SentenceBoundary",
+      "offset": 1000000,
+      "duration": 77750000,
+      "text": "在快节奏的现代生活中，每个人都渴望找到同频的伙伴，却又疲于应付无休止的机械社交。"
+    },
+    {
+      "type": "SentenceBoundary",
+      "offset": 78250000,
+      "duration": 41000000,
+      "text": "如果你的数字分身，能替你先行漫游世界呢？"
+    }
+  ]
+}
