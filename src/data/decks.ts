@@ -975,6 +975,63 @@ export const DECKS: Deck[] = [
     description:
       "点一下召唤七八个角色，拆开看：专家是本地插件目录里的提示词，专家团是把分工、阶段、裁决写进团长提示词的一套协作规矩。16 页逐段对照原片。",
   },
+  {
+    slug: "ai-review-capacity",
+    title: "AI 越快，人为何越累？ — 智能体审阅容量方法",
+    year: "2026",
+    date: "2026-12-09",
+    source: "洪某越级单刷 · BV159kzzZEFa",
+    sourceUrl: "https://www.bilibili.com/video/BV159kzzZEFa",
+    pdf: "/decks/ai-review-capacity.pdf",
+    description:
+      "AI 把写代码变快后，审阅、验证和返工挤进同一个工作日。13 页从访谈里的三个数字出发，给出按审阅容量决定开工量的方法。",
+    links: [{ label: "skill 包 · 10 KB", href: "/decks/skills/ai-review-capacity-skill.zip" }],
+  },
+  {
+    slug: "ai-coding-pilot",
+    title: "AI 编码之后，交付变快了吗？ — 团队试点方法",
+    year: "2026",
+    date: "2026-12-09",
+    source: "PatternSight · BV1znss6AEjh",
+    sourceUrl: "https://www.bilibili.com/video/BV1znss6AEjh",
+    pdf: "/decks/ai-coding-pilot.pdf",
+    description:
+      "从开发者社区问答出发：实现、评审、返工、发布四段全过程计时；用两周试点和一组对照，决定是否扩大 AI 编码。",
+    links: [{ label: "skill 包 · 13 KB", href: "/decks/skills/ai-coding-pilot-skill.zip" }],
+  },
+  {
+    slug: "game-tools-agent-orchestration",
+    title: "游戏研发工具 Agent 编排 — 12 周课纲",
+    year: "2026",
+    date: "2026-12-09",
+    source: "原创课纲 · 小黄鳝e 公众号文章为起点",
+    pdf: "/decks/game-tools-agent-orchestration.pdf",
+    description:
+      "面向策划、技术美术、QA 与工具开发：12 周、96 小时、三个逐级加难的项目，从素材规范问答到批量预检、候选包分诊。",
+    links: [{ label: "22 KB 详细课纲", href: "/decks/game-tools-syllabus.md" }],
+  },
+  {
+    slug: "duo-engineering",
+    title: "Duo Engineering — 两个人，一台电脑",
+    year: "2026",
+    date: "2026-12-01",
+    source: "Koala聊开源 · BV1b9J16aEfT",
+    sourceUrl: "https://www.bilibili.com/video/BV1b9J16aEfT",
+    pdf: "/decks/duo-engineering.pdf",
+    description:
+      "2000 年 Google 索引停更五个月，两个刚来不久的人用一台电脑把公司拉回来。15 页把故事拆成五条能写进文件的机制。",
+  },
+  {
+    slug: "gpt62-3d-studio",
+    title: "用 GPT 6.2 搭起 3D 工作室 — Astra 统筹，Sol 建模",
+    year: "2026",
+    date: "2026-12-04",
+    source: "好白一只鲸 · BV1hf1vzUEbB",
+    sourceUrl: "https://www.bilibili.com/video/BV1hf1vzUEbB",
+    pdf: "/decks/gpt62-3d-studio.pdf",
+    description:
+      "一张俯视图定布局，灰盒先走一遍，再用模块化房屋、桥和灯塔替换；Blender 建模，UE 试玩。9 页拆开一条可复用的 3D 工作室流水线。",
+  },
 ];
 
 // The shelf reads in array order; sorting by slug means a deck lands
