@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TwinCity · Agent Networking 决赛交付矩阵总览</title>
+<style>
+:root {
+  --bg: #090D16;
+  --fg: #F8FAFC;
+  --muted: #94A3B8;
+  --surface: #111827;
+  --surface-alt: #1E293B;
+  --border: rgba(148, 163, 184, 0.18);
+  --brand: #38BDF8;
+  --accent: #818CF8;
+  --accent-2: #FB7185;
+  --ok: #34D399;
+  --font-body: system-ui, -apple-system, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  padding: 40px 20px 80px 20px;
+}
+.hero {
+  max-width: 1120px;
+  margin: 0 auto 48px auto;
+  text-align: center;
+}
+.badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+h1 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #FFF 40%, var(--brand) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.subtitle {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 780px;
+  margin: 0 auto 32px auto;
+}
+.grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.2);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.card-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+.tag-brand { background: rgba(56, 189, 248, 0.15); color: var(--brand); }
+.tag-accent { background: rgba(129, 140, 248, 0.15); color: var(--accent); }
+.tag-ok { background: rgba(52, 211, 153, 0.15); color: var(--ok); }
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.card-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface-alt);
+  color: #fff;
+  border: 1px solid var(--border);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.card-btn:hover {
+  background: var(--brand);
+  color: #090D16;
+  border-color: var(--brand);
+}
+.card-btn-primary {
+  background: var(--brand);
+  color: #090D16;
+  border-color: var(--brand);
+}
+.card-btn-primary:hover {
+  background: #7dd3fc;
+}
+.metrics-row {
+  max-width: 1120px;
+  margin: 48px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.metric-box {
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.metric-num {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.metric-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer {
+  max-width: 1120px;
+  margin: 60px auto 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+@media (max-width: 768px) {
+  h1 { font-size: 28px; }
+  .metrics-row { grid-template-columns: repeat(2, 1fr); }
+  .footer { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">HACKATHON 2026 · FINAL SUBMISSION</span>
+  <h1>TwinCity · Agent Networking 决赛交付矩阵</h1>
+  <p class="subtitle">
+    离开电脑后，让数字孪生替你完成<strong>端侧确定性社交破冰与真实履约闭环</strong>。<br>
+    纯确定性时序引擎驱动 · 零云端Token依赖 · 代码级五类隐私硬拦截 · Waffo到场保证金闭环
+  </p>
+</div>
+
+<div class="metrics-row">
+  <div class="metric-box">
+    <div class="metric-num">165s</div>
+    <div class="metric-label">确定性单根时间线总长</div>
+  </div>
+  <div class="metric-box">
+    <div class="metric-num">8 屏</div>
+    <div class="metric-label">Demo Day 路演大字推焦版</div>
+  </div>
+  <div class="metric-box">
+    <div class="metric-num">135 绿</div>
+    <div class="metric-label">全栈自动化用例 478ms 全通</div>
+  </div>
+  <div class="metric-box">
+    <div class="metric-num">0 Token</div>
+    <div class="metric-label">核心链路完全本地确定性</div>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- Card 1: 3min Showreel -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-tag tag-brand">DETERMINISTIC SHOWREEL</span>
+      <span style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">165s · 4950帧</span>
+    </div>
+    <h2 class="card-title">3分钟全景确定性路演视频</h2>
+    <p class="card-desc">
+      基于 Hyperframes 确定性播放内核构建的 1920×1080 交互式全景路演。包含实时黑客松系统时钟、6大节拍时序、1,473场假聊漂移避坑实录与星城沙箱全链路。
+    </p>
+    <a href="./agent-networking-3min-showreel.html" class="card-btn card-btn-primary">▶ 启动 3分钟路演播放器</a>
+  </div>
+
+  <!-- Card 2: 8-Screen Roadshow Deck -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-tag tag-accent">DEMO DAY DECK</span>
+      <span style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">8 屏 · 5分钟标准</span>
+    </div>
+    <h2 class="card-title">全新 8 屏路演 PPT</h2>
+    <p class="card-desc">
+      严格契约化 8 屏大字推焦演示文稿。专为 Demo Day 5分钟现场路演设计，支持键盘极速翻页、提词器模式 (N)、全屏演播 (F) 与暗/亮色主题切换。
+    </p>
+    <a href="./Agent-Networking_DemoDay_5分钟路演PPT_v1.0.html" class="card-btn">🖥 浏览 8 屏路演 PPT</a>
+  </div>
+
+  <!-- Card 3: Specification Doc -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-tag tag-ok">SPECIFICATION v1.1</span>
+      <span style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">Git 迭代对齐版</span>
+    </div>
+    <h2 class="card-title">作品说明书与迭代说明</h2>
+    <p class="card-desc">
+      包含丰富星城截图的关键图谱矩阵：两道门硬核底座、用户与问题、产品方案、判/名/证治理三问、赛期增量边界及 1,473 场长程对话漂移实证。
+    </p>
+    <div style="display:flex; gap:10px;">
+      <a href="./Agent-Networking_决赛作品说明书与迭代说明_v1.1_Git迭代对齐版.html" class="card-btn" style="flex:1;">📄 静态 HTML</a>
+      <a href="./Agent-Networking_决赛作品说明书与迭代说明_v1.1_Git迭代对齐版.md" class="card-btn" style="flex:1;">📝 Markdown</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>TWINCITY TEAM · AGENT NETWORKING (LET AGENT FIND YOU FRIENDS)</div>
+  <div>DEPLOYED TO GITHUB PAGES · YHYU13.GITHUB.IO/TWINCITY/</div>
+</div>
+
+</body>
+</html>
