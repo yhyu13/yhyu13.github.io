@@ -451,4 +451,34 @@ export const CRAFT_WORKS: CraftWork[] = [
     meta: "4.5 MB 片 · 725 KB PDF · 14 KB skill",
     tags: ["视觉反馈", "Agent"],
   },
+  {
+    id: "mech-dock",
+    kind: "可玩切片 · 机甲",
+    title: "潮界 07 — 机甲码头",
+    description:
+      "一台机甲、一波潮兽、一座防波堤。侧闪出红圈，飞拳短控，再趁间隙反击；原创切片，不是原作复刻。",
+    href: "/labs/mech-dock/index.html",
+    meta: "1.9 MB · 单文件",
+    tags: ["游戏原型", "WebGL"],
+  },
+  {
+    id: "plaza-nights",
+    kind: "可走场景 · 程序化街区",
+    title: "山镇夜市 — 从坡脚走到灯火广场",
+    description:
+      "一座围绕广场铺开的微缩山镇：点街面寻路、封巷看绕行、回放 30 秒街网。原创街区研究，手机可拖动。",
+    href: "/labs/plaza-nights/index.html",
+    meta: "1.9 MB · 单文件",
+    tags: ["游戏原型", "程序化生成"],
+  },
+  {
+    id: "paper-rift",
+    kind: "可玩原型 · 立体书",
+    title: "纸裂岛 — 一本能挖能折的立体书",
+    description:
+      "云海是印在书页上的地面，群岛从中缝立起；挖、填、种树、翻页，都会折纸。原创融合，单文件运行。",
+    href: "/labs/paper-rift/index.html",
+    meta: "1.2 MB · 单文件",
+    tags: ["游戏原型", "交互"],
+  },
 ];
