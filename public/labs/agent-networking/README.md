@@ -1,10 +1,11 @@
 # Agent Networking（Let Agent Find You Friends）
 
 > **方向**：跑　｜　**形态**：可运行的产品  
-> **团队**：Daisy YU Shenghua（产品负责人 / 架构）、张晨（全栈 / 像素星城与端口自愈）、李牧（算法 / 知识图谱与 Waffo 支付）（共 3 人）  
-> **Floatboat 工作台（私密分享口令）**：`fb-networking-final-v050-auth`（已验证全新账号免登可直接进入）  
-> **代码仓库**：`https://github.com/touristkabajist/let-agent-find-you-friends`  
-> **演示视频**：`final-submission/Agent-Networking_3分钟评审视频_v1.0.mp4`（1080P，全程系统时间带秒，免登录直接播放）　｜　**测试账号**：无需登录（经济下单页内一键注册测试号）
+> **团队**：Daisy YU Shenghua（产品负责人 / 架构）、俞航（全栈 / 像素星城与端口自愈）、张西（算法 / 知识图谱与 Waffo 支付）（共 3 人）  
+> **Floatboat 工作台（私密分享口令）**：`rHs-7EzX_aJNEv3K2W3hcsdj1062eVJaJUqPpfgUlKM`  
+> **代码仓库**：https://github.com/touristkabajist/let-agent-find-you-friends  
+> **演示视频**：https://yhyu13.github.io/labs/agent-networking/showreel.html  
+> **全景交付看板**：[index.html](https://yhyu13.github.io/labs/agent-networking/index.html)（整合 3 分钟视频、8 屏胶片与申报说明书全文的深色极客总览页）　｜　**测试账号**：无需登录（经济下单页内一键注册测试号）
 
 ---
 
