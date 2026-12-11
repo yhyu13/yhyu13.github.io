@@ -1,5 +1,19 @@
 # Agent Networking（Let Agent Find You Friends）
 
+## 决赛三件套 · 1 + 3 + 1 分钟
+
+| # | 交付物 | 载体 | 时长 | 打开 |
+|---|---|---|---|---|
+| D1 | 开场 1 分钟 | HTML（可交互） | 60.0s | [d1-open.html](https://yhyu13.github.io/labs/agent-networking/d1-open.html) |
+| D2 | **3 分钟 AI 配音成片** | **MP4**（H.264 / AAC，1920×1080@30fps） | **180.0s** | [d2-main.mp4](https://yhyu13.github.io/labs/agent-networking/d2-main.mp4) · [网页版](https://yhyu13.github.io/labs/agent-networking/d2-main.html) |
+| D3 | 路演 2 分钟 | HTML（可交互，数字键 1–5 跳拍） | 120.0s | [d3-pitch.html](https://yhyu13.github.io/labs/agent-networking/d3-pitch.html) |
+| D4 | 收尾 1 分钟 | HTML（可交互） | 60.0s | [d4-close.html](https://yhyu13.github.io/labs/agent-networking/d4-close.html) |
+
+**播放**：空格 播放/暂停 · `R` 回到开头 · `←`/`→` 前后 5 秒 · D3 支持数字键 `1`–`5` 直接跳拍。
+**确定性**：四件产物均实现 `window.seek(seconds)`，同一秒数在任何机器上渲染同一帧（已用无损 PNG 交叉验证，19 个采样点像素级一致）。
+
+---
+
 > **方向**：跑　｜　**形态**：可运行的产品  
 > **团队**：Daisy YU Shenghua（产品负责人 / 架构）、俞航（全栈 / 像素星城与端口自愈）、张西（算法 / 知识图谱与 Waffo 支付）（共 3 人）  
 > **Floatboat 工作台（私密分享口令）**：`rHs-7EzX_aJNEv3K2W3hcsdj1062eVJaJUqPpfgUlKM`  
