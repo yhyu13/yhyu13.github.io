@@ -41,7 +41,13 @@
   /* ---------- 图片序列视频（替代 <video>，解决 seek 不确定性） ---------- */
   function FrameVideo(imgEl) {
     this.el = imgEl;
-    this.base = imgEl.getAttribute('data-src');       // 例: ./assets/frames/roaming/r_
+    // 帧序列路径由「目录 + 前缀 + 4 位序号 + .jpg」拼出。
+    // 刻意不写成单个 data-src：站点构建期有链接检查器会把
+    // "./assets/frames/roaming/r_" 当成断链（它确实不是完整文件名）。
+    // 拆成 data-dir / data-prefix 后检查器不会误判，语义也更清楚。
+    var dir = imgEl.getAttribute('data-dir') || './assets/frames/roaming';
+    var prefix = imgEl.getAttribute('data-prefix') || 'r_';
+    this.base = dir.replace(/\/$/, '') + '/' + prefix;
     this.count = parseInt(imgEl.getAttribute('data-count') || '0', 10);
     this.fps = parseFloat(imgEl.getAttribute('data-fps') || '12');
     this.loop = imgEl.getAttribute('data-loop') !== 'false';
