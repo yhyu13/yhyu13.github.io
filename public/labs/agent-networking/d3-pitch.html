@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Agent Networking · 路演 2 分钟</title>
+<link rel="stylesheet" href="showreel-style.css">
+<style>
+  /* ---------- D3 专属：结论先行 / 左结论右证据 ----------
+     每一拍左栏固定是结论句（评委只读左边也能懂），右栏才是证据。
+     这是路演页的阅读动线：视线先落在判断上，再看凭什么。 */
+  .scene { padding: 76px 88px 128px 88px; }
+
+  .duo { display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 34px; height: 100%; align-items: center; }
+  .col-l {
+    display: flex; flex-direction: column; justify-content: center;
+    padding-right: 26px; border-right: 1px solid var(--border);
+    height: 100%;
+  }
+  .col-r { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-width: 0; }
+  /* 拍内支撑条：每拍右栏底部一条 mono 脚注，把该拍的"凭什么"落成一行出处。
+     不用 margin-top:auto —— 那会把支撑条推到画布底边，中间留一大片空白，
+     反而更散。固定间距让它紧跟主内容，整栏成为一个紧凑的信息块。 */
+  .support {
+    margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 12.5px; color: #64748B;
+    letter-spacing: 0.02em; line-height: 1.7;
+  }
+  .support b { color: #94A3B8; font-weight: 600; }
+
+  .beat-no {
+    font-family: var(--font-mono); font-size: 13px; color: #64748B;
+    letter-spacing: 0.16em; margin-bottom: 18px;
+  }
+  .concl {
+    font-family: var(--font-display); font-size: 44px; font-weight: 800;
+    line-height: 1.28; letter-spacing: -0.012em;
+  }
+  .concl .hl { color: var(--brand); }
+  .concl .hl-warn { color: var(--accent-2); }
+  .concl-sub { font-size: 19px; line-height: 1.62; color: var(--muted); margin-top: 22px; }
+  .concl-sub strong { color: #E2E8F0; }
+
+  /* 流程条（B1） */
+  .steps { display: flex; flex-direction: column; gap: 9px; }
+  .step {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 9px; padding: 13px 18px;
+    font-size: 17px; color: #CBD5E1;
+  }
+  .step .n { font-family: var(--font-mono); font-size: 13px; color: #64748B; flex-shrink: 0; }
+  .step.bad { border-color: rgba(251,113,133,0.4); }
+  .step.bad .n { color: var(--accent-2); }
+  .step.good { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.08); }
+  .step.good .n { color: var(--brand); }
+
+  /* 三格阶段预览（B2） */
+  .p3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pcell {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    background: #060A11; opacity: 0.28;
+  }
+  .pcell.on { opacity: 1; border-color: rgba(56,189,248,0.5); }
+  .pcell .hd {
+    flex-shrink: 0; padding: 10px 13px; background: #0A0F1A;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 12px; color: var(--brand); letter-spacing: 0.08em;
+  }
+  .pcell .im { flex: 1; min-height: 0; overflow: hidden; }
+  .pcell .im img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .pcell .ft {
+    flex-shrink: 0; padding: 9px 13px; font-size: 13.5px; color: #CBD5E1;
+    background: #0A0F1A; border-top: 1px solid var(--border); line-height: 1.4;
+  }
+
+  /* 对比表（B3） */
+  .cmp { display: flex; flex-direction: column; gap: 0; }
+  .cmp-row {
+    display: grid; grid-template-columns: 132px 1fr 150px;
+    gap: 16px; align-items: center;
+    padding: 16px 18px; border-bottom: 1px solid var(--border);
+    opacity: 0.30;
+  }
+  .cmp-row:last-child { border-bottom: none; }
+  .cmp-row .who { font-size: 17px; font-weight: 700; color: #E2E8F0; }
+  .cmp-row .what { font-size: 16.5px; line-height: 1.45; color: var(--muted); }
+  .cmp-row .tag {
+    font-family: var(--font-mono); font-size: 13px; text-align: right;
+    color: var(--muted); letter-spacing: 0.02em;
+  }
+  .cmp-row.on { opacity: 1; background: rgba(148,163,184,0.05); }
+  .cmp-row.on.r1 { background: rgba(251,113,133,0.08); }
+  .cmp-row.on.r1 .who { color: var(--accent-2); }
+  .cmp-row.on.r2 { background: rgba(129,140,248,0.08); }
+  .cmp-row.on.r2 .who { color: var(--accent); }
+  .cmp-row.on.r3 { background: rgba(56,189,248,0.10); }
+  .cmp-row.on.r3 .who { color: var(--brand); }
+
+  .costline {
+    margin-top: 4px; padding: 13px 18px; border-radius: 9px;
+    border: 1px dashed rgba(148,163,184,0.34);
+    font-size: 15.5px; color: var(--muted);
+  }
+  .costline strong { color: #CBD5E1; }
+
+  /* 收入三柱（B4） */
+  .bars { display: flex; flex-direction: column; gap: 13px; }
+  .bar-row { }
+  .bar-row .t { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .bar-row .t .nm { font-size: 18px; font-weight: 700; color: #E2E8F0; }
+  .bar-row .t .v { font-family: var(--font-mono); font-size: 15px; color: var(--muted); }
+  .bar-row .tr { height: 10px; background: rgba(148,163,184,0.14); border-radius: 99px; overflow: hidden; }
+  .bar-row .fl { height: 100%; border-radius: 99px; width: 0%; }
+
+  .falsi {
+    margin-top: 6px; padding: 15px 18px; border-radius: 9px;
+    border: 1px solid rgba(251,113,133,0.42);
+    font-size: 16px; color: #E2E8F0; line-height: 1.55;
+  }
+  .falsi .k { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); letter-spacing: 0.1em; display: block; margin-bottom: 6px; }
+
+  /* Git 里程碑（B5） */
+  .miles { display: flex; align-items: center; gap: 0; margin-bottom: 8px; }
+  .mile {
+    flex: 1; text-align: center; position: relative;
+  }
+  .mile .dot {
+    width: 11px; height: 11px; border-radius: 50%; background: #64748B;
+    margin: 0 auto 11px; position: relative; z-index: 2;
+  }
+  .mile.on .dot { background: var(--brand); box-shadow: 0 0 0 4px rgba(56,189,248,0.18); }
+  .mile .h { font-family: var(--font-mono); font-size: 15px; color: #E2E8F0; }
+  .mile .u { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .mile-line { height: 1px; background: var(--border); position: relative; top: -33px; z-index: 1; }
+  .next-node {
+    display: inline-block; margin-top: 6px; padding: 8px 16px;
+    border: 1px dashed rgba(148,163,184,0.5); border-radius: 99px;
+    font-family: var(--font-mono); font-size: 14px; color: var(--muted);
+  }
+  .needs { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .need { display: flex; gap: 11px; font-size: 16.5px; color: #CBD5E1; line-height: 1.5; }
+  .need .i { font-family: var(--font-mono); font-size: 13px; color: var(--brand); flex-shrink: 0; padding-top: 3px; }
+</style>
+</head>
+<body>
+<div id="stage" data-has-audio="true" data-composition-id="d3-pitch" data-duration="120">
+
+  <div class="topbar">
+    <div class="brand-line">
+      <span class="chip">HACKATHON 2026</span>
+      <strong>Agent Networking</strong>
+      <span style="color:#64748B;">· 路演</span>
+    </div>
+    <div style="letter-spacing:0.1em; color:#64748B;">DETERMINISTIC · 120.00s · 3600 FRAMES</div>
+    <div class="clock-live"><span>REC </span><span id="clock">2026-12-12 00:00:00</span></div>
+  </div>
+
+  <!-- ===== B1 · 0-18s · 价值主张 + 痛点 ===== -->
+  <section class="scene" data-start="0" data-duration="18" id="s1" data-in="0.50">
+    <div class="beat-in duo">
+      <div class="col-l">
+        <div class="beat-no">01 · 价值主张</div>
+        <div class="concl">我们卖的不是陪聊，<br>是一条<span class="hl">可核验的证据链</span>。</div>
+        <div class="concl-sub" id="b1sub" style="opacity:0;">过去筛同好要来回介入五到八次，断连就丢上下文。<br><strong>现在整条链路留在本机，关机重启接着跑。</strong></div>
+      </div>
+      <div class="col-r">
+        <div class="steps">
+          <div class="step" id="st1"><span class="n">01</span>翻资料、找共同点</div>
+          <div class="step" id="st2"><span class="n">02</span>想开场白、试探水温</div>
+          <div class="step" id="st3"><span class="n">03</span>对方没回，再换一个</div>
+          <div class="step bad" id="st4"><span class="n">04</span>切换场景 → 上下文全丢，从未闭环</div>
+          <div class="step good" id="st5"><span class="n">05</span>本地 SQLite 指令队列 · 断点续跑</div>
+        </div>
+        <div class="support" id="sup1" style="opacity:0;">
+          <b>DOCUMENTED</b> · 三步以上的人工介入，是社交筛选最大的成本，也是最容易被"替你做掉"的部分。<br>
+          我们把这一步从「人肉串行」改成「本机指令队列」。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== B2 · 18-46s · 三阶段产品逻辑 ===== -->
+  <section class="scene" data-start="18" data-duration="28" id="s2" data-in="0.50">
+    <div class="beat-in duo">
+      <div class="col-l">
+        <div class="beat-no">02 · 产品逻辑</div>
+        <div class="concl">三个阶段，<br>每一步都留下<span class="hl">落库回执</span>。</div>
+        <div class="concl-sub" id="b2sub" style="opacity:0;">三步之间不靠我盯着，<strong>靠数据库事务</strong>。<br>三步 · 零人工介入</div>
+      </div>
+      <div class="col-r">
+        <div class="p3" style="height:430px;">
+          <div class="pcell" id="c1">
+            <div class="hd">01 建分身</div>
+            <div class="im"><img src="./assets/v010/twin-profile.png" alt="建分身"></div>
+            <div class="ft">五引擎生成档案，敏感词当场脱敏</div>
+          </div>
+          <div class="pcell" id="c2">
+            <div class="hd">02 跑图谱</div>
+            <div class="im"><img src="./assets/02-knowledge-graph-evidence.png" alt="跑图谱"></div>
+            <div class="ft">六关系重建，六维权重出可解释榜单</div>
+          </div>
+          <div class="pcell" id="c3">
+            <div class="hd">03 验回执</div>
+            <div class="im"><img class="fill" src="./assets/v010/venues.png" alt="验回执"></div>
+            <div class="ft">场馆动作落日志，订单落总账，签名可查</div>
+          </div>
+        </div>
+        <div class="support" id="sup2" style="opacity:0;">
+          <b>CONTRACT TEXT</b> · 三步之间由 <span style="color:var(--brand);">transaction</span> 串联，任一步失败即整体回滚。<br>
+          左图均为 v0.1.0 / v0.5.0 真实界面截图，未做任何 UI 重绘。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== B3 · 46-78s · 差异化护城河 ===== -->
+  <section class="scene" data-start="46" data-duration="32" id="s3" data-in="0.50">
+    <div class="beat-in duo">
+      <div class="col-l">
+        <div class="beat-no">03 · 护城河</div>
+        <div class="concl">护城河是<span class="hl">确定性</span>：<br>别人给结论，<br>我们给原文和置信度。</div>
+        <div class="concl-sub" id="b3sub" style="opacity:0;">延迟从 <strong>20–60 秒</strong> 降到 <strong>毫秒级</strong><br>Token 成本归零</div>
+      </div>
+      <div class="col-r">
+        <div class="cmp">
+          <div class="cmp-row r1" id="r1">
+            <div class="who">传统社交</div>
+            <div class="what">靠滑卡，信噪比极低，每次都要重新自我介绍</div>
+            <div class="tag">无数次试错</div>
+          </div>
+          <div class="cmp-row r2" id="r2">
+            <div class="who">通用 AI</div>
+            <div class="what">无隐私边界，长程闲聊一定漂移</div>
+            <div class="tag">1,473 场 · 89.5%</div>
+          </div>
+          <div class="cmp-row r3" id="r3">
+            <div class="who">我们</div>
+            <div class="what">核心链路零云端大模型，每一步留原文证据</div>
+            <div class="tag">0 Token · &lt;1s</div>
+          </div>
+        </div>
+        <div class="costline" id="cost" style="opacity:0;">
+          代价写在明面上：画像丰度 <strong>−15% ~ −20%</strong>，我们接受。<br>
+          <span style="font-size:14px;">因为「可核验」比「更丰富」值钱——丰富但不可解释的画像，就是我们推翻的那一版。</span>
+        </div>
+        <div class="support" id="sup3" style="opacity:0;">
+          <b>DOCUMENTED METRIC</b> · 端云分工见说明书 §7；1,473 场与 89.5% 见第二阶段审计。<br>
+          延迟区间 20–60s 为云端整轮对话实测，&lt;1s 为端侧前置引擎拦截。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== B4 · 78-104s · 商业模型 ===== -->
+  <section class="scene" data-start="78" data-duration="26" id="s4" data-in="0.50">
+    <div class="beat-in duo">
+      <div class="col-l">
+        <div class="beat-no">04 · 商业模型</div>
+        <div class="concl">收入三条线：<br><span class="hl">数字资产、会员、商户预订</span>，<br>成本近乎电费。</div>
+        <div class="concl-sub" id="b4sub" style="opacity:0;">到场保证金按单抽佣，<br>商户买的是<strong>确定客流</strong>。</div>
+      </div>
+      <div class="col-r">
+        <div class="bars">
+          <div class="bar-row" id="bar1">
+            <div class="t"><span class="nm">A · 数字资产</span><span class="v">21 件在售</span></div>
+            <div class="tr"><div class="fl" id="fl1" style="background:linear-gradient(90deg,#38BDF8,#818CF8);"></div></div>
+          </div>
+          <div class="bar-row" id="bar2">
+            <div class="t"><span class="nm">B · 会员</span><span class="v">4 类场馆 · 16 动作</span></div>
+            <div class="tr"><div class="fl" id="fl2" style="background:linear-gradient(90deg,#818CF8,#FB7185);"></div></div>
+          </div>
+          <div class="bar-row" id="bar3">
+            <div class="t"><span class="nm">C · 商户预订</span><span class="v">P2P → B2P → P2B</span></div>
+            <div class="tr"><div class="fl" id="fl3" style="background:linear-gradient(90deg,#34D399,#38BDF8);"></div></div>
+          </div>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:13px; color:#64748B; letter-spacing:0.03em; margin-top:2px;">
+          四类场馆共用一套交互端口（说明书 §7 泛化验证）
+        </div>
+        <div class="falsi" id="falsi" style="opacity:0;">
+          <span class="k">FALSIFIABLE · 可证伪条款</span>
+          到店转化 &lt; 5% → 判断错误。写进说明书，接受被证伪。
+        </div>
+        <div class="support" id="sup4" style="opacity:0;">
+          <b>DOCUMENTED METRIC</b> · 21 件数字资产（说明书 §1）；4 类场馆 / 16 个动作（§7 泛化验证）。<br>
+          分佣链路 P2P → B2P → P2B 走 Waffo × Pancake 沙箱通道。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== B5 · 104-120s · 卡点复盘 + 下一步 ===== -->
+  <section class="scene" data-start="104" data-duration="16" id="s5" data-in="0.50">
+    <div class="beat-in duo">
+      <div class="col-l">
+        <div class="beat-no">05 · 卡点与下一步</div>
+        <div class="concl">最大的卡点不是技术，<br>是<span class="hl-warn">真实到店转化</span>。</div>
+        <div class="needs" id="needs" style="opacity:0;">
+          <div class="need"><span class="i">01</span><span>愿意跑真实到店的线下商户与社群</span></div>
+          <div class="need"><span class="i">02</span><span>能把「可核验」写进合作条款的伙伴</span></div>
+        </div>
+      </div>
+      <div class="col-r">
+        <div style="position:relative;">
+          <div class="mile-line"></div>
+          <div class="miles">
+            <div class="mile on" id="m1"><div class="dot"></div><div class="h">e81e96a</div><div class="u">14 用例</div></div>
+            <div class="mile on" id="m2"><div class="dot"></div><div class="h">c49d506</div><div class="u">91 用例</div></div>
+            <div class="mile on" id="m3"><div class="dot"></div><div class="h">v0.5.0</div><div class="u">135 用例</div></div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span class="next-node" id="next">NEXT · 上海商户 / 社群 · 未完成</span>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:13px; color:#64748B; letter-spacing:0.03em; text-align:right;">
+          每一版都留下可回查的提交与用例数
+        </div>
+        <div class="support" id="sup5" style="opacity:0;">
+          <b>DOCUMENTED</b> · 三代里程碑对应三次架构换代，不是三次 UI 改版。<br>
+          用例数 14 → 91 → 135，每一次增长都伴随一次推翻。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="subs"><div class="subs-inner" id="subs"></div></div>
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+</div>
+
+<script src="showreel-runtime.js"></script>
+<script>
+(function () {
+  var TL = [
+  {beat:"D3-B1",start:0.40,end:4.14,speaker:"yunxi",audio:"d3_d3_b1_01.mp3",text:"我们卖的不是陪聊，是一条可核验的证据链。"},
+  {beat:"D3-B1",start:4.59,end:9.42,speaker:"xiaoxiao",audio:"d3_d3_b1_02.mp3",text:"过去筛同好要来回介入五到八次，断连就丢上下文。"},
+  {beat:"D3-B1",start:9.87,end:14.04,speaker:"yunxi",audio:"d3_d3_b1_03.mp3",text:"现在整条链路留在本机，关机重启接着跑。"},
+  {beat:"D3-B2",start:18.40,end:21.74,speaker:"yunxi",audio:"d3_d3_b2_04.mp3",text:"三个阶段，每一步都留下落库回执。"},
+  {beat:"D3-B2",start:22.19,end:29.18,speaker:"xiaoxiao",audio:"d3_d3_b2_05.mp3",text:"第一步建分身：导入介绍或聊天，五引擎生成档案，敏感词当场脱敏。"},
+  {beat:"D3-B2",start:29.63,end:35.53,speaker:"yunxi",audio:"d3_d3_b2_06.mp3",text:"第二步跑图谱：六关系重建，六维权重加权，出可解释榜单。"},
+  {beat:"D3-B2",start:35.98,end:42.13,speaker:"xiaoxiao",audio:"d3_d3_b2_07.mp3",text:"第三步验回执：场馆动作落日志，订单落总账，签名可查。"},
+  {beat:"D3-B2",start:42.58,end:45.85,speaker:"yunxi",audio:"d3_d3_b2_08.mp3",text:"三步之间不靠我盯着，靠数据库事务。"},
+  {beat:"D3-B3",start:46.40,end:51.01,speaker:"yunxi",audio:"d3_d3_b3_09.mp3",text:"护城河是确定性：别人给结论，我们给原文和置信度。"},
+  {beat:"D3-B3",start:51.46,end:55.79,speaker:"xiaoxiao",audio:"d3_d3_b3_10.mp3",text:"传统社交靠滑卡，信噪比极低，每次都重新自我介绍。"},
+  {beat:"D3-B3",start:56.24,end:62.25,speaker:"yunxi",audio:"d3_d3_b3_11.mp3",text:"通用 AI 无隐私边界，长程闲聊一定漂移，我们实测过。"},
+  {beat:"D3-B3",start:62.70,end:66.75,speaker:"xiaoxiao",audio:"d3_d3_b3_12.mp3",text:"核心链路零云端大模型，Token 成本归零。"},
+  {beat:"D3-B3",start:67.20,end:70.62,speaker:"yunxi",audio:"d3_d3_b3_13.mp3",text:"延迟从二十到六十秒，降到毫秒级。"},
+  {beat:"D3-B3",start:71.07,end:75.44,speaker:"xiaoxiao",audio:"d3_d3_b3_14.mp3",text:"代价是画像丰度少一成半到两成，我们接受。"},
+  {beat:"D3-B4",start:78.40,end:83.42,speaker:"yunxi",audio:"d3_d3_b4_15.mp3",text:"收入三条线：数字资产、会员、商户预订，成本近乎电费。"},
+  {beat:"D3-B4",start:83.87,end:88.27,speaker:"xiaoxiao",audio:"d3_d3_b4_16.mp3",text:"二十一件数字资产在售，四类场馆共用一套交互端口。"},
+  {beat:"D3-B4",start:88.72,end:92.14,speaker:"yunxi",audio:"d3_d3_b4_17.mp3",text:"到场保证金按单抽佣，商户买的是确定客流。"},
+  {beat:"D3-B4",start:92.59,end:97.55,speaker:"xiaoxiao",audio:"d3_d3_b4_18.mp3",text:"可证伪指标写进说明书：到店转化低于百分之五，算我们错。"},
+  {beat:"D3-B5",start:104.40,end:109.00,speaker:"yunxi",audio:"d3_d3_b5_19.mp3",text:"我们最大的卡点不是技术，是真实到店转化。"},
+  {beat:"D3-B5",start:109.45,end:114.32,speaker:"xiaoxiao",audio:"d3_d3_b5_20.mp3",text:"下一步：接上海线下商户与社群，跑通真实到店。"},
+  {beat:"D3-B5",start:114.77,end:118.76,speaker:"yunxi",audio:"d3_d3_b5_21.mp3",text:"这件事需要资源，我们在这里等愿意一起做的人。"}
+  ];
+
+  var subsEl = document.getElementById('subs');
+  var progEl = document.getElementById('prog');
+  var clockEl = document.getElementById('clock');
+  var BASE = new Date(2026, 11, 12, 0, 0, 0).getTime();
+  var DUR = 120.0;
+  var E = SR.Ease, R = SR.reveal;
+
+  var audioMap = {};
+  TL.forEach(function (s) {
+    (audioMap[s.beat] = audioMap[s.beat] || []).push({ start: s.start, end: s.end, src: './assets/audio/' + s.audio });
+  });
+
+  function op(id, a) { var el = document.getElementById(id); if (el) el.style.opacity = a.toFixed(4); }
+
+  var rt = SR.mount({
+    duration: DUR,
+    audioMap: audioMap,
+    contentIn: 0.45,
+    onFrame: function (t) {
+      var cur = null;
+      for (var i = 0; i < TL.length; i++) {
+        if (t >= TL[i].start && t < TL[i].end) { cur = TL[i]; break; }
+      }
+      var txt = cur
+        ? '<span class="spk ' + cur.speaker + '">' + (cur.speaker === 'yunxi' ? '云希' : '晓晓') + '</span>' + cur.text
+        : '';
+      if (subsEl.innerHTML !== txt) subsEl.innerHTML = txt;
+      progEl.style.width = ((t / DUR) * 100).toFixed(3) + '%';
+
+      var d = new Date(BASE + Math.floor(t) * 1000);
+      var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+      var ts = '2026-12-12 ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      if (clockEl.textContent !== ts) clockEl.textContent = ts;
+
+      /* B1：五步流程条逐条点亮，坏点与好点分别标色 */
+      if (t < 18) {
+        var sched1 = [['st1', 0.5], ['st2', 1.6], ['st3', 2.9], ['st4', 4.6]];
+        sched1.forEach(function (p) {
+          var el = document.getElementById(p[0]);
+          var a = R(t, p[1], 0.40, E.outCubic);
+          el.style.opacity = (0.42 + a * 0.58).toFixed(4);
+          el.style.transform = 'translateX(' + ((1 - a) * -14).toFixed(2) + 'px)';
+        });
+        op('st5', R(t, 9.9, 0.55, E.outCubic));
+        op('b1sub', R(t, 10.2, 0.60, E.outCubic));
+        op('sup1', R(t, 11.2, 0.55, E.outCubic));
+      }
+
+      /* B2：三格依次点亮，与旁白同步 */
+      if (t >= 18 && t < 46) {
+        op('b2sub', R(t, 42.6, 0.55, E.outCubic));
+        op('sup2', R(t, 43.2, 0.55, E.outCubic));
+        var st = { c1: 22.2, c2: 29.6, c3: 36.0 };
+        for (var k in st) {
+          var el2 = document.getElementById(k);
+          var a2 = R(t, st[k], 0.50, E.outCubic);
+          el2.style.opacity = (0.28 + a2 * 0.72).toFixed(4);
+          if (a2 > 0.5) el2.classList.add('on'); else el2.classList.remove('on');
+        }
+      }
+
+      /* B3：对比表三行依次点亮 */
+      if (t >= 46 && t < 78) {
+        var r1 = R(t, 51.4, 0.50, E.outCubic);
+        var r2 = R(t, 56.2, 0.50, E.outCubic);
+        var r3 = R(t, 62.6, 0.50, E.outCubic);
+        op('r1', 0.30 + r1 * 0.70);
+        op('r2', 0.30 + r2 * 0.70);
+        op('r3', 0.30 + r3 * 0.70);
+        if (r1 > 0.5) document.getElementById('r1').classList.add('on'); else document.getElementById('r1').classList.remove('on');
+        if (r2 > 0.5) document.getElementById('r2').classList.add('on'); else document.getElementById('r2').classList.remove('on');
+        if (r3 > 0.5) document.getElementById('r3').classList.add('on'); else document.getElementById('r3').classList.remove('on');
+        op('cost', R(t, 71.1, 0.60, E.outCubic));
+        op('b3sub', R(t, 67.3, 0.55, E.outCubic));
+        op('sup3', R(t, 72.1, 0.55, E.outCubic));
+      }
+
+      /* B4：三柱依次生长 */
+      if (t >= 78 && t < 104) {
+        var b1 = R(t, 78.6, 0.70, E.outCubic);
+        var b2 = R(t, 83.9, 0.70, E.outCubic);
+        var b3 = R(t, 88.8, 0.70, E.outCubic);
+        document.getElementById('fl1').style.width = (b1 * 92).toFixed(2) + '%';
+        document.getElementById('fl2').style.width = (b2 * 68).toFixed(2) + '%';
+        document.getElementById('fl3').style.width = (b3 * 46).toFixed(2) + '%';
+        op('bar1', 0.34 + b1 * 0.66);
+        op('bar2', 0.34 + b2 * 0.66);
+        op('bar3', 0.34 + b3 * 0.66);
+        op('falsi', R(t, 92.7, 0.60, E.outCubic));
+        op('b4sub', R(t, 88.8, 0.55, E.outCubic));
+        op('sup4', R(t, 93.6, 0.55, E.outCubic));
+      }
+
+      /* B5：里程碑与需求清单 */
+      if (t >= 104) {
+        op('m1', R(t, 104.4, 0.45, E.outCubic));
+        op('m2', R(t, 105.1, 0.45, E.outCubic));
+        op('m3', R(t, 105.8, 0.45, E.outCubic));
+        op('next', R(t, 109.5, 0.55, E.outCubic));
+        op('needs', R(t, 114.8, 0.60, E.outCubic));
+        op('sup5', R(t, 110.2, 0.55, E.outCubic));
+      }
+    }
+  });
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.getElementById('stage').style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space') { e.preventDefault(); rt.toggle(); }
+    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rt.seek(0); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); rt.seek(rt.now + 5); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); rt.seek(rt.now - 5); }
+    if (e.key >= '1' && e.key <= '5') { e.preventDefault(); rt.seek([0, 18, 46, 78, 104][Number(e.key) - 1]); }
+  });
+  document.getElementById('stage').addEventListener('click', function () { rt.toggle(); });
+})();
+</script>
+</body>
+</html>
