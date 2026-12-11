@@ -219,7 +219,7 @@
           <div class="nm">验回执<br>与履约</div>
         </div>
       </div>
-      <div class="sig" id="sig">Daisy YU Shenghua · 俞航 · 张西 &nbsp;&nbsp;|&nbsp;&nbsp; 3 名开发者 · 18 个核心文件 · 135 条单测</div>
+      <div class="sig" id="sig">Daisy YU Shenghua · 俞航 · 张西 &nbsp;&nbsp;|&nbsp;&nbsp; 3 名开发者 · 18 个文件 · 135 条单测</div>
     </div>
   </section>
 
@@ -231,16 +231,16 @@
 <script>
 (function () {
   var TL = [
-  {beat:"D1-B1",start:0.40,end:2.05,speaker:"yunxi",audio:"d1_d1_b1_01.mp3",text:"你合上了电脑。"},
-  {beat:"D1-B1",start:2.50,end:5.09,speaker:"yunxi",audio:"d1_d1_b1_02.mp3",text:"系统自检，分身在线。"},
-  {beat:"D1-B2",start:12.40,end:16.14,speaker:"yunxi",audio:"d1_d1_b2_03.mp3",text:"离开电脑之后，谁在替你社交？"},
-  {beat:"D1-B2",start:16.59,end:21.42,speaker:"yunxi",audio:"d1_d1_b2_04.mp3",text:"我们访谈了十二位数字游民与独立开发者。"},
-  {beat:"D1-B2",start:21.87,end:26.04,speaker:"yunxi",audio:"d1_d1_b2_05.mp3",text:"十二人里，十一位拒绝云端黑盒。"},
-  {beat:"D1-B3",start:26.40,end:30.75,speaker:"yunxi",audio:"d1_d1_b3_06.mp3",text:"画面里每一个小点，都是一个不在场的人。"},
-  {beat:"D1-B3",start:31.20,end:35.55,speaker:"yunxi",audio:"d1_d1_b3_07.mp3",text:"它替他们走路，替他们说话，也替他们记住。"},
-  {beat:"D1-B4",start:42.40,end:44.70,speaker:"yunxi",audio:"d1_d1_b4_08.mp3",text:"建分身，跑图谱，验回执。"},
-  {beat:"D1-B4",start:45.15,end:48.20,speaker:"yunxi",audio:"d1_d1_b4_09.mp3",text:"三个阶段，一条可核验的闭环。"},
-  {beat:"D1-B4",start:48.65,end:53.25,speaker:"yunxi",audio:"d1_d1_b4_10.mp3",text:"三名开发者，十八个文件，一百三十五条单测。"}
+  {beat:"D1-B1",start:0.40,end:2.37,speaker:"yunxi",audio:"d1_d1_b1_01.mp3",text:"你合上了电脑。"},
+  {beat:"D1-B1",start:2.82,end:5.72,speaker:"yunxi",audio:"d1_d1_b1_02.mp3",text:"系统自检，分身在线。"},
+  {beat:"D1-B2",start:12.40,end:15.76,speaker:"yunxi",audio:"d1_d1_b2_03.mp3",text:"离开电脑之后，谁在替你社交？"},
+  {beat:"D1-B2",start:16.21,end:20.05,speaker:"yunxi",audio:"d1_d1_b2_04.mp3",text:"我们访谈了十二位数字游民与独立开发者。"},
+  {beat:"D1-B2",start:20.50,end:24.24,speaker:"yunxi",audio:"d1_d1_b2_05.mp3",text:"十二人里，十一位拒绝云端黑盒。"},
+  {beat:"D1-B3",start:26.40,end:30.00,speaker:"yunxi",audio:"d1_d1_b3_06.mp3",text:"画面里每一个小点，都是一个不在场的人。"},
+  {beat:"D1-B3",start:30.45,end:34.65,speaker:"yunxi",audio:"d1_d1_b3_07.mp3",text:"它替他们走路，替他们说话，也替他们记住。"},
+  {beat:"D1-B4",start:42.40,end:45.83,speaker:"yunxi",audio:"d1_d1_b4_08.mp3",text:"建分身，跑图谱，验回执。"},
+  {beat:"D1-B4",start:46.28,end:49.59,speaker:"yunxi",audio:"d1_d1_b4_09.mp3",text:"三个阶段，一条可核验的闭环。"},
+  {beat:"D1-B4",start:50.04,end:54.46,speaker:"yunxi",audio:"d1_d1_b4_10.mp3",text:"三名开发者，十八个文件，一百三十五条单测。"}
   ];
 
   var subsEl = document.getElementById('subs');
@@ -255,6 +255,17 @@
   TL.forEach(function (s) {
     (audioMap[s.beat] = audioMap[s.beat] || []).push({ start: s.start, end: s.end, src: './assets/audio/' + s.audio });
   });
+
+  /* 按「拍 + 拍内第几句」取该句起点。画面动效必须跟随旁白，不能硬编码秒数——
+     实测语速低于估算，时间轴重排过一次，硬编码的秒数就会与旁白脱钩。 */
+  var BEAT_SEQ = {};
+  TL.forEach(function (s) {
+    (BEAT_SEQ[s.beat] = BEAT_SEQ[s.beat] || []).push(s.start);
+  });
+  function at(beat, i) {
+    var a = BEAT_SEQ[beat] || [];
+    return a[Math.min(i, a.length - 1)] || 0;
+  }
 
   var coldEl = document.getElementById('cold');
   var bootEl = document.getElementById('boot');
@@ -306,11 +317,11 @@
 
       /* ---- B2：三行追问逐行上浮 ---- */
       if (t >= 12 && t < 26) {
-        var a1 = R(t, 12.30, 0.60, E.outCubic);
+        var a1 = R(t, at('D1-B2', 0) - 0.10, 0.60, E.outCubic);
         setOpacity(q1, a1); q1.style.transform = 'translateY(' + ((1 - a1) * 20).toFixed(2) + 'px)';
-        var a2 = R(t, 16.40, 0.55, E.outCubic);
+        var a2 = R(t, at('D1-B2', 1) + 0.19, 0.55, E.outCubic);
         setOpacity(q2, a2); q2.style.transform = 'translateY(' + ((1 - a2) * 16).toFixed(2) + 'px)';
-        var a3 = R(t, 21.70, 0.55, E.outCubic);
+        var a3 = R(t, at('D1-B2', 2) + 0.20, 0.55, E.outCubic);
         setOpacity(q3, a3); q3.style.transform = 'translateY(' + ((1 - a3) * 16).toFixed(2) + 'px)';
         // 大数字与第三行同刻出现，且只在该句被念到时存在——不提前预告结论
         setOpacity(figEl, a3 * a3);
@@ -318,14 +329,24 @@
 
       /* ---- B3：网格 26.4s 淡入，36.4s 淡出 ---- */
       if (t >= 26 && t < 42) {
-        var gIn = R(t, 26.40, 0.90, E.outCubic);
-        var gOut = 1 - R(t, 36.40, 0.80, E.outCubic);
+        var gIn = R(t, at('D1-B3', 0), 0.90, E.outCubic);
+        var gOut = 1 - R(t, at('D1-B3', 1) + 1.0, 0.80, E.outCubic);
         gridEl.style.opacity = (Math.min(gIn, gOut) * 0.22).toFixed(4);
       }
 
       /* ---- B4：三列阶段卡依次点亮 + 署名 ---- */
       if (t >= 42 && t < 60) {
-        var phase = [[p1, 42.40], [p2, 45.15], [p3, 45.60]];
+        /* 三张阶段卡在第 1 句「建分身，跑图谱，验回执」念完之前依次点亮。
+           这一句本身就是在逐个点名三个阶段，卡跟着词走才是对的语义。
+           不能把 p3 绑到第 3 句（50.04s）——那时第 1 句早念完了，
+           观众会在长达 7 秒里只看到两张卡，而上方标题写着「三个阶段」。 */
+        var _b4 = BEAT_SEQ['D1-B4'] || [];
+        var _span = _b4.length > 1 ? (_b4[1] - _b4[0]) : 3.4;   // 第 1 句实际时长
+        var phase = [
+          [p1, _b4[0]],
+          [p2, _b4[0] + _span * 0.36],
+          [p3, _b4[0] + _span * 0.72]
+        ];
         phase.forEach(function (pr) {
           var el = pr[0], st = pr[1];
           var a = R(t, st, 0.55, E.outCubic);
@@ -333,7 +354,7 @@
           el.style.transform = 'translateY(' + ((1 - a) * 22).toFixed(2) + 'px)';
           if (a > 0.55) el.classList.add('on'); else el.classList.remove('on');
         });
-        var as = R(t, 48.65, 0.70, E.outCubic);
+        var as = R(t, at('D1-B4', 2) + 0.4, 0.70, E.outCubic);
         setOpacity(sigEl, as);
       }
     }

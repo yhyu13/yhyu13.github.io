@@ -169,13 +169,13 @@
 <script>
 (function () {
   var TL = [
-  {beat:"D4-B1",start:0.40,end:5.75,speaker:"yunxi",audio:"d4_d4_b1_01.mp3",text:"三句话：分身替你在场，证据留在本地，回执可以核验。"},
-  {beat:"D4-B1",start:6.20,end:12.55,speaker:"xiaoxiao",audio:"d4_d4_b1_02.mp3",text:"一千四百七十三场失败，换来六个关系和一百三十五条单测。"},
-  {beat:"D4-B1",start:13.00,end:18.10,speaker:"yunxi",audio:"d4_d4_b1_03.mp3",text:"三十六乘二十六的城市，零云端 Token 的账。"},
-  {beat:"D4-B2",start:22.40,end:30.80,speaker:"xiaoxiao",audio:"d4_d4_b2_04.mp3",text:"三个人：Daisy 负责产品与架构，俞航写全栈和像素星城，张西做算法与支付。"},
-  {beat:"D4-B2",start:31.25,end:35.60,speaker:"yunxi",audio:"d4_d4_b2_05.mp3",text:"仓库、工作台、演示页，三行链接都在屏幕上。"},
-  {beat:"D4-B3",start:44.40,end:46.45,speaker:"xiaoxiao",audio:"d4_d4_b3_06.mp3",text:"不在场，却从不缺席。"},
-  {beat:"D4-B3",start:46.90,end:50.70,speaker:"yunxi",audio:"d4_d4_b3_07.mp3",text:"谢谢各位评委，我们在这里回答问题。"}
+  {beat:"D4-B1",start:0.40,end:6.18,speaker:"yunxi",audio:"d4_d4_b1_01.mp3",text:"三句话：分身替你在场，证据留在本地，回执可以核验。"},
+  {beat:"D4-B1",start:6.63,end:12.01,speaker:"xiaoxiao",audio:"d4_d4_b1_02.mp3",text:"一千四百七十三场失败，换来六个关系和一百三十五条单测。"},
+  {beat:"D4-B1",start:12.46,end:16.56,speaker:"yunxi",audio:"d4_d4_b1_03.mp3",text:"三十六乘二十六的城市，零云端 Token 的账。"},
+  {beat:"D4-B2",start:22.40,end:29.82,speaker:"xiaoxiao",audio:"d4_d4_b2_04.mp3",text:"三个人：Daisy 负责产品与架构，俞航写全栈和像素星城，张西做算法与支付。"},
+  {beat:"D4-B2",start:30.27,end:35.33,speaker:"yunxi",audio:"d4_d4_b2_05.mp3",text:"仓库、工作台、演示页，三行链接都在屏幕上。"},
+  {beat:"D4-B3",start:44.40,end:46.90,speaker:"xiaoxiao",audio:"d4_d4_b3_06.mp3",text:"不在场，却从不缺席。"},
+  {beat:"D4-B3",start:47.35,end:50.71,speaker:"yunxi",audio:"d4_d4_b3_07.mp3",text:"谢谢各位评委，我们在这里回答问题。"}
   ];
 
   var subsEl = document.getElementById('subs');
@@ -189,6 +189,17 @@
   TL.forEach(function (s) {
     (audioMap[s.beat] = audioMap[s.beat] || []).push({ start: s.start, end: s.end, src: './assets/audio/' + s.audio });
   });
+
+  /* 按「拍 + 拍内第几句」取该句起点。画面动效跟随旁白，不硬编码秒数，
+     否则时间轴一重排，动效就与旁白脱钩。 */
+  var BEAT_SEQ = {};
+  TL.forEach(function (s) {
+    (BEAT_SEQ[s.beat] = BEAT_SEQ[s.beat] || []).push(s.start);
+  });
+  function at(beat, i) {
+    var a = BEAT_SEQ[beat] || [];
+    return a[Math.min(i, a.length - 1)] || 0;
+  }
 
   function op(id, a) { var el = document.getElementById(id); if (el) el.style.opacity = a.toFixed(4); return el; }
 

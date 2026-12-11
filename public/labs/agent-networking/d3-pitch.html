@@ -69,6 +69,17 @@
   }
   .pcell .im { flex: 1; min-height: 0; overflow: hidden; }
   .pcell .im img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  /* 引擎清单：原截图是 4.7:1 的超宽横条，塞进 1.2:1 的竖格必然看不清。
+     改为等价的文字转录，并在脚注标明「转录自真实页面」，既不虚构也不失真。 */
+  .pcell .im.eng { background: #0A0F1A; padding: 14px 13px; display: flex; flex-direction: column; }
+  .eng-list { display: flex; flex-direction: column; gap: 9px; }
+  .eng-list .er { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .eng-list .en { font-size: 13px; color: #E2E8F0; font-weight: 600; white-space: nowrap; }
+  .eng-list .es { font-family: var(--font-mono); font-size: 10.5px; color: var(--brand); white-space: nowrap; }
+  .eng-note {
+    margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(148,163,184,0.24);
+    font-family: var(--font-mono); font-size: 9.5px; color: #64748B; line-height: 1.5;
+  }
   .pcell .ft {
     flex-shrink: 0; padding: 9px 13px; font-size: 13.5px; color: #CBD5E1;
     background: #0A0F1A; border-top: 1px solid var(--border); line-height: 1.4;
@@ -189,11 +200,20 @@
         <div class="concl-sub" id="b2sub" style="opacity:0;">三步之间不靠我盯着，<strong>靠数据库事务</strong>。<br>三步 · 零人工介入</div>
       </div>
       <div class="col-r">
-        <div class="p3" style="height:430px;">
+        <div class="p3" style="height:352px;">
           <div class="pcell" id="c1">
             <div class="hd">01 建分身</div>
-            <div class="im"><img src="./assets/v010/twin-profile.png" alt="建分身"></div>
-            <div class="ft">五引擎生成档案，敏感词当场脱敏</div>
+            <div class="im eng">
+              <div class="eng-list">
+                <div class="er"><span class="en">身份引擎</span><span class="es">结构档案</span></div>
+                <div class="er"><span class="en">记忆引擎</span><span class="es">记忆管理</span></div>
+                <div class="er"><span class="en">决策引擎</span><span class="es">结构档案</span></div>
+                <div class="er"><span class="en">社交偏好引擎</span><span class="es">结构档案</span></div>
+                <div class="er"><span class="en">社交学习引擎</span><span class="es">运行中</span></div>
+              </div>
+              <div class="eng-note">以上为 v0.1.0 真实页面「五大引擎状态」区块的文字转录</div>
+            </div>
+            <div class="ft">五引擎生成档案 · 4 次敏感拦截</div>
           </div>
           <div class="pcell" id="c2">
             <div class="hd">02 跑图谱</div>
@@ -203,12 +223,12 @@
           <div class="pcell" id="c3">
             <div class="hd">03 验回执</div>
             <div class="im"><img class="fill" src="./assets/v010/venues.png" alt="验回执"></div>
-            <div class="ft">场馆动作落日志，订单落总账，签名可查</div>
+            <div class="ft">四场馆 16 个动作 · 每一步落库可回查</div>
           </div>
         </div>
         <div class="support" id="sup2" style="opacity:0;">
           <b>CONTRACT TEXT</b> · 三步之间由 <span style="color:var(--brand);">transaction</span> 串联，任一步失败即整体回滚。<br>
-          左图均为 v0.1.0 / v0.5.0 真实界面截图，未做任何 UI 重绘。
+          01 为真实页面文字转录，02 / 03 为 v0.1.0 / v0.5.0 真实界面截图，未做任何 UI 重绘。
         </div>
       </div>
     </div>
@@ -335,24 +355,24 @@
   {beat:"D3-B1",start:0.40,end:4.14,speaker:"yunxi",audio:"d3_d3_b1_01.mp3",text:"我们卖的不是陪聊，是一条可核验的证据链。"},
   {beat:"D3-B1",start:4.59,end:9.42,speaker:"xiaoxiao",audio:"d3_d3_b1_02.mp3",text:"过去筛同好要来回介入五到八次，断连就丢上下文。"},
   {beat:"D3-B1",start:9.87,end:14.04,speaker:"yunxi",audio:"d3_d3_b1_03.mp3",text:"现在整条链路留在本机，关机重启接着跑。"},
-  {beat:"D3-B2",start:18.40,end:21.74,speaker:"yunxi",audio:"d3_d3_b2_04.mp3",text:"三个阶段，每一步都留下落库回执。"},
-  {beat:"D3-B2",start:22.19,end:29.18,speaker:"xiaoxiao",audio:"d3_d3_b2_05.mp3",text:"第一步建分身：导入介绍或聊天，五引擎生成档案，敏感词当场脱敏。"},
-  {beat:"D3-B2",start:29.63,end:35.53,speaker:"yunxi",audio:"d3_d3_b2_06.mp3",text:"第二步跑图谱：六关系重建，六维权重加权，出可解释榜单。"},
-  {beat:"D3-B2",start:35.98,end:42.13,speaker:"xiaoxiao",audio:"d3_d3_b2_07.mp3",text:"第三步验回执：场馆动作落日志，订单落总账，签名可查。"},
-  {beat:"D3-B2",start:42.58,end:45.85,speaker:"yunxi",audio:"d3_d3_b2_08.mp3",text:"三步之间不靠我盯着，靠数据库事务。"},
-  {beat:"D3-B3",start:46.40,end:51.01,speaker:"yunxi",audio:"d3_d3_b3_09.mp3",text:"护城河是确定性：别人给结论，我们给原文和置信度。"},
-  {beat:"D3-B3",start:51.46,end:55.79,speaker:"xiaoxiao",audio:"d3_d3_b3_10.mp3",text:"传统社交靠滑卡，信噪比极低，每次都重新自我介绍。"},
-  {beat:"D3-B3",start:56.24,end:62.25,speaker:"yunxi",audio:"d3_d3_b3_11.mp3",text:"通用 AI 无隐私边界，长程闲聊一定漂移，我们实测过。"},
-  {beat:"D3-B3",start:62.70,end:66.75,speaker:"xiaoxiao",audio:"d3_d3_b3_12.mp3",text:"核心链路零云端大模型，Token 成本归零。"},
-  {beat:"D3-B3",start:67.20,end:70.62,speaker:"yunxi",audio:"d3_d3_b3_13.mp3",text:"延迟从二十到六十秒，降到毫秒级。"},
-  {beat:"D3-B3",start:71.07,end:75.44,speaker:"xiaoxiao",audio:"d3_d3_b3_14.mp3",text:"代价是画像丰度少一成半到两成，我们接受。"},
-  {beat:"D3-B4",start:78.40,end:83.42,speaker:"yunxi",audio:"d3_d3_b4_15.mp3",text:"收入三条线：数字资产、会员、商户预订，成本近乎电费。"},
-  {beat:"D3-B4",start:83.87,end:88.27,speaker:"xiaoxiao",audio:"d3_d3_b4_16.mp3",text:"二十一件数字资产在售，四类场馆共用一套交互端口。"},
-  {beat:"D3-B4",start:88.72,end:92.14,speaker:"yunxi",audio:"d3_d3_b4_17.mp3",text:"到场保证金按单抽佣，商户买的是确定客流。"},
-  {beat:"D3-B4",start:92.59,end:97.55,speaker:"xiaoxiao",audio:"d3_d3_b4_18.mp3",text:"可证伪指标写进说明书：到店转化低于百分之五，算我们错。"},
-  {beat:"D3-B5",start:104.40,end:109.00,speaker:"yunxi",audio:"d3_d3_b5_19.mp3",text:"我们最大的卡点不是技术，是真实到店转化。"},
-  {beat:"D3-B5",start:109.45,end:114.32,speaker:"xiaoxiao",audio:"d3_d3_b5_20.mp3",text:"下一步：接上海线下商户与社群，跑通真实到店。"},
-  {beat:"D3-B5",start:114.77,end:118.76,speaker:"yunxi",audio:"d3_d3_b5_21.mp3",text:"这件事需要资源，我们在这里等愿意一起做的人。"}
+  {beat:"D3-B2",start:18.40,end:22.26,speaker:"yunxi",audio:"d3_d3_b2_04.mp3",text:"三个阶段，每一步都留下落库回执。"},
+  {beat:"D3-B2",start:22.71,end:29.29,speaker:"xiaoxiao",audio:"d3_d3_b2_05.mp3",text:"第一步建分身：导入介绍或聊天，五引擎生成档案，敏感词当场拦截。"},
+  {beat:"D3-B2",start:29.74,end:35.57,speaker:"yunxi",audio:"d3_d3_b2_06.mp3",text:"第二步跑图谱：六关系重建，六维权重加权，出可解释榜单。"},
+  {beat:"D3-B2",start:36.02,end:41.09,speaker:"xiaoxiao",audio:"d3_d3_b2_07.mp3",text:"第三步验回执：场馆动作落日志，结算走验签账本。"},
+  {beat:"D3-B2",start:41.54,end:45.54,speaker:"yunxi",audio:"d3_d3_b2_08.mp3",text:"三步之间不靠我盯着，靠数据库事务。"},
+  {beat:"D3-B3",start:46.40,end:51.46,speaker:"yunxi",audio:"d3_d3_b3_09.mp3",text:"护城河是确定性：别人给结论，我们给原文和置信度。"},
+  {beat:"D3-B3",start:51.91,end:57.07,speaker:"xiaoxiao",audio:"d3_d3_b3_10.mp3",text:"传统社交靠滑卡，信噪比极低，每次都重新自我介绍。"},
+  {beat:"D3-B3",start:57.52,end:63.21,speaker:"yunxi",audio:"d3_d3_b3_11.mp3",text:"通用 AI 无隐私边界，长程闲聊一定漂移，我们实测过。"},
+  {beat:"D3-B3",start:63.66,end:67.91,speaker:"xiaoxiao",audio:"d3_d3_b3_12.mp3",text:"核心链路零云端大模型，Token 成本归零。"},
+  {beat:"D3-B3",start:68.36,end:72.08,speaker:"yunxi",audio:"d3_d3_b3_13.mp3",text:"延迟从二十到六十秒，降到毫秒级。"},
+  {beat:"D3-B3",start:72.53,end:77.07,speaker:"xiaoxiao",audio:"d3_d3_b3_14.mp3",text:"代价是画像丰度少一成半到两成，我们接受。"},
+  {beat:"D3-B4",start:78.40,end:84.78,speaker:"yunxi",audio:"d3_d3_b4_15.mp3",text:"收入三条线：数字资产、会员、商户预订，成本近乎电费。"},
+  {beat:"D3-B4",start:85.23,end:90.44,speaker:"xiaoxiao",audio:"d3_d3_b4_16.mp3",text:"二十一件数字资产在售，四类场馆共用一套交互端口。"},
+  {beat:"D3-B4",start:90.89,end:95.74,speaker:"yunxi",audio:"d3_d3_b4_17.mp3",text:"到场保证金按单抽佣，商户买的是确定客流。"},
+  {beat:"D3-B4",start:96.19,end:101.73,speaker:"xiaoxiao",audio:"d3_d3_b4_18.mp3",text:"可证伪指标写进说明书：到店转化低于百分之五，算我们错。"},
+  {beat:"D3-B5",start:104.40,end:108.60,speaker:"yunxi",audio:"d3_d3_b5_19.mp3",text:"我们最大的卡点不是技术，是真实到店转化。"},
+  {beat:"D3-B5",start:109.05,end:113.92,speaker:"xiaoxiao",audio:"d3_d3_b5_20.mp3",text:"下一步：接上海线下商户与社群，跑通真实到店。"},
+  {beat:"D3-B5",start:114.37,end:118.36,speaker:"yunxi",audio:"d3_d3_b5_21.mp3",text:"这件事需要资源，我们在这里等愿意一起做的人。"}
   ];
 
   var subsEl = document.getElementById('subs');
@@ -361,6 +381,23 @@
   var BASE = new Date(2026, 11, 12, 0, 0, 0).getTime();
   var DUR = 120.0;
   var E = SR.Ease, R = SR.reveal;
+
+  /* 按「拍 + 拍内第几句」取该句起点。画面动效必须跟随旁白，不能硬编码秒数——
+     一旦重排时间轴（实测语速比估算慢，重排过两次），硬编码的秒数就会与旁白脱钩，
+     出现「话说到第三步，画面还停在第二步」。这里以 TL 为唯一时间来源。 */
+  var BEAT_SEQ = {};
+  TL.forEach(function (s) {
+    (BEAT_SEQ[s.beat] = BEAT_SEQ[s.beat] || []).push(s.start);
+  });
+  function at(beat, i) {
+    var a = BEAT_SEQ[beat] || [];
+    return a[Math.min(i, a.length - 1)] || 0;
+  }
+  /* 拍末句结束点，用于把「收尾型」元素压在该拍最后 */
+  function beatEnd(beat) {
+    var a = BEAT_SEQ[beat] || [];
+    return a.length ? a[a.length - 1] : 0;
+  }
 
   var audioMap = {};
   TL.forEach(function (s) {
@@ -398,16 +435,17 @@
           el.style.opacity = (0.42 + a * 0.58).toFixed(4);
           el.style.transform = 'translateX(' + ((1 - a) * -14).toFixed(2) + 'px)';
         });
-        op('st5', R(t, 9.9, 0.55, E.outCubic));
-        op('b1sub', R(t, 10.2, 0.60, E.outCubic));
-        op('sup1', R(t, 11.2, 0.55, E.outCubic));
+        op('st5', R(t, at('D3-B1', 2) + 0.03, 0.55, E.outCubic));
+        op('b1sub', R(t, at('D3-B1', 2) + 0.33, 0.60, E.outCubic));
+        op('sup1', R(t, at('D3-B1', 2) + 1.33, 0.55, E.outCubic));
       }
 
       /* B2：三格依次点亮，与旁白同步 */
       if (t >= 18 && t < 46) {
-        op('b2sub', R(t, 42.6, 0.55, E.outCubic));
-        op('sup2', R(t, 43.2, 0.55, E.outCubic));
-        var st = { c1: 22.2, c2: 29.6, c3: 36.0 };
+        op('b2sub', R(t, at('D3-B2', 3) + 0.0, 0.55, E.outCubic));
+        op('sup2', R(t, at('D3-B2', 3) + 0.6, 0.55, E.outCubic));
+        /* 三格分别对齐第 2 句（建分身）、第 3 句（跑图谱）、第 4 句（验回执） */
+        var st = { c1: at('D3-B2', 1), c2: at('D3-B2', 2), c3: at('D3-B2', 3) };
         for (var k in st) {
           var el2 = document.getElementById(k);
           var a2 = R(t, st[k], 0.50, E.outCubic);
@@ -418,44 +456,44 @@
 
       /* B3：对比表三行依次点亮 */
       if (t >= 46 && t < 78) {
-        var r1 = R(t, 51.4, 0.50, E.outCubic);
-        var r2 = R(t, 56.2, 0.50, E.outCubic);
-        var r3 = R(t, 62.6, 0.50, E.outCubic);
+        var r1 = R(t, at('D3-B3', 1), 0.50, E.outCubic);
+        var r2 = R(t, at('D3-B3', 2), 0.50, E.outCubic);
+        var r3 = R(t, at('D3-B3', 3), 0.50, E.outCubic);
         op('r1', 0.30 + r1 * 0.70);
         op('r2', 0.30 + r2 * 0.70);
         op('r3', 0.30 + r3 * 0.70);
         if (r1 > 0.5) document.getElementById('r1').classList.add('on'); else document.getElementById('r1').classList.remove('on');
         if (r2 > 0.5) document.getElementById('r2').classList.add('on'); else document.getElementById('r2').classList.remove('on');
         if (r3 > 0.5) document.getElementById('r3').classList.add('on'); else document.getElementById('r3').classList.remove('on');
-        op('cost', R(t, 71.1, 0.60, E.outCubic));
-        op('b3sub', R(t, 67.3, 0.55, E.outCubic));
-        op('sup3', R(t, 72.1, 0.55, E.outCubic));
+        op('cost', R(t, at('D3-B3', 4), 0.60, E.outCubic));
+        op('b3sub', R(t, at('D3-B3', 3) + 1.1, 0.55, E.outCubic));
+        op('sup3', R(t, at('D3-B3', 4) + 1.0, 0.55, E.outCubic));
       }
 
       /* B4：三柱依次生长 */
       if (t >= 78 && t < 104) {
-        var b1 = R(t, 78.6, 0.70, E.outCubic);
-        var b2 = R(t, 83.9, 0.70, E.outCubic);
-        var b3 = R(t, 88.8, 0.70, E.outCubic);
+        var b1 = R(t, at('D3-B4', 0) + 0.2, 0.70, E.outCubic);
+        var b2 = R(t, at('D3-B4', 1) + 0.2, 0.70, E.outCubic);
+        var b3 = R(t, at('D3-B4', 2) + 0.2, 0.70, E.outCubic);
         document.getElementById('fl1').style.width = (b1 * 92).toFixed(2) + '%';
         document.getElementById('fl2').style.width = (b2 * 68).toFixed(2) + '%';
         document.getElementById('fl3').style.width = (b3 * 46).toFixed(2) + '%';
         op('bar1', 0.34 + b1 * 0.66);
         op('bar2', 0.34 + b2 * 0.66);
         op('bar3', 0.34 + b3 * 0.66);
-        op('falsi', R(t, 92.7, 0.60, E.outCubic));
-        op('b4sub', R(t, 88.8, 0.55, E.outCubic));
-        op('sup4', R(t, 93.6, 0.55, E.outCubic));
+        op('falsi', R(t, at('D3-B4', 3) + 0.5, 0.60, E.outCubic));
+        op('b4sub', R(t, at('D3-B4', 2) + 0.2, 0.55, E.outCubic));
+        op('sup4', R(t, at('D3-B4', 3) + 1.4, 0.55, E.outCubic));
       }
 
       /* B5：里程碑与需求清单 */
       if (t >= 104) {
-        op('m1', R(t, 104.4, 0.45, E.outCubic));
-        op('m2', R(t, 105.1, 0.45, E.outCubic));
-        op('m3', R(t, 105.8, 0.45, E.outCubic));
-        op('next', R(t, 109.5, 0.55, E.outCubic));
-        op('needs', R(t, 114.8, 0.60, E.outCubic));
-        op('sup5', R(t, 110.2, 0.55, E.outCubic));
+        op('m1', R(t, at('D3-B5', 0), 0.45, E.outCubic));
+        op('m2', R(t, at('D3-B5', 0) + 0.7, 0.45, E.outCubic));
+        op('m3', R(t, at('D3-B5', 0) + 1.4, 0.45, E.outCubic));
+        op('next', R(t, at('D3-B5', 1) + 0.4, 0.55, E.outCubic));
+        op('needs', R(t, at('D3-B5', 2) + 0.4, 0.60, E.outCubic));
+        op('sup5', R(t, at('D3-B5', 1) + 1.1, 0.55, E.outCubic));
       }
     }
   });
