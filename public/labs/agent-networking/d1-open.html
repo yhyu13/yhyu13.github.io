@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Agent Networking · 开场 1 分钟</title>
+<link rel="stylesheet" href="showreel-style.css">
+<style>
+  /* ---------- D1 专属：极简留白 / 大字 / 黑场渐入 ----------
+     与 D2 的"信息密集"相反，D1 的任务是让评委把注意力集中到一句话上。
+     留白本身就是设计：任何一屏都只允许一个视觉焦点。 */
+  .scene { padding: 90px 140px 132px 140px; }
+
+  /* 冷开场：纯黑单行 */
+  .cold { display: flex; align-items: center; justify-content: center; height: 100%; }
+  .cold .line {
+    font-family: var(--font-display);
+    font-size: 64px; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--fg); text-align: center;
+  }
+
+  /* 系统自检面板 */
+  .boot-wrap {
+    display: flex; flex-direction: column; gap: 26px;
+    max-width: 940px; margin: 0 auto; width: 100%;
+  }
+  .boot-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 15px; color: #64748B;
+    letter-spacing: 0.1em; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .boot-head .t { color: #34D399; font-weight: 700; }
+  .boot-lines { font-family: var(--font-mono); font-size: 22px; line-height: 2.0; }
+  .boot-lines .ok { color: var(--brand); }
+  .boot-lines .dim { color: #64748B; }
+  .boot-lines .row { opacity: 0; }
+
+  /* 三行追问（字号递减形成收束） */
+  .ask {
+    display: flex; flex-direction: column; gap: 22px;
+    justify-content: center; height: 100%;
+  }
+  .ask .l1 { font-family: var(--font-display); font-size: 64px; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; }
+  .ask .l2 { font-size: 26px; line-height: 1.62; color: #CBD5E1; max-width: 1240px; }
+  .ask .l3 { font-size: 26px; line-height: 1.62; color: #CBD5E1; }
+
+  /* 访谈数据大数字：给右侧留白一个支点，避免构图偏左 */
+  .ask-top { display: flex; align-items: flex-end; gap: 56px; }
+  .ask-top .fig {
+    margin-left: auto; display: flex; align-items: baseline; gap: 14px;
+    font-family: var(--font-mono); flex-shrink: 0;
+  }
+  .ask-top .fig .n { font-size: 96px; font-weight: 800; line-height: 0.9; color: var(--accent-2); letter-spacing: -0.05em; }
+  .ask-top .fig .u { font-size: 20px; color: var(--muted); letter-spacing: 0.02em; }
+  .ask .l3 .warn {
+    color: var(--accent-2); font-weight: 700;
+    border-bottom: 2px solid var(--accent-2); padding-bottom: 2px;
+  }
+
+  /* 星城：左侧完整截图（不裁切场馆标签），右侧网格 + 约束标注。
+     上一版把截图铺满整屏，用 contain 会在两侧留大片黑边、用 cover 会切掉
+     场馆标签——两者都不可取。改成 1.5 : 1 双栏，让「一座城」与「一套约束」
+     同时成立，网格也不再是压在截图上的装饰。 */
+  .citystage { position: relative; height: 100%; display: grid; grid-template-columns: 1.42fr 1fr; gap: 30px; }
+  .citystage .media { min-height: 0; border-radius: var(--radius); }
+  .citystage .media img[data-frames="seq"] {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  .rules { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .rule {
+    border-left: 2px solid var(--brand);
+    padding: 2px 0 2px 18px;
+  }
+  .rule .k { font-family: var(--font-mono); font-size: 14px; color: #64748B; letter-spacing: 0.1em; margin-bottom: 7px; }
+  .rule .v { font-size: 21px; line-height: 1.45; color: #E2E8F0; }
+  .rule.warn { border-left-color: var(--accent-2); }
+  .rule.warn .v strong { color: var(--accent-2); }
+  .gridbox {
+    height: 210px; border-radius: var(--radius); border: 1px solid var(--border);
+    position: relative; overflow: hidden; background: #05080E; flex-shrink: 0;
+  }
+  .gridbox .gl {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(to right, rgba(56,189,248,1) 0 1px, transparent 1px 14px),
+      repeating-linear-gradient(to bottom, rgba(56,189,248,1) 0 1px, transparent 1px 14px);
+  }
+  .gridbox .lbl {
+    position: absolute; left: 14px; top: 12px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--brand); letter-spacing: 0.1em;
+  }
+
+  /* 三阶段预告卡 */
+  .phase-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 44px; }
+  .pcard {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 30px 26px 32px; background: transparent;
+    position: relative;
+  }
+  .pcard .no {
+    font-family: var(--font-mono); font-size: 15px; color: #64748B;
+    letter-spacing: 0.12em; margin-bottom: 16px;
+  }
+  .pcard .nm { font-size: 40px; font-weight: 700; line-height: 1.2; }
+  .pcard.on { border-color: currentColor; }
+  .pcard.on .nm { color: inherit; }
+  .pcard.c1 { color: var(--brand); }
+  .pcard.c2 { color: var(--accent); }
+  .pcard.c3 { color: #34D399; }
+
+  .sig {
+    margin-top: 46px; font-family: var(--font-mono); font-size: 16px;
+    color: #64748B; letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+<div id="stage" data-has-audio="true" data-composition-id="d1-open" data-duration="60">
+
+  <div class="topbar">
+    <div class="brand-line">
+      <span class="chip">HACKATHON 2026</span>
+      <strong>Agent Networking</strong>
+      <span style="color:#64748B;">· 开场</span>
+    </div>
+    <div style="letter-spacing:0.1em; color:#64748B;">DETERMINISTIC · 60.00s · 1800 FRAMES</div>
+    <div class="clock-live"><span>SYS </span><span id="clock">2026-12-12 00:00:00</span></div>
+  </div>
+
+  <!-- ===== BEAT 1 · 0-12s · 冷开场 + 系统自检 ===== -->
+  <section class="scene" data-start="0" data-duration="12" id="s1" data-in="0.55">
+    <div class="beat-in" style="height:100%;">
+      <!-- 前 4.6s：黑屏单行 -->
+      <div class="cold" id="cold" style="position:absolute;inset:90px 140px 132px 140px;">
+        <div class="line">你合上了电脑。</div>
+      </div>
+      <!-- 4.6s 起：自检面板 -->
+      <div class="boot-wrap" id="boot" style="position:absolute;inset:0;justify-content:center;display:none;">
+        <div class="boot-head">
+          <span>SYSTEM SELF-CHECK · 本地运行时</span>
+          <span class="t" id="boottime">2026-12-12 00:00:00</span>
+        </div>
+        <div class="boot-lines">
+          <div class="row" id="b1"><span class="ok">[OK]</span> node:sqlite &nbsp;<span class="dim">// 本地库已挂载，无外部连接</span></div>
+          <div class="row" id="b2"><span class="ok">[OK]</span> node:crypto &nbsp;<span class="dim">// HMAC 密钥本机生成</span></div>
+          <div class="row" id="b3"><span class="ok">[OK]</span> data.sqlite &nbsp;<span class="dim">// 1,473 场历史对话可回查</span></div>
+          <div class="row" id="b4" style="margin-top:10px;"><span class="ok">▶ 分身在线</span> <span class="dim">// 不在场模式下持续运行</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEAT 2 · 12-26s · 命题抛出 ===== -->
+  <section class="scene" data-start="12" data-duration="14" id="s2" data-in="0.50">
+    <div class="beat-in ask">
+      <div class="ask-top">
+        <div class="l1" id="q1">离开电脑之后，<br>谁在替你社交？</div>
+        <div class="fig" id="fig">
+          <span class="n" id="fignum">12 → 11</span>
+          <span class="u" id="figunit">人里 11 人拒绝云端黑盒</span>
+        </div>
+      </div>
+      <div class="l2" id="q2">我们访谈了十二位数字游民与独立开发者。</div>
+      <div class="l3" id="q3">十二人里，十一位拒绝<span class="warn">云端黑盒</span>。</div>
+      <div style="margin-top:18px; font-family:var(--font-mono); font-size:14px; color:#64748B; letter-spacing:0.04em;">
+        深度访谈 · 12 位常驻数字游民与独立开发者（说明书 v1.1 §2）
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEAT 3 · 26-42s · 星城实机漫游 + 物理约束 ===== -->
+  <section class="scene" data-start="26" data-duration="16" id="s3" data-in="0.45" data-in-style="fade">
+    <div class="beat-in citystage">
+      <div class="media" data-media-start="26" data-media-duration="16">
+        <div class="frame">
+          <img data-frames="seq" data-key="roaming" data-src="./assets/frames/roaming/r_"
+               data-count="145" data-fps="2" data-loop="false" alt="星城漫游">
+        </div>
+        <div class="cap">v0.1.0 · 像素星城居民自主寻路与漫游实录（真机 0.5× 慢放）</div>
+      </div>
+      <div class="rules">
+        <div class="gridbox">
+          <div class="gl" id="grid"></div>
+          <div class="lbl">36 × 26 TILES</div>
+        </div>
+        <div class="rule">
+          <div class="k">MOVE</div>
+          <div class="v">越界或撞障碍 → 指令直接丢弃</div>
+        </div>
+        <div class="rule">
+          <div class="k">STATE</div>
+          <div class="v">每个小点都是一位不在场的人</div>
+        </div>
+        <div class="rule warn">
+          <div class="k">RULE</div>
+          <div class="v">走错一格，就<strong>没有这次相遇</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEAT 4 · 42-60s · 三阶段预告 + 署名 ===== -->
+  <section class="scene" data-start="42" data-duration="18" id="s4" data-in="0.50">
+    <div class="beat-in">
+      <div class="eyebrow">三个阶段 · 一条可核验的闭环</div>
+      <div class="phase-three">
+        <div class="pcard c1" id="p1">
+          <div class="no">01</div>
+          <div class="nm">建分身</div>
+        </div>
+        <div class="pcard c2" id="p2">
+          <div class="no">02</div>
+          <div class="nm">跑图谱<br>与星城</div>
+        </div>
+        <div class="pcard c3" id="p3">
+          <div class="no">03</div>
+          <div class="nm">验回执<br>与履约</div>
+        </div>
+      </div>
+      <div class="sig" id="sig">Daisy YU Shenghua · 俞航 · 张西 &nbsp;&nbsp;|&nbsp;&nbsp; 3 名开发者 · 18 个核心文件 · 135 条单测</div>
+    </div>
+  </section>
+
+  <div class="subs"><div class="subs-inner" id="subs"></div></div>
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+</div>
+
+<script src="showreel-runtime.js"></script>
+<script>
+(function () {
+  var TL = [
+  {beat:"D1-B1",start:0.40,end:2.05,speaker:"yunxi",audio:"d1_d1_b1_01.mp3",text:"你合上了电脑。"},
+  {beat:"D1-B1",start:2.50,end:5.09,speaker:"yunxi",audio:"d1_d1_b1_02.mp3",text:"系统自检，分身在线。"},
+  {beat:"D1-B2",start:12.40,end:16.14,speaker:"yunxi",audio:"d1_d1_b2_03.mp3",text:"离开电脑之后，谁在替你社交？"},
+  {beat:"D1-B2",start:16.59,end:21.42,speaker:"yunxi",audio:"d1_d1_b2_04.mp3",text:"我们访谈了十二位数字游民与独立开发者。"},
+  {beat:"D1-B2",start:21.87,end:26.04,speaker:"yunxi",audio:"d1_d1_b2_05.mp3",text:"十二人里，十一位拒绝云端黑盒。"},
+  {beat:"D1-B3",start:26.40,end:30.75,speaker:"yunxi",audio:"d1_d1_b3_06.mp3",text:"画面里每一个小点，都是一个不在场的人。"},
+  {beat:"D1-B3",start:31.20,end:35.55,speaker:"yunxi",audio:"d1_d1_b3_07.mp3",text:"它替他们走路，替他们说话，也替他们记住。"},
+  {beat:"D1-B4",start:42.40,end:44.70,speaker:"yunxi",audio:"d1_d1_b4_08.mp3",text:"建分身，跑图谱，验回执。"},
+  {beat:"D1-B4",start:45.15,end:48.20,speaker:"yunxi",audio:"d1_d1_b4_09.mp3",text:"三个阶段，一条可核验的闭环。"},
+  {beat:"D1-B4",start:48.65,end:53.25,speaker:"yunxi",audio:"d1_d1_b4_10.mp3",text:"三名开发者，十八个文件，一百三十五条单测。"}
+  ];
+
+  var subsEl = document.getElementById('subs');
+  var progEl = document.getElementById('prog');
+  var clockEl = document.getElementById('clock');
+  var boottimeEl = document.getElementById('boottime');
+  var BASE = new Date(2026, 11, 12, 0, 0, 0).getTime();
+  var DUR = 60.0;
+  var E = SR.Ease, R = SR.reveal, P = SR.progress;
+
+  var audioMap = {};
+  TL.forEach(function (s) {
+    (audioMap[s.beat] = audioMap[s.beat] || []).push({ start: s.start, end: s.end, src: './assets/audio/' + s.audio });
+  });
+
+  var coldEl = document.getElementById('cold');
+  var bootEl = document.getElementById('boot');
+  var gridEl = document.getElementById('grid');
+  var q1 = document.getElementById('q1'), q2 = document.getElementById('q2'), q3 = document.getElementById('q3');
+  var figEl = document.getElementById('fig');
+  var p1 = document.getElementById('p1'), p2 = document.getElementById('p2'), p3 = document.getElementById('p3');
+  var sigEl = document.getElementById('sig');
+
+  function setOpacity(el, a) { el.style.opacity = a.toFixed(4); }
+
+  var rt = SR.mount({
+    duration: DUR,
+    audioMap: audioMap,
+    contentIn: 0.45,
+    onFrame: function (t) {
+      /* ---- 字幕 ---- */
+      var cur = null;
+      for (var i = 0; i < TL.length; i++) {
+        if (t >= TL[i].start && t < TL[i].end) { cur = TL[i]; break; }
+      }
+      var txt = cur ? '<span class="spk ' + cur.speaker + '">云希</span>' + cur.text : '';
+      if (subsEl.innerHTML !== txt) subsEl.innerHTML = txt;
+
+      progEl.style.width = ((t / DUR) * 100).toFixed(3) + '%';
+
+      /* ---- 顶栏时钟（确定性：只由 t 决定） ---- */
+      var d = new Date(BASE + Math.floor(t) * 1000);
+      var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+      var ts = '2026-12-12 ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      if (clockEl.textContent !== ts) clockEl.textContent = ts;
+      if (boottimeEl.textContent !== ts) boottimeEl.textContent = ts;
+
+      /* ---- B1：黑屏单行 → 自检面板 ---- */
+      if (t < 12) {
+        var coldOn = t < 4.55;
+        coldEl.style.display = coldOn ? 'flex' : 'none';
+        bootEl.style.display = coldOn ? 'none' : 'flex';
+        if (coldOn) {
+          // 0.0-1.2s 透明度 0→1（分镜要求）
+          setOpacity(coldEl, R(t, 0.0, 1.2, E.outCubic));
+        } else {
+          ['b1', 'b2', 'b3', 'b4'].forEach(function (id, k) {
+            var el = document.getElementById(id);
+            setOpacity(el, R(t, 4.60 + k * 0.16, 0.34, E.outCubic));
+          });
+        }
+      }
+
+      /* ---- B2：三行追问逐行上浮 ---- */
+      if (t >= 12 && t < 26) {
+        var a1 = R(t, 12.30, 0.60, E.outCubic);
+        setOpacity(q1, a1); q1.style.transform = 'translateY(' + ((1 - a1) * 20).toFixed(2) + 'px)';
+        var a2 = R(t, 16.40, 0.55, E.outCubic);
+        setOpacity(q2, a2); q2.style.transform = 'translateY(' + ((1 - a2) * 16).toFixed(2) + 'px)';
+        var a3 = R(t, 21.70, 0.55, E.outCubic);
+        setOpacity(q3, a3); q3.style.transform = 'translateY(' + ((1 - a3) * 16).toFixed(2) + 'px)';
+        // 大数字与第三行同刻出现，且只在该句被念到时存在——不提前预告结论
+        setOpacity(figEl, a3 * a3);
+      }
+
+      /* ---- B3：网格 26.4s 淡入，36.4s 淡出 ---- */
+      if (t >= 26 && t < 42) {
+        var gIn = R(t, 26.40, 0.90, E.outCubic);
+        var gOut = 1 - R(t, 36.40, 0.80, E.outCubic);
+        gridEl.style.opacity = (Math.min(gIn, gOut) * 0.22).toFixed(4);
+      }
+
+      /* ---- B4：三列阶段卡依次点亮 + 署名 ---- */
+      if (t >= 42 && t < 60) {
+        var phase = [[p1, 42.40], [p2, 45.15], [p3, 45.60]];
+        phase.forEach(function (pr) {
+          var el = pr[0], st = pr[1];
+          var a = R(t, st, 0.55, E.outCubic);
+          setOpacity(el, a);
+          el.style.transform = 'translateY(' + ((1 - a) * 22).toFixed(2) + 'px)';
+          if (a > 0.55) el.classList.add('on'); else el.classList.remove('on');
+        });
+        var as = R(t, 48.65, 0.70, E.outCubic);
+        setOpacity(sigEl, as);
+      }
+    }
+  });
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.getElementById('stage').style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space') { e.preventDefault(); rt.toggle(); }
+    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rt.seek(0); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); rt.seek(rt.now + 5); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); rt.seek(rt.now - 5); }
+  });
+  document.getElementById('stage').addEventListener('click', function () { rt.toggle(); });
+})();
+</script>
+</body>
+</html>
