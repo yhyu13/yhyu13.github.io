@@ -59,6 +59,13 @@
       var key = imgEl.getAttribute('data-key');
       if (key && ov[key]) this.base = ov[key];
     }
+    // 必须立刻填上第一帧：若该媒体框所在的拍不是第 0 拍，
+    // seek(0) 时它不在活跃区间，seekLocal 不会被调用，src 会一直是空的，
+    // 播放到该拍的第一瞬间就会闪一下空白。
+    if (this.count) {
+      this.el.src = this.base + this.pad(1) + '.jpg';
+      this._lastIdx = 0;
+    }
   }
 
   FrameVideo.prototype.pad = function (n) {
