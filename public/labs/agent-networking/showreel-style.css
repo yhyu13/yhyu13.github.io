@@ -1,0 +1,343 @@
+/* ============================================================================
+ * showreel-style.css · 四件交付物共用样式表
+ * 严格基于 DESIGN.md 的 18 令牌契约（不新增令牌，不扩展 --space-4 等）
+ * ==========================================================================*/
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Palette (8) */
+  --bg: #090D16;
+  --fg: #F8FAFC;
+  --muted: #94A3B8;
+  --surface: #111827;
+  --border: rgba(148, 163, 184, 0.18);
+  --brand: #38BDF8;
+  --accent: #818CF8;
+  --accent-2: #FB7185;
+
+  /* Typography (3) */
+  --font-display: system-ui, -apple-system, "PingFang SC", "Segoe UI", sans-serif;
+  --font-body: system-ui, -apple-system, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+
+  /* Shape & Space (4) */
+  --radius: 12px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 32px;
+
+  /* Motion (3) */
+  --dur-beat: 0.5s;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasis: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 画布 ===== */
+#stage {
+  position: fixed;
+  top: 50%; left: 50%;
+  width: 1920px; height: 1080px;
+  margin: -540px 0 0 -960px;
+  transform-origin: center center;
+  background: var(--bg);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ===== 场景 =====
+   注意：这里刻意不使用 opacity 过渡动画。
+   CSS transition 由浏览器按真实时间推进，逐帧捕获时 seek 后只等两个 rAF，
+   必然抓到过渡中间态 → 成片在场景边界闪烁，且违反「同秒数同画面」的确定性契约。
+   场景内元素的入场由 showreel-runtime.js 用 t 的纯函数写入 .beat-in 的样式。 */
+.scene {
+  position: absolute; inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+  padding: 96px 120px 150px 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.scene.is-active { opacity: 1; visibility: visible; }
+
+/* 场景内容的入场包装层（透明度/位移由运行时按 t 计算）
+   禁止使用 will-change 或 translateZ(0)：实测两者都会让浏览器提前提升合成层，
+   而提升时机取决于此前的渲染历史，导致同一 opacity 值在不同 seek 顺序下
+   差 1-2 像素抗锯齿，逐帧成片即表现为闪烁。不提升合成层时 19 个采样点全部
+   像素一致（PNG 无损对比，字节完全相同）。 */
+.beat-in { }
+
+/* ===== 顶栏时钟 ===== */
+.topbar {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 13, 22, 0.92);
+  z-index: 20;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.topbar .brand-line { display: flex; align-items: center; gap: 12px; }
+.topbar strong { color: var(--fg); font-size: 16px; letter-spacing: 0; }
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.clock-live {
+  display: flex; align-items: center; gap: 8px;
+  color: #34D399;
+  font-weight: 600;
+}
+.clock-live::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px #34D399;
+}
+
+/* ===== 字幕条 ===== */
+.subs {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  min-height: 108px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 120px;
+  background: linear-gradient(to top, rgba(9,13,22,0.98) 40%, rgba(9,13,22,0));
+  z-index: 20;
+}
+.subs-inner {
+  font-size: 25px;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 1560px;
+  color: var(--fg);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.subs .spk { font-weight: 800; margin-right: 10px; }
+.subs .spk.yunxi { color: var(--brand); }
+.subs .spk.xiaoxiao { color: var(--accent); }
+
+/* ===== 进度条 ===== */
+.progress-track {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 3px; background: rgba(148,163,184,0.16);
+  z-index: 30;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+}
+
+/* ===== 排版元素 ===== */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+.eyebrow.danger { color: var(--accent-2); }
+.eyebrow.accent { color: var(--accent); }
+.eyebrow.ok { color: #34D399; }
+
+h1.hero {
+  font-family: var(--font-display);
+  font-size: 76px;
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -0.018em;
+  margin-bottom: var(--space-3);
+}
+h1.hero .hl { color: var(--brand); }
+h1.hero .hl-warn { color: var(--accent-2); }
+h1.hero .hl-accent { color: var(--accent); }
+
+h2.head {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.014em;
+  margin-bottom: var(--space-2);
+}
+h2.head .hl { color: var(--brand); }
+h2.head .hl-warn { color: var(--accent-2); }
+h2.head .hl-accent { color: var(--accent); }
+
+p.lead {
+  font-size: 25px;
+  line-height: 1.62;
+  color: #CBD5E1;
+  max-width: 900px;
+}
+p.lead strong { color: var(--fg); font-weight: 700; }
+p.lead code {
+  font-family: var(--font-mono);
+  background: rgba(56,189,248,0.12);
+  color: var(--brand);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.92em;
+}
+
+/* ===== 数字墙 ===== */
+.metric-row { display: flex; gap: var(--space-3); margin-top: var(--space-3); }
+.metric {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  text-align: center;
+}
+.metric .num {
+  font-family: var(--font-mono);
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand);
+  letter-spacing: -0.03em;
+}
+.metric.warn .num { color: var(--accent-2); }
+.metric.ok .num { color: #34D399; }
+.metric.accent .num { color: var(--accent); }
+.metric .lbl {
+  margin-top: 12px; font-size: 17px; color: var(--muted); letter-spacing: 0.02em;
+}
+
+/* ===== 媒体框 ===== */
+.media {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #060A11;
+  display: flex;
+  flex-direction: column;
+}
+.media .frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.media img, .media video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+/* 竖版截图：裁切填满，避免黑边 */
+.media.fill img,
+.media img.fill {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center top;
+}
+/* 帧序列必须填满容器，否则两侧留白 */
+.media img[data-frames="seq"] {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: top center;
+}
+.media .cap {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #94A3B8;
+  background: #0A0F1A;
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== 双栏 ===== */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  height: 100%;
+}
+.split.wide-left { grid-template-columns: 1.15fr 0.85fr; }
+.split.wide-right { grid-template-columns: 0.85fr 1.15fr; }
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+}
+.card.danger { border-color: rgba(251,113,133,0.4); }
+.card.ok { border-color: rgba(52,211,153,0.4); }
+.card.brand { border-color: rgba(56,189,248,0.4); }
+
+/* ===== 终端块 ===== */
+.terminal {
+  background: #05080E;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.85;
+  color: #CBD5E1;
+}
+.terminal .ln-ok { color: #34D399; }
+.terminal .ln-warn { color: var(--accent-2); }
+.terminal .ln-dim { color: #64748B; }
+.terminal .ln-brand { color: var(--brand); }
+
+/* ===== 入场动效基类（由 JS 设置 opacity/transform） ===== */
+.anim { will-change: opacity, transform; }
+
+/* ===== 静帧定格模式（D4 / 致谢） ===== */
+.center-col {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; height: 100%;
+}
+
+/* ===== 遮罩层 ===== */
+.veil {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  z-index: 40;
+  pointer-events: none;
+}
