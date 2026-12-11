@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Agent Networking · 3 分钟主片</title>
+<link rel="stylesheet" href="showreel-style.css">
+<style>
+  /* ---------- D2 主片专属布局 ----------
+     stage 1080 高 - topbar 64 - subs 108 = 可用 908
+     scene 上下内边距 72/132 → 内容净高 908-72-132 = 704（留白安全区）
+     各 Beat 内容高度一律 <= 700，避免压到字幕条 */
+  .scene { padding: 72px 96px 132px 96px; }
+
+  /* Beat 2 问题卡 */
+  .bite-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .bite {
+    background: var(--surface); border: 1px solid rgba(251,113,133,0.32);
+    border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .bite .thumb { flex: 1; min-height: 0; overflow: hidden; background: #060A11; }
+  .bite .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+  .bite .body { flex-shrink: 0; padding: 13px 16px 15px; }
+  .bite .big { font-family: var(--font-mono); font-size: 42px; font-weight: 800; color: var(--accent-2); line-height: 1; letter-spacing: -0.02em; }
+  .bite .t { font-size: 16px; font-weight: 700; color: var(--fg); margin-top: 7px; }
+  .bite .d { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  /* 敏感词审计 */
+  .guard-log { font-family: var(--font-mono); font-size: 19px; line-height: 1.95; }
+  .guard-log .g-in { color: #94A3B8; }
+  .guard-log .g-hit { color: var(--accent-2); }
+  .guard-log .g-out { color: #34D399; }
+  .masked { background: rgba(251,113,133,0.2); color: var(--accent-2); padding: 0 6px; border-radius: 4px; }
+
+  /* 破冰简报卡 */
+  .brief-card {
+    background: linear-gradient(160deg, #121A2B 0%, #0C1220 100%);
+    border: 1px solid rgba(129,140,248,0.45);
+    border-radius: var(--radius);
+    padding: 34px 30px 22px;
+    position: relative;
+  }
+  .brief-card::before {
+    content: "双向破冰简报卡"; position: absolute; top: -13px; left: 26px;
+    background: var(--accent); color: #0B1020; font-size: 13px; font-weight: 800;
+    padding: 3px 13px; border-radius: 999px; letter-spacing: 0.06em;
+  }
+  .brief-row { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed rgba(148,163,184,0.2); font-size: 19px; line-height: 1.5; }
+  .brief-row:last-child { border-bottom: none; }
+  .brief-row .k { color: var(--accent); font-weight: 700; min-width: 96px; flex-shrink: 0; }
+  .brief-row .v { color: #E2E8F0; }
+
+  /* 账本 */
+  .ledger { font-family: var(--font-mono); font-size: 18px; line-height: 2.0; color: #CBD5E1; }
+  .ledger .ok { color: #34D399; }
+  .ledger .hash { color: var(--brand); }
+  .ledger .amt { color: var(--accent); font-weight: 700; }
+
+  .bignum { font-family: var(--font-mono); font-weight: 800; line-height: 1; letter-spacing: -0.045em; }
+</style>
+</head>
+<body>
+<div id="stage" data-has-audio="true" data-composition-id="d2-main" data-duration="180">
+
+  <div class="topbar">
+    <div class="brand-line">
+      <span class="chip">HACKATHON 2026</span>
+      <strong>Agent Networking</strong>
+      <span style="color:#64748B;">· 决赛主片</span>
+    </div>
+    <div style="letter-spacing:0.1em; color:#64748B;">DETERMINISTIC · 180.00s · 5400 FRAMES</div>
+    <div class="clock-live"><span>REC </span><span id="clock">2026-12-12 00:00:00</span></div>
+  </div>
+
+  <!-- ============ BEAT 1 · 0-26s ============ -->
+  <section class="scene" data-start="0" data-duration="26" id="s1">
+    <div class="beat-in split wide-left" style="height:100%;">
+      <div style="padding-right:20px;">
+        <div class="eyebrow">BEAT 01 · 命题</div>
+        <h1 class="hero" style="font-size:70px;">
+          离开电脑之后，<br>
+          <span class="hl">谁在替你社交？</span>
+        </h1>
+        <p class="lead" style="font-size:23px;">
+          不是又一个刷卡片的软件。<br>
+          是一个替你先走一遍的<strong>数字分身</strong>——<br>
+          在星城里漫游、相遇、筛选，<br>
+          然后把最值得的那一次，交还给你。
+        </p>
+        <div class="metric-row" style="margin-top:34px;">
+          <div class="metric" style="padding:22px 16px;">
+            <div class="num" style="font-size:52px;">36×26</div>
+            <div class="lbl" style="font-size:15px;">像素星城网格</div>
+          </div>
+          <div class="metric ok" style="padding:22px 16px;">
+            <div class="num" style="font-size:52px;">100%</div>
+            <div class="lbl" style="font-size:15px;">本地确定性</div>
+          </div>
+        </div>
+      </div>
+      <div class="media" style="height:520px;" data-media-start="0" data-media-duration="26">
+        <div class="frame">
+          <img data-frames="seq" data-key="roaming" data-src="./assets/frames/roaming/r_"
+               data-count="145" data-fps="4" alt="星城漫游">
+        </div>
+        <div class="cap">v0.1.0 · 像素星城居民自主寻路与漫游实录（真机）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEAT 2 · 26-52s ============ -->
+  <section class="scene" data-start="26" data-duration="26" id="s2">
+    <div class="beat-in">
+      <div class="eyebrow danger">BEAT 02 · 试错 · 第二阶段实测审计</div>
+      <h2 class="head" style="font-size:46px; margin-bottom:16px;">
+        1,473 场云端代聊，<span class="hl-warn">89.5% 是同一句废话</span>
+      </h2>
+      <div style="display:grid; grid-template-columns: 1.30fr 1fr; gap:20px; height:506px;">
+        <div class="bite-grid" style="grid-template-rows:100%;">
+          <div class="bite">
+            <div class="thumb"><img class="fill" src="./assets/v010/pitfall-01.png" alt=""></div>
+            <div class="body">
+              <div class="big">89.5%</div>
+              <div class="t">20+ 轮机械代聊</div>
+              <div class="d">托管对话跑满 30 轮，内容原地打转</div>
+            </div>
+          </div>
+          <div class="bite">
+            <div class="thumb"><img class="fill" src="./assets/v010/plaintext-form.png" alt=""></div>
+            <div class="body">
+              <div class="big">0</div>
+              <div class="t">敏感字段明文入库</div>
+              <div class="d">性取向／生理性别直接写进表单</div>
+            </div>
+          </div>
+          <div class="bite">
+            <div class="thumb"><img class="fill" src="./assets/v010/match-bazi.png" alt=""></div>
+            <div class="body">
+              <div class="big">黑盒</div>
+              <div class="t">八字／星盘参与排序</div>
+              <div class="d">玄学维度混进匹配总分，无法解释</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:16px; height:506px;">
+          <div class="media" style="flex:1; min-height:0;" data-media-start="26" data-media-duration="26">
+            <div class="frame">
+              <img data-frames="seq" data-key="gameplay" data-src="./assets/frames/gameplay/g_"
+                   data-count="349" data-fps="4" alt="场馆代聊实录">
+            </div>
+            <div class="cap">v0.5.0 · 第二阶段真实代聊与场馆交互实录</div>
+          </div>
+          <div class="card danger" style="flex-shrink:0; padding:16px 22px;">
+            <div style="font-size:20px; line-height:1.5; color:#E2E8F0;">
+              <strong style="color:var(--accent-2);">假聊是对社交的伪造。</strong>我们把它整套推翻。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEAT 3 · 52-92s ============ -->
+  <section class="scene" data-start="52" data-duration="40" id="s3">
+    <div class="beat-in">
+      <div class="eyebrow">BEAT 03 · 时空沙箱与隐私硬护栏</div>
+      <h2 class="head" style="font-size:46px; margin-bottom:16px;">
+        物理约束的星城，<span class="hl">和一道代码写死的红线</span>
+      </h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start;">
+        <div>
+          <div class="media" style="height:300px;">
+            <div class="frame"><img src="./assets/01-pixel-city-v0.5.png" alt="星城画布"></div>
+            <div class="cap">v0.5.0 · 36×26 像素星城，BFS 寻路 + 外部指令队列</div>
+          </div>
+          <div class="terminal" style="margin-top:14px; padding:14px 20px; font-size:15px; line-height:1.8;">
+            <div class="ln-dim">// 移动指令入队前校验</div>
+            <div class="ln-ok">✓ walkable(tile) === true → 入队</div>
+            <div class="ln-warn">✗ 越界 / 障碍 → 直接丢弃，不落库</div>
+          </div>
+        </div>
+        <div>
+          <div class="media" style="height:300px;">
+            <div class="frame"><img class="fill" src="./assets/v010/twin-profile.png" alt="画像与权限"></div>
+            <div class="cap">v0.1.0 真实画像页 · 隐私与权限管理、在线状态、自动托管</div>
+          </div>
+          <div class="card brand" style="margin-top:14px; padding:16px 22px;">
+            <div style="font-family:var(--font-mono); font-size:16px; line-height:1.95;">
+              <div style="color:#94A3B8;">[INPUT] "怕发展成焦虑症，不想记录年收入"</div>
+              <div style="color:var(--accent-2);">🛡 命中 健康 / 财务 → <span class="masked">[▓▓▓]</span></div>
+              <div style="color:#34D399;">✓ 原词不出本机 · action: blocked</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEAT 4 · 92-126s ============ -->
+  <section class="scene" data-start="92" data-duration="34" id="s4">
+    <div class="beat-in">
+      <div class="eyebrow accent">BEAT 04 · 端侧图谱与破冰简报</div>
+      <h2 class="head" style="font-size:46px; margin-bottom:16px;">
+        六维可解释匹配，<span class="hl-accent">不是一个黑盒分数</span>
+      </h2>
+      <div style="display:grid; grid-template-columns:1.08fr 1fr; gap:30px; align-items:start;">
+        <div class="media" style="height:400px;">
+          <div class="frame"><img class="fill" src="./assets/02-knowledge-graph-evidence.png" alt="六维匹配榜"></div>
+          <div class="cap">匹配中心 · 智识／生活方式／共同兴趣／沟通／价值观／互补 六维逐条打分</div>
+        </div>
+        <div>
+          <div class="brief-card">
+            <div class="brief-row"><div class="k">共同阅读</div><div class="v">《设计数据密集型应用》第 5 章，双方都做过笔记</div></div>
+            <div class="brief-row"><div class="k">可深聊</div><div class="v">分布式一致性与本地优先架构</div></div>
+            <div class="brief-row"><div class="k">避雷禁区</div><div class="v">不谈薪资收入、公司变动、相亲结婚</div></div>
+            <div class="brief-row"><div class="k">置信度</div><div class="v" style="color:#34D399;">0.91 · 附 3 条原文摘录</div></div>
+          </div>
+          <p class="lead" style="font-size:20px; margin-top:20px; max-width:none;">
+            每一维都能追问「为什么」。不够有把握的推断，<strong>自动降权</strong>。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEAT 5 · 126-160s ============ -->
+  <section class="scene" data-start="126" data-duration="36" id="s5">
+    <div class="beat-in">
+      <div class="eyebrow ok">BEAT 05 · 到场履约与商业闭环</div>
+      <h2 class="head" style="font-size:46px; margin-bottom:16px;">
+        到场防爽约保证金，<span class="hl">和一套验签账本</span>
+      </h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start;">
+        <div>
+          <div class="card" style="padding:20px 24px; border-color:rgba(56,189,248,0.34);">
+            <div style="font-family:var(--font-mono); font-size:14px; color:#64748B; margin-bottom:12px; letter-spacing:0.08em;">SETTLE FLOW · 设计契约</div>
+            <div class="ledger" style="font-size:16.5px; line-height:1.9;">
+              <div><span class="hash">HMAC-SHA256</span> 验签</div>
+              <div>deposit <span class="amt">¥50.00</span> → escrow</div>
+              <div>check-in scan → <span class="ok">released</span></div>
+              <div>settle → <span class="ok">¥50.00 原路退回</span></div>
+              <div style="margin-top:9px; color:#64748B; font-size:13px;">单事务保障总账一致</div>
+            </div>
+          </div>
+          <div class="metric-row" style="margin-top:14px;">
+            <div class="metric ok" style="padding:15px 10px;">
+              <div class="num" style="font-size:30px;">全额</div>
+              <div class="lbl" style="font-size:12.5px;">准时赴约原路退还</div>
+            </div>
+            <div class="metric warn" style="padding:15px 10px;">
+              <div class="num" style="font-size:30px;">划转</div>
+              <div class="lbl" style="font-size:12.5px;">爽约押金归守约方</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="media" style="height:252px;">
+            <div class="frame"><img class="fill" src="./assets/04-waffo-hmac-ledger.png" alt="Waffo 接入"></div>
+            <div class="cap">v0.5.0 Economy · Waffo X Pancake 通道已接入（沙箱，明示无扣款；此为未交易空态）</div>
+          </div>
+          <div class="card brand" style="margin-top:14px; padding:16px 22px;">
+            <div style="font-size:17.5px; line-height:1.6; color:#E2E8F0;">
+              咖啡馆与书店，因此拿到<strong style="color:var(--brand);">高确定性的客流与分佣</strong>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEAT 6 · 160-180s ============ -->
+  <section class="scene" data-start="162" data-duration="18" id="s6">
+    <div class="beat-in center-col">
+      <div class="eyebrow ok" style="margin-bottom:26px;">BEAT 06 · 交付实证</div>
+      <div style="display:flex; gap:66px; align-items:center; margin-bottom:52px;">
+        <div style="text-align:center;">
+          <div class="bignum" style="font-size:112px; color:#34D399;">135</div>
+          <div style="font-size:19px; color:var(--muted); margin-top:14px;">自动化单测全绿</div>
+        </div>
+        <div style="width:1px; height:120px; background:var(--border);"></div>
+        <div style="text-align:center;">
+          <div class="bignum" style="font-size:112px; color:var(--brand);">18</div>
+          <div style="font-size:19px; color:var(--muted); margin-top:14px;">个核心文件</div>
+        </div>
+        <div style="width:1px; height:120px; background:var(--border);"></div>
+        <div style="text-align:center;">
+          <div class="bignum" style="font-size:112px; color:var(--accent);">478<span style="font-size:42px;">ms</span></div>
+          <div style="font-size:19px; color:var(--muted); margin-top:14px;">全量单测跑完</div>
+        </div>
+      </div>
+      <h2 class="head" style="font-size:56px; text-align:center; margin-bottom:18px;">
+        不在场，<span class="hl">却从不缺席</span>
+      </h2>
+      <p class="lead" style="text-align:center; margin:0 auto; font-size:24px;">
+        Agent Networking · 让分身替你找到真知己
+      </p>
+      <div style="margin-top:46px; font-family:var(--font-mono); font-size:16px; color:#64748B; letter-spacing:0.1em;">
+        Daisy YU Shenghua · 俞航 · 张西
+      </div>
+    </div>
+  </section>
+
+  <div class="subs"><div class="subs-inner" id="subs"></div></div>
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+</div>
+
+<script src="showreel-runtime.js"></script>
+<script>
+(function () {
+  var TL = [
+  {beat:"D2-B1",start:0.00,end:8.09,speaker:"yunxi",audio:"d2_b1_01.mp3",text:"离开电脑之后，谁在替你社交？不是又一个刷卡片的软件，而是一个替你先走一遍的数字分身。"},
+  {beat:"D2-B1",start:8.47,end:14.97,speaker:"xiaoxiao",audio:"d2_b1_02.mp3",text:"在你离线工作、睡觉的每一分钟，你的分身在星城里真实漫游、真实相遇。"},
+  {beat:"D2-B1",start:15.35,end:22.96,speaker:"yunxi",audio:"d2_b1_03.mp3",text:"但放任自流不是答案。我们给它一副物理沙箱和确定性护栏，让每一次相遇都有据可查。"},
+  {beat:"D2-B2",start:26.00,end:33.70,speaker:"yunxi",audio:"d2_b2_01.mp3",text:"我们没有先做炫技。第二阶段，我们实测审计了云端大模型代聊的一千四百七十三场对话。"},
+  {beat:"D2-B2",start:34.08,end:41.07,speaker:"xiaoxiao",audio:"d2_b2_02.mp3",text:"结果很难看：百分之八十九点五的消息，是同一句要不要一起喝咖啡的机械复读。"},
+  {beat:"D2-B2",start:41.45,end:49.80,speaker:"yunxi",audio:"d2_b2_03.mp3",text:"相亲表单明文裸奔，挂机公式把好感度全部刷满。假聊是对社交的伪造，我们把它整套推翻。"},
+  {beat:"D2-B3",start:52.00,end:63.09,speaker:"yunxi",audio:"d2_b3_01.mp3",text:"推翻之后，第三代系统从一张三十六乘二十六的像素网格重新开始。小人的移动、进馆、消费指令，全部受物理约束。"},
+  {beat:"D2-B3",start:63.47,end:71.48,speaker:"xiaoxiao",audio:"d2_b3_02.mp3",text:"它不是云端的一段空想，而是真实地理与社交场景的映射。走错一格，就没有这次相遇。"},
+  {beat:"D2-B3",start:71.86,end:83.60,speaker:"yunxi",audio:"d2_b3_03.mp3",text:"更硬的一条是隐私。性取向、政治、宗教、健康、财务，五类内容在前置引擎毫秒级拦截，原词永远不出本机。"},
+  {beat:"D2-B3",start:83.98,end:90.08,speaker:"xiaoxiao",audio:"d2_b3_04.mp3",text:"系统只保留公开可信的智识偏好。红线之内，才谈得上推荐。"},
+  {beat:"D2-B4",start:92.00,end:97.93,speaker:"yunxi",audio:"d2_b4_01.mp3",text:"那没有假聊，怎么促成连接？答案是端侧的一张六关系动态图谱。"},
+  {beat:"D2-B4",start:98.31,end:107.86,speaker:"xiaoxiao",audio:"d2_b4_02.mp3",text:"阅读、观看、喜好、修习、表达、互动。每一分匹配，都带原文摘录和置信度，不是一个黑盒分数。"},
+  {beat:"D2-B4",start:108.24,end:114.84,speaker:"yunxi",audio:"d2_b4_03.mp3",text:"当两个人真的契合，系统不替他们发微信，而是生成一份双向破冰简报卡。"},
+  {beat:"D2-B4",start:115.22,end:123.79,speaker:"xiaoxiao",audio:"d2_b4_04.mp3",text:"共同读过的书，可以深聊的话题，以及双方各自的避雷禁区。分身止步于筛选，把交流还给真人。"},
+  {beat:"D2-B5",start:126.00,end:134.16,speaker:"yunxi",audio:"d2_b5_01.mp3",text:"连接之后是到场。我们接入 Waffo 支付，把到场防爽约保证金做成了可执行的设计契约。"},
+  {beat:"D2-B5",start:134.54,end:142.36,speaker:"xiaoxiao",audio:"d2_b5_02.mp3",text:"约线下场馆，双方各存一笔小额保证金。准时碰头，扫码解冻，原路全额退还。"},
+  {beat:"D2-B5",start:142.74,end:151.02,speaker:"yunxi",audio:"d2_b5_03.mp3",text:"爽约的那一方，押金划给守约方和场馆。咖啡馆、书店因此拿到高确定性的客流与分佣。"},
+  {beat:"D2-B5",start:151.40,end:159.76,speaker:"xiaoxiao",audio:"d2_b5_04.mp3",text:"结算是单事务的，走 HMAC-SHA256 验签。商业闭环和工程闭环，共用同一套账本。"},
+  {beat:"D2-B6",start:162.00,end:171.38,speaker:"yunxi",audio:"d2_b6_01.mp3",text:"最后是交付。十八个核心文件，一百三十五项自动化单测，四百七十八毫秒全部通过。零云端 Token。"},
+  {beat:"D2-B6",start:171.76,end:177.86,speaker:"xiaoxiao",audio:"d2_b6_02.mp3",text:"不在场，却从不缺席。Agent Networking，让分身替你找到真知己。"}
+  ];
+
+  var subsEl = document.getElementById('subs');
+  var progEl = document.getElementById('prog');
+  var clockEl = document.getElementById('clock');
+  var BASE = new Date(2026, 11, 12, 0, 0, 0).getTime();
+  var DUR = 180.0;
+
+  var audioMap = {};
+  TL.forEach(function (s) {
+    (audioMap[s.beat] = audioMap[s.beat] || []).push({ start: s.start, end: s.end, src: './assets/audio/' + s.audio });
+  });
+
+  var rt = SR.mount({
+    duration: DUR,
+    audioMap: audioMap,
+    onFrame: function (t) {
+      var cur = null;
+      for (var i = 0; i < TL.length; i++) {
+        if (t >= TL[i].start && t < TL[i].end) { cur = TL[i]; break; }
+      }
+      var txt = cur
+        ? '<span class="spk ' + cur.speaker + '">' + (cur.speaker === 'yunxi' ? '云希' : '晓晓') + '</span>' + cur.text
+        : '';
+      if (subsEl.innerHTML !== txt) subsEl.innerHTML = txt;
+
+      progEl.style.width = ((t / DUR) * 100).toFixed(3) + '%';
+
+      var d = new Date(BASE + Math.floor(t) * 1000);
+      var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+      clockEl.textContent = '2026-12-12 ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+  });
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.getElementById('stage').style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space') { e.preventDefault(); rt.toggle(); }
+    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rt.seek(0); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); rt.seek(rt.now + 5); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); rt.seek(rt.now - 5); }
+  });
+  document.getElementById('stage').addEventListener('click', function () { rt.toggle(); });
+})();
+</script>
+</body>
+</html>
