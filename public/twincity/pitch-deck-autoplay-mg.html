@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Networking · 4分40秒全自动智能路演 (AI 语音自演播系统)</title>
+<style>
+  :root {
+    --bg: #070B12;
+    --surface: #0F172A;
+    --surface-elevated: #1E293B;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-active: rgba(56, 189, 248, 0.5);
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --brand: #38BDF8;
+    --accent-red: #FB7185;
+    --accent-green: #34D399;
+    --font-display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    color: var(--text-main);
+    font-family: var(--font-display);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 1920x1080 原生画布居中自适应 */
+  #stage {
+    position: absolute;
+    width: 1920px;
+    height: 1080px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.9);
+  }
+
+  /* 顶栏 HUD */
+  .hud-header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 72px;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 15, 23, 0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+  .hud-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hud-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid var(--border-active);
+    color: var(--brand);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .hud-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #F8FAFC;
+    letter-spacing: -0.01em;
+  }
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .timer-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    background: #0B1120;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .rec-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    box-shadow: 0 0 10px var(--accent-red);
+  }
+  .rec-dot.playing {
+    animation: pulse 1s infinite alternate;
+  }
+  @keyframes pulse {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  /* MG 实时动态音频频谱条 */
+  .audio-spectrum {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 16px;
+    padding: 0 4px;
+  }
+  .spectrum-bar {
+    width: 3px;
+    height: 4px;
+    background: var(--brand);
+    border-radius: 2px;
+    transition: height 0.15s ease;
+  }
+  .playing .spectrum-bar:nth-child(1) { animation: soundBar 0.6s infinite alternate ease-in-out; }
+  .playing .spectrum-bar:nth-child(2) { animation: soundBar 0.8s infinite alternate 0.1s ease-in-out; }
+  .playing .spectrum-bar:nth-child(3) { animation: soundBar 0.5s infinite alternate 0.2s ease-in-out; }
+  .playing .spectrum-bar:nth-child(4) { animation: soundBar 0.7s infinite alternate 0.15s ease-in-out; }
+  .playing .spectrum-bar:nth-child(5) { animation: soundBar 0.9s infinite alternate 0.25s ease-in-out; }
+  @keyframes soundBar {
+    0% { height: 4px; opacity: 0.4; }
+    100% { height: 16px; opacity: 1; background: #38BDF8; }
+  }
+
+  /* MG 动效手写荧光划线强调器 */
+  .mg-highlight {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    white-space: nowrap;
+  }
+  .mg-highlight::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    bottom: 2px;
+    width: 0%;
+    height: 38%;
+    background: rgba(56, 189, 248, 0.28);
+    border-radius: 4px;
+    z-index: -1;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mg-highlight.warn::after {
+    background: rgba(251, 113, 133, 0.35);
+  }
+  .mg-highlight.green::after {
+    background: rgba(52, 211, 153, 0.32);
+  }
+  .slide.active .mg-highlight::after {
+    width: calc(100% + 8px);
+  }
+
+  /* MG 动效：图片缓慢推焦 (Ken Burns) 与扫描发光 */
+  .media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 8s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .slide.active .media-box img {
+    transform: scale(1.045);
+  }
+  .media-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.12), transparent);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .slide.active .media-box::before {
+    animation: scanLaser 3s ease-out 0.5s;
+  }
+  @keyframes scanLaser {
+    0% { left: -50%; }
+    100% { left: 150%; }
+  }
+
+  /* MG 动效：大数字强调呼吸跳动 */
+  .stat-digit {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s;
+  }
+
+  .ctrl-btn {
+    padding: 6px 18px;
+    border-radius: 6px;
+    background: var(--brand);
+    color: #030712;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ctrl-btn.secondary {
+    background: #1E293B;
+    color: #E2E8F0;
+    border: 1px solid #334155;
+  }
+
+  /* 幻灯片主体区域 */
+  .deck-main {
+    position: absolute;
+    top: 72px;
+    bottom: 64px;
+    left: 0; right: 0;
+    padding: 40px 60px;
+  }
+
+  .slide {
+    width: 100%;
+    height: 100%;
+    display: none;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 52px;
+    align-items: stretch;
+  }
+  .slide.active {
+    display: grid;
+  }
+
+  /* 左栏：学术叙事与论据 */
+  .col-narrative {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 40px;
+    border-right: 1px solid var(--border);
+    height: 100%;
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--brand);
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-num .speaker-tag {
+    font-size: 11px;
+    background: rgba(56,189,248,0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(56,189,248,0.3);
+  }
+  .concl-hero {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #F8FAFC;
+    margin-bottom: 20px;
+  }
+  .concl-hero .hl { color: var(--brand); }
+  .concl-hero .hl-warn { color: var(--accent-red); }
+  .concl-sub {
+    font-size: 18.5px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .concl-sub strong { color: #E2E8F0; }
+
+  /* 实时语音解说卡片 */
+  .speech-card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  .speech-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--brand);
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .speech-body {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #E2E8F0;
+  }
+
+  /* 右栏：高保真实演容器 */
+  .col-evidence {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .media-box {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+    background: #020617;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+
+  .media-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px 30px;
+    background: linear-gradient(180deg, transparent 0%, rgba(9,13,22,0.96) 80%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  /* 结构化对比表 */
+  .audit-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    justify-content: center;
+  }
+  .audit-row {
+    padding: 20px 26px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 140px 1fr 120px;
+    gap: 20px;
+    align-items: center;
+  }
+  .audit-row.bad {
+    border-color: rgba(251, 113, 133, 0.45);
+    background: rgba(251, 113, 133, 0.05);
+  }
+  .audit-row.good {
+    border-color: var(--border-active);
+    background: rgba(56, 189, 248, 0.06);
+  }
+
+  /* 底部 HUD 进度条 */
+  .hud-footer {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 64px;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    background: #080C14;
+    z-index: 100;
+  }
+  .timeline-bar {
+    flex: 1;
+    max-width: 900px;
+    height: 6px;
+    background: #1E293B;
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 24px;
+  }
+  .timeline-progress {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 0%;
+    background: linear-gradient(90deg, var(--brand), #818CF8);
+    transition: width 0.25s linear;
+  }
+
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+  }
+  .nav-pill {
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .nav-pill.active {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--brand);
+    color: var(--brand);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- 顶栏 HUD -->
+  <header class="hud-header">
+    <div class="hud-left">
+      <span class="hud-badge">AI AUTO PLAY · 云扬原声</span>
+      <span class="hud-title">Agent Networking · 4分40秒全景路演实播</span>
+      <span style="font-size: 13.5px; color: #64748B;">| 队名：TwinCity · 10页逻辑展开版</span>
+    </div>
+    <div class="hud-right">
+      <button class="ctrl-btn" id="playBtn" onclick="togglePlay()">开始自动路演</button>
+      <button class="ctrl-btn secondary" onclick="restart()">从头开始</button>
+      <div class="timer-pill" id="timerContainer">
+        <span class="rec-dot" id="recDot"></span>
+        <div class="audio-spectrum" id="audioSpectrum" title="AI 语音音频反应频谱">
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+        </div>
+        <span id="timerDisplay">00:00 / 04:40</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 10 页细化展开内容 -->
+  <main class="deck-main">
+
+    <!-- 01: 困境与本能假设 (27s) -->
+    <section class="slide active" id="slide-1">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">云扬语音</span> 01 / 困境与直觉 (27s)</div>
+          <h1 class="concl-hero">
+            深度工作者想找同频伙伴，<br>
+            能否做个分身<span class="hl mg-highlight">替我去社交？</span>
+          </h1>
+          <div class="concl-sub">
+            现代人极度匮乏社交筛选的心力。<br>
+            <strong>没有人愿意在社交软件上从“你好在吗”一遍遍人工试错。</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>0:00 - 0:27</span></div>
+          <div class="speech-body">
+            “各位评委老师好，我是 TwinCity 的数字讲解员。今天向大家汇报的作品叫 Agent Networking。在现代深度工作节奏下，每个人都希望能结识志趣相投的深度伙伴，但极度缺乏社交筛选的心力。没有人愿意在软件上一遍遍人工破冰试错。我们最本能的直觉是：既然大模型能力如此强大，能不能做一个 AI 分身，替我去社交？”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="media-box">
+          <img src="./assets/v050-pixel-city.png" alt="36x26 像素星城全景">
+          <div class="media-caption">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">FLOATBOAT WORKBENCH</div>
+              <div style="font-size:22px; font-weight:700; color:#F8FAFC; margin-top:4px;">让 Agent 替你漫游，你不在场也不缺席</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+              36×26 像素物理沙盒<br>离线自主寻路与事实存证
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: 残酷崩坏实测 (36s) -->
+    <section class="slide" id="slide-2">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">云扬语音</span> 02 / 残酷崩坏 (36s)</div>
+          <h2 class="concl-hero">
+            <span class="stat-digit" id="p2_stat_rounds" data-target="1473">1,473</span> 场对话实测：<br>
+            <span class="hl-warn mg-highlight warn">让 AI 代聊，是彻底的伪需求</span>
+          </h2>
+          <div class="concl-sub">
+            两个大模型聊到第 5 轮不可逆崩塌，<strong><span class="stat-digit" id="p2_stat_rate" data-target="89.5" data-suffix="%">89.5%</span> 复读“改天喝咖啡”</strong>。<br>
+            黑盒推出来的匹配没人敢去线下见。<strong>可信度远压倒拟人度！</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>0:27 - 1:03</span></div>
+          <div class="speech-body">
+            “带着这个假设，我们在初赛与测试中跑了整整 1,473 场长程对话，迎面撞上了一堵残酷的现实巨墙。两个大模型自由闲聊，聊到第五轮就开始不可逆地语义崩塌。实测统计，89.5% 的消息都在复读“改天要不要喝杯咖啡”。更致命的是概率黑盒：大模型给出的契合度毫无事实依据，用户根本不敢线下赴约。我们得出了最清醒的学术决断：在社交领域，让 AI 代替人聊天是个伪需求，可信度远比拟人度重要！”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="media-box">
+          <img src="./assets/phase2-pitfalls/01-restaurant-30rounds-slop.png" alt="30轮对话复读崩坏">
+          <div class="media-caption">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--accent-red);">AUDIT EVIDENCE · 真实审计证据</div>
+              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">1,473 场真实对话审计样本</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--accent-red); text-align:right;">
+              89.5% 语义复读率<br>无限循环“要不要喝咖啡”
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: 推倒重做 · 三大原则 (33s) -->
+    <section class="slide" id="slide-3">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">云扬语音</span> 03 / 推倒重构 (33s)</div>
+          <h2 class="concl-hero">
+            砍掉自由闲聊，<br>
+            走向<span class="hl mg-highlight">确定性行为与证据链</span>
+          </h2>
+          <div class="concl-sub">
+            行为替代闲聊，原文证据替代虚浮打分，端侧计算替代云端黑盒。<br>
+            <strong>构建高确定性、零 Token 消耗的本地社交代理网络。</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>1:03 - 1:36</span></div>
+          <div class="speech-body">
+            “基于崩坏复盘，我们彻底推翻了自由闲聊栈，确立了三条坚决的架构原则。第一，行为替代闲聊：做确定性物理时空沙箱，小人在地图里遵照指令寻路入馆。第二，原文证据替代虚浮评分：不给模糊打分，直接提取双方都读过的小众书籍与笔记摘录，给出带原文依据的破冰简报。第三，本地优先：所有隐私计算跑在本机数据库，敏感词前置硬拦截，核心链路零云端 Token。”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="audit-grid">
+          <div class="audit-row good">
+            <div style="font-size:17px; font-weight:700; color:var(--brand);">01 物理沙盒</div>
+            <div style="font-size:14.5px; color:#CBD5E1;">36×26 像素城市，确定性 BFS 寻路与入馆，用真实物理移动建立不在场连接。</div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;">行为替代闲聊</div>
+          </div>
+          <div class="audit-row good">
+            <div style="font-size:17px; font-weight:700; color:var(--brand);">02 原文出处</div>
+            <div style="font-size:14.5px; color:#CBD5E1;">提取共同读物与重合笔记，给出脱敏原文摘录与置信度，拒绝黑盒胡编。</div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;">双向破冰简报</div>
+          </div>
+          <div class="audit-row good">
+            <div style="font-size:17px; font-weight:700; color:var(--brand);">03 全端侧优先</div>
+            <div style="font-size:14.5px; color:#CBD5E1;">核心链路匹配跑在本地 SQLite，毫秒级响应，敏感词硬拦截，原词绝不上云。</div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;">核心 0 Token</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: 实演一 · 像素星城物理沙盒 (26s - 联动视频 A) -->
+    <section class="slide" id="slide-4">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">实机视频</span> 04 / 物理时空沙箱 (26s)</div>
+          <h2 class="concl-hero">
+            36×26 像素星城：<br>
+            <span class="hl">真实的物理寻路与漫游</span>
+          </h2>
+          <div class="concl-sub">
+            小人根据指令台下发坐标，在地图上自主避障寻路入馆。<br>
+            <strong>每一步动作毫秒级落库事务，可回溯、可重放。</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>1:36 - 2:02</span></div>
+          <div class="speech-body">
+            “请看实操演示第一拍：三十六乘二十六网格的像素星城。在用户离线工作或休眠时，Agent 并没有在云端瞎聊，而是在本地消费确定性的广度优先搜索寻路指令。小人穿行于街道，前往微光咖啡馆或独立书店。其空间轨迹毫秒级落库事务，可回溯、可重演，用真实的探索行为建立起不在场连接。”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="media-box">
+          <video id="vid_p4" src="./assets/videos/clip-a-city.mp4" muted loop playsinline></video>
+          <div class="media-caption">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">REALTIME RUNTIME · 实机录屏切片</div>
+              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">36×26 Canvas + BFS 避障寻路系统</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+              外部指令台调度<br>8 秒端口断线自愈
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: 实演二 · 本地图谱与原文证据 (25s) -->
+    <section class="slide" id="slide-5">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">云扬语音</span> 05 / 原文证据链 (25s)</div>
+          <h2 class="concl-hero">
+            六关系图谱匹配：<br>
+            <span class="hl mg-highlight">只列硬核事实与出处</span>
+          </h2>
+          <div class="concl-sub">
+            读过同一本小众书籍、在第三章做了相同的笔记。<br>
+            <strong>拒绝玄学契合度，给出白纸黑字的《双向破冰简报》。</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>2:02 - 2:27</span></div>
+          <div class="speech-body">
+            “请看实操演示第二拍：端侧六关系知识图谱与证据卡。当系统评估契合度时，靠的不是黑盒打分，而是结构化事实。两个 Agent 同时入驻书店，提取到双方都在精读同一本哲学书，并在第三章标注了重合观点。系统直接输出脱敏原文证据与置信度，让每一次推荐都有据可查，绝不迎合胡编。”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="media-box">
+          <img src="./assets/02-knowledge-graph-evidence.png" alt="六关系知识图谱与证据匹配卡">
+          <div class="media-caption">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">STRUCTURED FACT EVIDENCE</div>
+              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">《双向破冰简报》脱敏事实证据</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+              50 类目端侧加权图谱<br>带出处原文置信度
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: 隐私硬边界与前置拦截 (27s) -->
+    <section class="slide" id="slide-6">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">云扬语音</span> 06 / 隐私硬护栏 (27s)</div>
+          <h2 class="concl-hero">
+            五类敏感词硬拦截：<br>
+            <span class="hl mg-highlight green">敏感原词绝不出机</span>
+          </h2>
+          <div class="concl-sub">
+            涉及政治、宗教、财务、健康等敏感内容毫秒级打码。<br>
+            <strong>不在场社交最底层的生命线，是绝对的数据主权。</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>2:27 - 2:54</span></div>
+          <div class="speech-body">
+            “不仅要可信，更要绝对安全。不在场社交最底层的红线是隐私。我们在端侧设立了五类敏感词硬核前置拦截，无论是涉及财务数据、健康信息还是政治倾向，在输入本地数据库的第一毫秒全部实时打码脱敏，敏感原词绝不出机。核心计算完全在端侧 SQLite 完成，零数据上云，断网也能稳固运行。”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="media-box">
+          <img src="./assets/03-sensitive-blocked-audit.png" alt="敏感词脱敏与实时打码拦截审计">
+          <div class="media-caption">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--accent-red);">PRIVACY HARD GUARD · 隐私硬护栏</div>
+              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">五类敏感词前置毫秒级脱敏</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+              本地 SQLite 事务加密<br>敏感原词 0 残留
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07: 实演三 · 真实资产与数字沙箱 (26s - 联动视频 B) -->
+    <section class="slide" id="slide-7">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">实机视频</span> 07 / 资产与沙箱 (26s)</div>
+          <h2 class="concl-hero">
+            Waffo × Pancake 支付：<br>
+            <span class="hl">数字资产与严肃收银闭环</span>
+          </h2>
+          <div class="concl-sub">
+            上架 21 件真实数字资产（像素旅人、全息耳机等）。<br>
+            <strong>HMAC 密码学验签落账，杜绝虚假充值与幻觉交易。</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>2:54 - 3:20</span></div>
+          <div class="speech-body">
+            “请看实操演示第三拍：真实资产与数字沙箱。在微光星城中，入驻了真实的数字资产货架，包括像素旅人、全息耳机等二十一件资产。我们接入了 Waffo 与 Pancake 沙箱支付端口，模拟出真实的购买与权益到账流程。所有订单流水均通过 HMAC 密码学验签落账，为后续接入商户打下严肃的工程基础。”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="media-box">
+          <video id="vid_p7" src="./assets/videos/clip-b-economy.mp4" muted loop playsinline></video>
+          <div class="media-caption">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">REALTIME RUNTIME · 资产市场实机</div>
+              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">Waffo 沙箱收银与权益即时到账</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+              HMAC-SHA256 验签对账<br>21 件上架数字资产
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08: 实演四 · 咖啡馆到店履约 (26s - 联动视频 C) -->
+    <section class="slide" id="slide-8">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">实机视频</span> 08 / 线下真实履约 (26s)</div>
+          <h2 class="concl-hero">
+            微光咖啡馆四馆系统：<br>
+            <span class="hl">走向线下真实到店</span>
+          </h2>
+          <div class="concl-sub">
+            分身完成前置核验，把真诚的交流交还给真人。<br>
+            <strong>防爽约保证金机制，为实体咖啡馆带来高确定性客流。</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>3:20 - 3:46</span></div>
+          <div class="speech-body">
+            “请看实操演示第四拍：微光咖啡馆与到店履约。社交不能停留在屏幕上，分身止步于前置事实核验，真正的交流交还给真人。系统引导双方在线下真实咖啡馆预约，通过小额防爽约保证金机制杜绝放鸽子痛点。准时赴约全额原路退还，同时为合作咖啡馆锁定高确定性的精准客流。”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div class="media-box">
+          <video id="vid_p8" src="./assets/videos/clip-c-venue.mp4" muted loop playsinline></video>
+          <div class="media-caption">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">REALTIME RUNTIME · 咖啡馆内景</div>
+              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">标准化 VenueInteractionSystem 四馆端口</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+              A/B/C 分区座位平面图<br>防爽约押金原路全额退还
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09: 诚实代价与可证伪单测 (30s) -->
+    <section class="slide" id="slide-9">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">云扬语音</span> 09 / 诚实代价与单测 (30s)</div>
+          <h2 class="concl-hero">
+            宁要证据，不要花哨：<br>
+            <span class="hl">135 单测全绿通过</span>
+          </h2>
+          <div class="concl-sub">
+            画像文字丰富度下降 15%，换来 100% 端侧隐私与零 Token。<br>
+            <strong>立下可证伪条款：线上转化到店率 &lt; 5%，我们认错认罚！</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>3:46 - 4:16</span></div>
+          <div class="speech-body">
+            “最后是严谨的工程检验。全仓十八个核心测试文件，一百三十五项自动化单测在四百七十八毫秒内全部绿灯通过。核心链路零云端 Token 成本。我们必须诚实承认代价：去掉大模型闲聊，画像的文字丰富度下降了百分之十五，但换来的是百分之百的确定性与数据隐私。我们甚至立下可证伪条款：上线后线下到店率低于百分之五，证明该方案失效，我们认罚！”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div style="display:flex; flex-direction:column; gap:18px; height:100%; justify-content:center;">
+          <div style="background:#050811; border:1px solid var(--border); border-radius:var(--radius); padding:24px 30px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:48px; font-weight:800; color:var(--accent-green);"><span class="stat-digit" id="p9_stat_tests" data-target="135">135</span> / 135 PASS</div>
+              <div style="font-size:14.5px; color:var(--text-muted); margin-top:4px;">18 个测试文件全部通过 (Node 22 node:test / SQLite 事务)</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:var(--font-mono); font-size:48px; font-weight:800; color:var(--brand);"><span class="stat-digit" id="p9_stat_ms" data-target="478" data-suffix=" ms">478 ms</span></div>
+              <div style="font-size:14.5px; color:var(--text-muted); margin-top:4px;">核心链路零云端大模型往返</div>
+            </div>
+          </div>
+          <div style="padding:18px 24px; border-radius:var(--radius); border:1px dashed rgba(251, 113, 133, 0.5); background:rgba(251, 113, 133, 0.05);">
+            <strong style="color:var(--accent-red); font-family:var(--font-mono); font-size:15px;">FALSIFIABLE CLAUSE · 可证伪条款</strong><br>
+            正式运营后，若线下真实到店转化率 &lt; 5%，证明基于行为的代理推荐失效，我们承认失败。<br>
+            <span style="color:#94A3B8; font-size:13.5px; margin-top:6px; display:inline-block;">下一步计划：在上海拓展 5 家独立书店与精品咖啡馆，跑通线下防爽约保证金闭环。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10: 团队与总结收尾 (24s) -->
+    <section class="slide" id="slide-10">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num"><span class="speaker-tag">云扬语音</span> 10 / 愿景与收尾 (24s)</div>
+          <h2 class="concl-hero">
+            不在场，却从不缺席：<br>
+            <span class="hl">把共鸣留给真人</span>
+          </h2>
+          <div class="concl-sub">
+            三人工程闭环：Daisy 访谈架构、俞航星城底座、张西图谱验签。<br>
+            <strong>把虚伪的寒暄交给沙箱，把真挚的共鸣留给真人！</strong>
+          </div>
+        </div>
+        <div class="speech-card">
+          <div class="speech-header"><span>实时语音解说文本</span> <span>4:16 - 4:40</span></div>
+          <div class="speech-body">
+            “从直觉中的 AI 代聊崩溃，到推倒重构为确定性物理沙盒与本地证据链；从像素星城的默默耕耘，到线下咖啡馆的真人赴约。TwinCity 团队构建的不是陪聊玩具，而是一张真正为深度工作者解负的社交代理网络。把虚伪的寒暄交给沙箱，把真挚的共鸣留给真人。谢谢各位评委！”
+          </div>
+        </div>
+      </div>
+      <div class="col-evidence">
+        <div style="display:flex; flex-direction:column; gap:20px; height:100%; justify-content:center;">
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+            <div style="padding:22px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">PRODUCT & ARCH</div>
+              <div style="font-size:22px; font-weight:800; color:#F8FAFC; margin:6px 0;">Daisy YU</div>
+              <div style="font-size:13.5px; color:var(--text-muted); line-height:1.5;">深度访谈 12 位开发者，捕捉 91.7% 拒绝黑盒痛点，定调推翻自由闲聊</div>
+            </div>
+            <div style="padding:22px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">FULLSTACK CORE</div>
+              <div style="font-size:22px; font-weight:800; color:#F8FAFC; margin:6px 0;">俞航</div>
+              <div style="font-size:13.5px; color:var(--text-muted); line-height:1.5;">手写 36×26 像素星城画布，搞定 BFS 避障寻路与 8 秒端口断线自愈</div>
+            </div>
+            <div style="padding:22px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);">
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">ALGORITHM & PAY</div>
+              <div style="font-size:22px; font-weight:800; color:#F8FAFC; margin:6px 0;">张西</div>
+              <div style="font-size:13.5px; color:var(--text-muted); line-height:1.5;">主导 50 类目端侧加权图谱，打通 Waffo × Pancake 沙箱验签总账</div>
+            </div>
+          </div>
+          <div style="padding:22px 28px; background:rgba(56,189,248,0.06); border:1px solid var(--border-active); border-radius:var(--radius); text-align:center;">
+            <div style="font-size:18px; font-weight:700; color:var(--brand);">“不在场，却从不缺席。Agent Networking 期待与您共筑可信社交未来。”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部控制器与时间进度条 -->
+  <footer class="hud-footer">
+    <div class="nav-pills">
+      <button class="nav-pill active" onclick="jumpTo(1)">P1 困境</button>
+      <button class="nav-pill" onclick="jumpTo(2)">P2 崩坏</button>
+      <button class="nav-pill" onclick="jumpTo(3)">P3 重构</button>
+      <button class="nav-pill" onclick="jumpTo(4)">P4 星城</button>
+      <button class="nav-pill" onclick="jumpTo(5)">P5 证据</button>
+      <button class="nav-pill" onclick="jumpTo(6)">P6 隐私</button>
+      <button class="nav-pill" onclick="jumpTo(7)">P7 资产</button>
+      <button class="nav-pill" onclick="jumpTo(8)">P8 履约</button>
+      <button class="nav-pill" onclick="jumpTo(9)">P9 代价</button>
+      <button class="nav-pill" onclick="jumpTo(10)">P10 收尾</button>
+    </div>
+
+    <div class="timeline-bar">
+      <div class="timeline-progress" id="progressFill"></div>
+    </div>
+
+    <div style="font-family:var(--font-mono); font-size:12.5px; color:#64748B;">
+      空格键：暂停/播放 · 键盘数字 1–0：直达各页
+    </div>
+  </footer>
+
+</div>
+
+<!-- 隐藏式音频播放控制器 -->
+<audio id="ttsAudio" preload="auto"></audio>
+
+<script>
+  const TOTAL_DURATION = 280.42; // 4分40秒
+  const cuePoints = [
+    { page: 1,  start: 0.00,   dur: 26.95, audio: "./assets/audio-ai-pitch/p01_intro.mp3" },
+    { page: 2,  start: 26.95,  dur: 36.29, audio: "./assets/audio-ai-pitch/p02_failure.mp3" },
+    { page: 3,  start: 63.24,  dur: 32.69, audio: "./assets/audio-ai-pitch/p03_pivot.mp3" },
+    { page: 4,  start: 95.93,  dur: 25.99, audio: "./assets/audio-ai-pitch/p04_city.mp3", videoId: "vid_p4" },
+    { page: 5,  start: 121.92, dur: 25.03, audio: "./assets/audio-ai-pitch/p05_evidence.mp3" },
+    { page: 6,  start: 146.95, dur: 27.07, audio: "./assets/audio-ai-pitch/p06_privacy.mp3" },
+    { page: 7,  start: 174.02, dur: 25.99, audio: "./assets/audio-ai-pitch/p07_economy.mp3", videoId: "vid_p7" },
+    { page: 8,  start: 200.01, dur: 25.63, audio: "./assets/audio-ai-pitch/p08_offline.mp3", videoId: "vid_p8" },
+    { page: 9,  start: 225.64, dur: 30.46, audio: "./assets/audio-ai-pitch/p09_engineering.mp3" },
+    { page: 10, start: 256.10, dur: 24.31, audio: "./assets/audio-ai-pitch/p10_summary.mp3" }
+  ];
+
+  let currentPage = 1;
+  let isPlaying = false;
+  let globalTime = 0;
+  let timerInterval = null;
+
+  const audioEl = document.getElementById('ttsAudio');
+  const timerDisplay = document.getElementById('timerDisplay');
+  const progressFill = document.getElementById('progressFill');
+  const playBtn = document.getElementById('playBtn');
+  const recDot = document.getElementById('recDot');
+  const slides = document.querySelectorAll('.slide');
+  const navPills = document.querySelectorAll('.nav-pill');
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
+
+  function setPage(pageNum) {
+    currentPage = pageNum;
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx + 1 === pageNum);
+    });
+    navPills.forEach((p, idx) => {
+      p.classList.toggle('active', idx + 1 === pageNum);
+    });
+
+    // 暂停所有内嵌视频
+    ['vid_p4', 'vid_p7', 'vid_p8'].forEach(vidId => {
+      const v = document.getElementById(vidId);
+      if (v) {
+        v.pause();
+        v.currentTime = 0;
+      }
+    });
+
+    // 如果当前页有内嵌视频且正在播放，激活视频
+    const cue = cuePoints[pageNum - 1];
+    if (cue && cue.videoId) {
+      const activeVid = document.getElementById(cue.videoId);
+      if (activeVid && isPlaying) {
+        activeVid.play().catch(()=>{});
+      }
+    }
+
+    // 触发当前页的数字 CountUp 动效
+    triggerCountUp(pageNum);
+  }
+
+  // CountUp 真实跳动物理补间引擎
+  function animateValue(obj, start, end, duration, decimals = 0, suffix = '') {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      // easeOutExpo 减速缓动
+      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const val = (start + (end - start) * ease);
+      obj.innerHTML = (decimals > 0 ? val.toFixed(decimals) : Math.floor(val).toLocaleString()) + suffix;
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  function triggerCountUp(pageNum) {
+    if (pageNum === 2) {
+      const rEl = document.getElementById('p2_stat_rounds');
+      if (rEl) animateValue(rEl, 0, 1473, 1200, 0);
+      const rateEl = document.getElementById('p2_stat_rate');
+      if (rateEl) animateValue(rateEl, 0, 89.5, 1400, 1, '%');
+    } else if (pageNum === 9) {
+      const tEl = document.getElementById('p9_stat_tests');
+      if (tEl) animateValue(tEl, 0, 135, 1000, 0);
+      const mEl = document.getElementById('p9_stat_ms');
+      if (mEl) animateValue(mEl, 0, 478, 1200, 0, ' ms');
+    }
+  }
+
+  function playCue(index, offsetWithinCue = 0) {
+    if (index >= cuePoints.length) {
+      stop();
+      return;
+    }
+    const cue = cuePoints[index];
+    setPage(cue.page);
+
+    audioEl.src = cue.audio;
+    audioEl.currentTime = offsetWithinCue;
+    audioEl.play().catch(e => console.log('Audio autoplay prevented:', e));
+
+    if (cue.videoId) {
+      const vid = document.getElementById(cue.videoId);
+      if (vid) {
+        vid.currentTime = offsetWithinCue % 25;
+        vid.play().catch(()=>{});
+      }
+    }
+  }
+
+  audioEl.addEventListener('ended', () => {
+    if (currentPage < cuePoints.length) {
+      jumpTo(currentPage + 1);
+    } else {
+      stop();
+    }
+  });
+
+  function tick() {
+    if (!isPlaying) return;
+    globalTime += 0.25;
+    if (globalTime >= TOTAL_DURATION) {
+      globalTime = TOTAL_DURATION;
+      stop();
+    }
+    timerDisplay.innerText = `${formatTime(globalTime)} / ${formatTime(TOTAL_DURATION)}`;
+    progressFill.style.width = `${(globalTime / TOTAL_DURATION) * 100}%`;
+  }
+
+  function togglePlay() {
+    if (isPlaying) {
+      pause();
+    } else {
+      play();
+    }
+  }
+
+  function play() {
+    isPlaying = true;
+    playBtn.innerText = "暂停演播";
+    recDot.classList.add('playing');
+    const tCont = document.getElementById('timerContainer');
+    if (tCont) tCont.classList.add('playing');
+    
+    // 找出当前 globalTime 对应的 cue
+    let currentCueIdx = cuePoints.findIndex(c => globalTime >= c.start && globalTime < (c.start + c.dur));
+    if (currentCueIdx === -1) currentCueIdx = 0;
+
+    const cue = cuePoints[currentCueIdx];
+    const offset = Math.max(0, globalTime - cue.start);
+    playCue(currentCueIdx, offset);
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(tick, 250);
+  }
+
+  function pause() {
+    isPlaying = false;
+    playBtn.innerText = "继续演播";
+    recDot.classList.remove('playing');
+    const tCont = document.getElementById('timerContainer');
+    if (tCont) tCont.classList.remove('playing');
+    audioEl.pause();
+    ['vid_p4', 'vid_p7', 'vid_p8'].forEach(vidId => {
+      const v = document.getElementById(vidId);
+      if (v) v.pause();
+    });
+    clearInterval(timerInterval);
+  }
+
+  function stop() {
+    pause();
+    playBtn.innerText = "重新开始";
+  }
+
+  function restart() {
+    globalTime = 0;
+    timerDisplay.innerText = `00:00 / ${formatTime(TOTAL_DURATION)}`;
+    progressFill.style.width = '0%';
+    jumpTo(1);
+    play();
+  }
+
+  function jumpTo(pageNum) {
+    const cue = cuePoints[pageNum - 1];
+    if (!cue) return;
+    globalTime = cue.start;
+    timerDisplay.innerText = `${formatTime(globalTime)} / ${formatTime(TOTAL_DURATION)}`;
+    progressFill.style.width = `${(globalTime / TOTAL_DURATION) * 100}%`;
+    setPage(pageNum);
+
+    if (isPlaying) {
+      playCue(pageNum - 1, 0);
+    } else {
+      audioEl.src = cue.audio;
+    }
+  }
+
+  // 键盘快捷监听
+  window.addEventListener('keydown', (e) => {
+    if (e.key === ' ') {
+      e.preventDefault();
+      togglePlay();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (currentPage < 10) jumpTo(currentPage + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (currentPage > 1) jumpTo(currentPage - 1);
+    } else if (e.key >= '1' && e.key <= '9') {
+      jumpTo(parseInt(e.key, 10));
+    } else if (e.key === '0') {
+      jumpTo(10);
+    }
+  });
+</script>
+
+</body>
+</html>
