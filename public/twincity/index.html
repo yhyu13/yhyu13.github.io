@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agent Networking · 决赛全景交付与路演中心</title>
+<title>Agent Networking · AI Hacker House 现场路演与交付系统</title>
 <style>
 :root {
-  --bg: #0B0F17;
-  --card: #111827;
-  --card-border: #1E293B;
+  --bg: #070B12;
+  --card: #0F172A;
+  --card-elevated: #1E293B;
+  --card-border: rgba(148, 163, 184, 0.16);
   --accent: #38BDF8;
   --accent-glow: rgba(56, 189, 248, 0.15);
   --success: #34D399;
@@ -16,8 +17,8 @@
   --text: #F8FAFC;
   --muted: #94A3B8;
   --radius: 12px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
@@ -34,7 +35,7 @@ body {
 header {
   border-bottom: 1px solid var(--card-border);
   padding-bottom: 32px;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 .top-meta {
   display: flex;
@@ -48,11 +49,12 @@ header {
   background: var(--accent-glow);
   border: 1px solid var(--accent);
   color: var(--accent);
-  padding: 4px 12px;
+  padding: 4px 14px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
   font-family: var(--font-mono);
+  letter-spacing: 0.05em;
 }
 .status-pill {
   color: var(--success);
@@ -60,7 +62,8 @@ header {
   font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  font-family: var(--font-mono);
 }
 .status-pill::before {
   content: "";
@@ -69,26 +72,48 @@ header {
   height: 8px;
   border-radius: 50%;
   background: var(--success);
-  box-shadow: 0 0 8px var(--success);
+  box-shadow: 0 0 10px var(--success);
 }
 h1 {
-  font-size: clamp(32px, 4vw, 44px);
+  font-size: clamp(30px, 4vw, 42px);
   font-weight: 900;
   letter-spacing: -0.02em;
   margin-bottom: 12px;
-  background: linear-gradient(135deg, #FFF 30%, var(--accent) 100%);
+  background: linear-gradient(135deg, #FFF 40%, var(--accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 p.lead {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--muted);
-  max-width: 860px;
+  max-width: 900px;
+}
+.hero-highlight {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.hero-highlight-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFF;
+}
+.hero-highlight-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 4px;
 }
 .nav-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  gap: 22px;
   margin-bottom: 48px;
 }
 .nav-card {
@@ -110,34 +135,40 @@ p.lead {
   border-color: var(--accent);
   box-shadow: 0 12px 30px var(--accent-glow);
 }
+.nav-card.primary {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, var(--card) 100%);
+}
 .nav-card .icon {
   font-size: 28px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .nav-card h2 {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   color: #FFF;
   margin-bottom: 8px;
 }
 .nav-card p {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--muted);
   margin-bottom: 20px;
   flex: 1;
+  line-height: 1.6;
 }
 .nav-card .action-link {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--accent);
   display: flex;
   align-items: center;
   gap: 6px;
+  font-family: var(--font-mono);
 }
 .section-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -148,24 +179,25 @@ p.lead {
   background: var(--card);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  padding: 36px;
+  padding: 32px;
   margin-bottom: 40px;
 }
 .doc-box h2, .doc-box h3 {
   color: #FFF;
-  margin: 28px 0 16px 0;
+  margin: 24px 0 14px 0;
 }
 .doc-box h2:first-child { margin-top: 0; }
 .doc-box p {
   color: #CBD5E1;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  font-size: 14.5px;
 }
 .doc-box strong { color: #FFF; }
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  margin: 24px 0;
+  gap: 18px;
+  margin: 22px 0;
 }
 .gallery-item {
   border: 1px solid var(--card-border);
@@ -189,7 +221,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin: 20px 0;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 th, td {
   padding: 12px 14px;
@@ -211,9 +243,10 @@ code {
 footer {
   text-align: center;
   border-top: 1px solid var(--card-border);
-  padding-top: 32px;
+  padding-top: 28px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13.5px;
+  font-family: var(--font-mono);
 }
 </style>
 </head>
@@ -222,178 +255,98 @@ footer {
 <div class="container">
   <header>
     <div class="top-meta">
-      <div class="badge">黑客松决赛交付套件 · Floatboat v0.5.0</div>
+      <div class="badge">12月13日 上海 · AI HACKER HOUSE 现场路演套件</div>
       <div class="status-pill">18测试文件 / 135用例 478ms 全绿通过</div>
     </div>
-    <h1>Agent Networking（Let Agent Find You Friends）</h1>
+    <h1>Agent Networking（TwinCity）</h1>
     <p class="lead">
-      离开电脑后，让数字分身替你完成确定性社交破冰与真实履约。<br>
-      坚决推翻 89.5% 假聊复读，以端侧时空沙箱、代码级五类敏感词硬拦截、六维可解释图谱与 Waffo 到场防爽约保证金重构社交新基建。
+      不在场，却从不缺席。拒绝 89.5% 假聊废话与概率黑盒，以 36×26 像素时空沙箱、端侧 SQLite 本地优先与线下微光咖啡馆防爽约押金重构可信社交网络。
     </p>
   </header>
 
-  <!-- 3 大核心交付入口 -->
-  <div class="nav-grid">
-    <a href="showreel.html" class="nav-card">
-      <div>
-        <div class="icon">🎬</div>
-        <h2>3分钟确定性路演视频 (Showreel)</h2>
-        <p>214秒 Code-to-Video 播放器。内置黑客松全屏带秒时钟、云希/晓晓双轨 Edge-TTS 旁白（零抢话自然呼吸）、实机演进录屏内嵌、毫秒字幕同步与局部推焦动效。</p>
-      </div>
-      <div class="action-link">立即播放全景视频 →</div>
-    </a>
-
-    <a href="slides.html" class="nav-card">
-      <div>
-        <div class="icon">📊</div>
-        <h2>8屏 Demo Day 路演幻灯片</h2>
-        <p>完全适配 5 分钟决赛答辩。按“定义/试错/解法/7步逻辑流/用户旅程/高密摘要/卡点/下一步”结构精准阐述，按 N 打开演说备注。</p>
-      </div>
-      <div class="action-link">打开路演胶片 →</div>
-    </a>
-
-    <a href="#doc-section" class="nav-card">
-      <div>
-        <div class="icon">📑</div>
-        <h2>申报作品说明书与迭代说明 v1.1</h2>
-        <p>严格对齐飞书问卷规范。包含两道门、痛点、产品方案、治理三问（判/名/证）、增量边界与 1,473 场对话定量复盘。</p>
-      </div>
-      <div class="action-link">查阅完整说明书 ↓</div>
+  <div class="hero-highlight">
+    <div>
+      <div class="hero-highlight-title">🎙️ 4分40秒 AI 语音全自动演播系统（免人工剪辑与念经）</div>
+      <div class="hero-highlight-desc">Edge-TTS 微软原生高保真音色（云扬）逐段驱动 10 拍不可简化学术逻辑链，毫秒级同步像素寻路、资产市场与咖啡馆实演视频。</div>
+    </div>
+    <a href="pitch-deck-autoplay.html" style="background:var(--accent); color:#000; padding:10px 20px; border-radius:8px; font-weight:700; text-decoration:none; font-family:var(--font-mono); font-size:13.5px; display:inline-flex; align-items:center; gap:8px;">
+      ▶ 启动 AI 自动演播
     </a>
   </div>
 
-  <!-- 正式说明书正文展示 -->
-  <div class="section-title" id="doc-section">决赛作品说明书与迭代说明 (v1.1 Git迭代对齐版)</div>
+  <!-- 4 大核心交付入口 -->
+  <div class="nav-grid">
+    <a href="pitch-deck-autoplay.html" class="nav-card primary">
+      <div>
+        <div class="icon">🤖</div>
+        <h2>10 拍 AI 全自动自演播 Deck</h2>
+        <p>【现场首选】4分40秒全自动视听联动系统。Edge-TTS 逐段高保真普通话口播，自动调度 10 拍幻灯片与 3 段实操录屏视频。支持空格随时暂停与数字键切页。</p>
+      </div>
+      <div class="action-link">进入 AI 演播系统 →</div>
+    </a>
+
+    <a href="pitch-deck-5min.html" class="nav-card">
+      <div>
+        <div class="icon">🖥️</div>
+        <h2>组委会台上放映大屏版 (5min Deck)</h2>
+        <p>【组委会交付】纯净无提词卡的大屏沉浸版本。隐藏台下台词卡，左侧结论区垂直居中排布，右侧原生联动 3 段实操录屏，专供现场投屏播放。</p>
+      </div>
+      <div class="action-link">打开纯净大屏版 →</div>
+    </a>
+
+    <a href="pitch-deck-prompter.html" class="nav-card">
+      <div>
+        <div class="icon">🎙️</div>
+        <h2>主讲人提词演练版 (Prompter)</h2>
+        <p>【台前控场】主讲人演练备战版本。高亮半透明提示词卡片，精准标注时间窗（0:00–5:00）、重音着重号与逐字讲稿指引，适于双屏或平板提词。</p>
+      </div>
+      <div class="action-link">打开提词演练版 →</div>
+    </a>
+
+    <a href="agent-networking-3min-showreel.html" class="nav-card">
+      <div>
+        <div class="icon">🎬</div>
+        <h2>3分钟确定性路演视频 (Showreel)</h2>
+        <p>【备用视频】214秒 Code-to-Video 播放器。内置全屏带秒时钟、云希/晓晓双轨 Edge-TTS 旁白、实机演进录屏内嵌与毫秒字幕同步。</p>
+      </div>
+      <div class="action-link">播放视频切片 →</div>
+    </a>
+  </div>
+
+  <!-- 极简不可简化逻辑链图解 -->
+  <div class="section-title">路演核心：不可再简化的单一极简逻辑链</div>
   <div class="doc-box">
-    <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 14px; line-height: 1.8;">
-      <div><strong>方向</strong>：跑　｜　<strong>形态</strong>：可运行的产品</div>
-      <div><strong>团队</strong>：Daisy YU Shenghua（产品负责人 / 架构）、俞航（全栈 / 像素星城与端口自愈）、张西（算法 / 知识图谱与 Waffo 支付）（共 3 人）</div>
-      <div><strong>Floatboat 工作台（私密分享口令）</strong>：<code>rHs-7EzX_aJNEv3K2W3hcsdj1062eVJaJUqPpfgUlKM</code></div>
-      <div><strong>代码仓库</strong>：<a href="https://github.com/touristkabajist/let-agent-find-you-friends" target="_blank" style="color:var(--accent);">https://github.com/touristkabajist/let-agent-find-you-friends</a></div>
-      <div><strong>演示视频</strong>：<a href="https://yhyu13.github.io/labs/agent-networking/showreel.html" target="_blank" style="color:var(--accent);">https://yhyu13.github.io/labs/agent-networking/showreel.html</a></div>
-      <div><strong>全景交付看板</strong>：<a href="https://yhyu13.github.io/labs/agent-networking/index.html" style="color:var(--accent);">index.html</a>（整合 3 分钟视频、8 屏胶片与申报说明书全文的深色极客总览页）　｜　<strong>测试账号</strong>：无需登录（经济下单页内一键注册测试号）</div>
+    <div style="font-size:15px; line-height:1.8; color:#CBD5E1;">
+      <p><strong style="color:var(--accent);">第 1 拍 · 直觉困境</strong>：想要深度伙伴但极度缺乏筛选心力，本能直觉是让大模型做 AI 分身替我社交。</p>
+      <p><strong style="color:var(--danger);">第 2 拍 · 残酷崩坏</strong>：1,473 场长程对话实测，到第 5 轮语义崩塌，89.5% 复读废话，大模型自由闲聊是彻底的伪需求！</p>
+      <p><strong style="color:var(--success);">第 3 拍 · 推倒重构</strong>：砍掉自由闲聊，确立三大原则：确定性行为代替自由对话、时空沙箱代替无界闲聊、本地证据链代替黑盒推断。</p>
+      <p><strong style="color:#FFF;">第 4–8 拍 · 实操落地</strong>：36×26 像素星城寻路 ➔ 本地原文证据链 ➔ 5 类敏感词硬阻断与本地优先 SQLite ➔ 资产沙箱与商户预订 ➔ 微光咖啡馆防爽约押金与到店履约。</p>
+      <p><strong style="color:var(--accent);">第 9–10 拍 · 代价与收尾</strong>：画像丰度少 15%~20%，但换来 135 个单测全绿通过（478ms）与零云端 Token。立下可证伪条款：到店履约 &lt; 5% 算错！</p>
     </div>
 
-    <h2>1. 两道门</h2>
-    <p>
-      <strong>拿掉 AI，它还剩什么：</strong>剩约 <strong>70%</strong> 确定性底座——36×26 像素星城画布（BFS 寻路、外部指令队列）、四场馆交互系统（16 个标准化动作）、21 件数字资产市场、Waffo X Pancake 双轨收银账本及 21+ 张 SQLite 业务表。<br>
-      <strong>用户不在的时候，它具体在做什么：</strong>按 1 秒同步周期消费外部 Agent 移动指令并驱动居民逛馆；对导入文本执行敏感词扫描脱敏、层级兴趣抽取、六关系知识图谱重建与六维加权匹配计算；验签 Waffo 支付回调完成履约与总账记账，全量落库 SQLite 等用户回来核验。<br>
-      <strong>方向对照（跑）：</strong>过去跨平台筛同好需翻记录、填问卷、逐个破冰、核对书影与订场地，来回介入 5–8 次，断连即丢上下文。本工作台把整条链路固化在本地数据库与指令队列中，离线/重启后断点续跑，回来直接看证据回执。
-    </p>
-
-    <h2>2. 用户与问题</h2>
-    <p>
-      <strong>用户是谁：</strong>忙于深度工作、拒绝浅层寒暄、但渴望找到三观与智识同频伙伴/伴侣的独立开发者与知识工作者。<br>
-      <strong>现在怎么解决，代价是什么：</strong>要么在传统社交 App 刷卡片、重复自我介绍，信噪比极低；要么把聊天记录丢给通用 AI——但通用模型既无隐私边界（易沉淀健康、财务等敏感信息），又产出黑盒分数，且在长程自主闲聊中极易出现话题漂移与重复刷分，更无法衔接线下场馆与收款。<br>
-      <strong>凭什么说这是真痛：</strong>我们在前期深度访谈了 12 位常驻数字游民与独立开发者，其中 11 位（91.7%）表示“绝不会把包含工作与私生活的聊天记录授权给不可控的云端黑盒 AI”；初赛数据库诊断（1,473 场对话）证实用户不敢把社交交给 AI 的两大障碍是：① 怕 Agent 聊歪或偷记隐私；② 推荐只给黑盒分、看不见原文证据，不敢让它代约或代付。
-    </p>
-
-    <h2>3. 产品方案与像素星城实机截图</h2>
-    <p>
-      <strong>核心路径（3 步）：</strong><br>
-      1. <strong>建分身（#/twin）</strong>：导入介绍/聊天或连接外部个人 Agent，五引擎生成七维档案，五类敏感词当场脱敏拦截。<br>
-      2. <strong>跑图谱与匹配（My Agent + Pixel City）</strong>：自动构建六关系知识图谱，按可编辑六维权重输出可解释匹配榜；星城同步消费 Agent 指令队列。<br>
-      3. <strong>验回执与闭环（Venue Systems + Economy）</strong>：在四场馆执行预约/讨论，或经 Waffo 通道完成资产/VIP/商户预订下单与验签回执。
-    </p>
-
-    <!-- 关键截图矩阵展示 -->
+    <!-- 关键证据截图 -->
     <div class="gallery-grid">
       <div class="gallery-item">
         <img src="assets/01-pixel-city-v0.5.png" alt="36x26 像素星城画布">
-        <div class="cap">图 1：v0.5.0 决赛版 36×26 像素星城画布，支持外部指令与居民 BFS 自主寻路</div>
+        <div class="cap">图 1：v0.5.0 36×26 像素星城物理沙盒与居民寻路</div>
       </div>
       <div class="gallery-item">
-        <img src="assets/05-simcity-venues-v0.1.3.png" alt="四大场馆切入点">
-        <div class="cap">图 2：星城风味餐厅、拾光书店、星幕电影院、暖阳医院四大异构场馆切入点</div>
+        <img src="assets/phase2-pitfalls/01-restaurant-30rounds-slop.png" alt="对话复读崩溃样本">
+        <div class="cap">图 2：1,473 场对话审计：89.5% 循环复读假聊崩坏证据</div>
       </div>
-      <div class="gallery-item">
-        <img src="assets/07-bookstore-venue-detail.png" alt="拾光书店交互态">
-        <div class="cap">图 3：场馆内部标准化交互端口（以拾光书店为例，展示 4 人在席与破冰切片）</div>
-      </div>
-      <div class="gallery-item">
-        <img src="assets/06-city-map-early.png" alt="早期大地图俯瞰">
-        <div class="cap">图 4：像素星城市区俯视图（十字路口、场馆建筑与居民漫游物理坐标系）</div>
-      </div>
-    </div>
-
-    <h2>4. 治理三问（判 · 名 · 证）</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>动作</th>
-          <th>判断错了最坏会怎样</th>
-          <th>能撤回吗</th>
-          <th>处理方式</th>
-          <th>设计考量</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td>星城巡游、入馆与消费外部移动指令</td>
-          <td>走错瓦片或进错场馆，无现实后果</td>
-          <td>能（重置坐标）</td>
-          <td><strong>自动</strong></td>
-          <td>入队前经可行走谓词校验，仅影响画布位置</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>重建知识图谱、六维匹配与低置信衰减</td>
-          <td>推荐排序或兴趣权重偏离预期</td>
-          <td>能（置 verified 锁定）</td>
-          <td><strong>先做后报</strong></td>
-          <td>每条带 confidence 与原文摘录，人工校正永不覆盖</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>连接外部个人 Agent 拉取远端记忆</td>
-          <td>超时、脏数据或越权拉取</td>
-          <td>能（断连并删记忆）</td>
-          <td><strong>必须人批</strong></td>
-          <td>涉及 6s 出站与 5 类权限勾选，凭据仅存本地且脱敏</td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>资产/VIP 购买与 Waffo 支付结账</td>
-          <td>误扣资金或错开会员权益</td>
-          <td>部分能（退款冲正回收）</td>
-          <td><strong>必须人批</strong></td>
-          <td>涉资金副作用须用户确认付款；沙箱全程明示无扣款</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>推断五类敏感隐私、医疗诊断、或 VIP 加匹配分</td>
-          <td>隐私泄露、医疗误导或破坏公平</td>
-          <td>不能（伤害不可逆）</td>
-          <td><strong>不做</strong></td>
-          <td>代码硬锁：敏感词 ▓ 脱敏写 blocked；医院禁诊断；DDL 锁死无加分路径</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="gallery-grid">
       <div class="gallery-item">
         <img src="assets/02-knowledge-graph-evidence.png" alt="知识图谱双语证据卡">
-        <div class="cap">回执实证：六关系图谱与逐维双语证据卡</div>
+        <div class="cap">图 3：六关系图谱与逐维本地事实证据链</div>
       </div>
       <div class="gallery-item">
-        <img src="assets/03-sensitive-blocked-audit.png" alt="敏感拦截 blocked 审计">
-        <div class="cap">安全护栏：五引擎状态与 blocked 审计流实证</div>
-      </div>
-      <div class="gallery-item">
-        <img src="assets/04-waffo-hmac-ledger.png" alt="HMAC 验签时间线">
-        <div class="cap">商业闭环：Waffo 收银台与 HMAC-SHA256 验签总账</div>
-      </div>
-      <div class="gallery-item">
-        <img src="assets/phase2-pitfalls/01-restaurant-30rounds-slop.png" alt="Phase 2 假聊复读踩坑">
-        <div class="cap">试错对比：Phase 2 餐厅假聊 19 轮复读与泡沫刷分</div>
+        <img src="assets/07-bookstore-venue-detail.png" alt="微光咖啡馆/书店交互态">
+        <div class="cap">图 4：真实场馆标准化交互与防爽约押金闭环</div>
       </div>
     </div>
   </div>
 
   <footer>
-    <p>TwinCity / Agent Networking · Daisy YU Shenghua & Team · 2026</p>
+    <p>TwinCity / Agent Networking · AI Hacker House 现场路演交付套件 · 2026</p>
   </footer>
 </div>
 
