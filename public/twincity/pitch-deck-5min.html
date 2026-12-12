@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Networking · 5分钟决赛路演 (组委会大屏放映版)</title>
+<style>
+  :root {
+    --bg: #090D16;
+    --surface: #111827;
+    --surface-elevated: #1E293B;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-active: rgba(56, 189, 248, 0.45);
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --brand: #38BDF8;
+    --accent-red: #FB7185;
+    --accent-green: #34D399;
+    --font-display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: var(--font-display);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 1920x1080 黄金画布自适应居中 */
+  #stage {
+    position: absolute;
+    width: 1920px;
+    height: 1080px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  /* 顶部极简 HUD */
+  .hud-header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 68px;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9, 13, 22, 0.9);
+    z-index: 100;
+  }
+  .hud-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hud-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid var(--border-active);
+    color: var(--brand);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .hud-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #F8FAFC;
+    letter-spacing: -0.01em;
+  }
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .timer-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: #0B1120;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .rec-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    box-shadow: 0 0 8px var(--accent-red);
+  }
+
+  /* 主舞台容器 */
+  .deck-main {
+    position: absolute;
+    top: 68px; bottom: 60px; left: 0; right: 0;
+  }
+
+  /* 幻灯片单页：纯状态机，无 CSS transition 避免捕获闪烁 */
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 44px 56px 36px 56px;
+    display: none;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 48px;
+    align-items: stretch;
+  }
+  .slide.active {
+    display: grid;
+  }
+
+  /* 左栏：大屏结论区 (纯净自适应垂直居中) */
+  .col-narrative {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 36px;
+    border-right: 1px solid var(--border);
+    height: 100%;
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--brand);
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+  }
+  .concl-hero {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #F8FAFC;
+    margin-bottom: 18px;
+  }
+  .concl-hero .hl { color: var(--brand); }
+  .concl-hero .hl-warn { color: var(--accent-red); }
+  .concl-sub {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .concl-sub strong { color: #E2E8F0; }
+
+  /* 组委会现场演示纯净模式：隐藏台下提词卡片 */
+  .speech-card { display: none !important; }
+  .speech-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--brand);
+    margin-bottom: 6px;
+  }
+  .speech-body {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #CBD5E1;
+  }
+
+  /* 右栏：硬核证据容器 (62%) */
+  .col-evidence {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    min-width: 0;
+  }
+
+  /* P1: 封面图与自检指标 */
+  .p1-wrap {
+    height: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+    background: #000;
+  }
+  .p1-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .p1-meta {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px 30px;
+    background: linear-gradient(180deg, transparent 0%, rgba(9,13,22,0.95) 75%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  /* P2: 崩坏惨剧对比表 */
+  .disaster-table {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    justify-content: center;
+  }
+  .disaster-row {
+    padding: 22px 26px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 140px 1fr 140px;
+    gap: 20px;
+    align-items: center;
+  }
+  .disaster-row.bad {
+    border-color: rgba(251, 113, 133, 0.4);
+    background: rgba(251, 113, 133, 0.05);
+  }
+  .disaster-row.good {
+    border-color: var(--border-active);
+    background: rgba(56, 189, 248, 0.06);
+  }
+  .disaster-row .tag { font-family: var(--font-mono); font-size: 13px; text-align: right; }
+
+  /* P3 & P4: 视频实演播放器 */
+  .video-stage {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #000;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .video-viewport {
+    flex: 1;
+    position: relative;
+    background: #060A11;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .video-viewport video {
+    width: 100%; height: 100%;
+    object-fit: contain;
+  }
+  .clip-tabs {
+    padding: 14px 20px;
+    background: #0B1120;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .clip-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #1E293B;
+    border: 1px solid #334155;
+    color: #E2E8F0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition: none;
+  }
+  .clip-btn.active {
+    background: var(--brand);
+    color: #030712;
+    border-color: var(--brand);
+    font-weight: 700;
+  }
+
+  /* P5: 单测与诚实代价 */
+  .p5-wall {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+    justify-content: center;
+  }
+  .stat-banner {
+    background: #050811;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .falsify-alert {
+    padding: 18px 24px;
+    border-radius: var(--radius);
+    border: 1px dashed rgba(251, 113, 133, 0.45);
+    background: rgba(251, 113, 133, 0.05);
+    font-size: 15px;
+    line-height: 1.6;
+    color: #E2E8F0;
+  }
+
+  /* 底部 HUD 导航 */
+  .hud-footer {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    background: #090D16;
+    z-index: 100;
+  }
+  .nav-group { display: flex; gap: 10px; }
+  .nav-tab-btn {
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .nav-tab-btn.active {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--brand);
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .key-hint {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #64748B;
+  }
+  .key-hint kbd {
+    background: #1E293B;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #334155;
+    color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- 顶栏 HUD -->
+  <header class="hud-header">
+    <div class="hud-left">
+      <span class="hud-badge">AI HACKER HOUSE 2026</span>
+      <span class="hud-title">Agent Networking · 5分钟现场路演</span>
+      <span style="font-size: 13px; color: #64748B;">| 团队：TwinCity · 主讲：Daisy YU</span>
+    </div>
+    <div class="hud-right">
+      <div class="timer-pill">
+        <span class="rec-dot"></span>
+        <span id="timerText">00:00 / 05:00</span>
+      </div>
+      <span style="color:var(--brand);">1920×1080 原生画布</span>
+    </div>
+  </header>
+
+  <!-- 5 页幻灯片单页架构 (按极简逻辑链排布) -->
+  <main class="deck-main">
+
+    <!-- ===== P1: 困境与自然直觉 (30s) ===== -->
+    <section class="slide active" id="slide-1" data-page="1">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num">01 / 困境与直觉 (30s)</div>
+          <h1 class="concl-hero">
+            想找同频伙伴，<br>
+            能否做个 AI 分身<br>
+            <span class="hl">替我去聊天？</span>
+          </h1>
+          <div class="concl-sub">
+            深度工作者最稀缺的是社交筛选心力。<br>
+            <strong>谁也不想在社交软件上从“你好在吗”一遍遍人肉试错。</strong>
+          </div>
+        </div>
+
+        <div class="speech-card">
+          <div class="speech-header"><span>DAISY 口播指引 (说人话)</span> <span>0:00 - 0:30</span></div>
+          <div class="speech-body">
+            “各位评委老师好，我是 Daisy。大家平时深度工作都有个痛点：想找志趣相投的合伙人或朋友，但实在没有心力去社交软件上从‘你好、在吗、翻资料’开始一遍遍人工试错。我们最开始的想法极其单纯：大模型这么火，做个 AI 分身替我去聊不就行了吗？”
+          </div>
+        </div>
+      </div>
+
+      <div class="col-evidence">
+        <div class="p1-wrap">
+          <img src="./assets/v050-pixel-city.png" alt="36x26 像素星城">
+          <div class="p1-meta">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">FLOATBOAT WORKBENCH</div>
+              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">让 Agent 替你去社交，你不在场也不缺席</div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+              36×26 像素物理沙盒<br>
+              核心链路零云端 Token · 本地断点续跑
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P2: 初版崩坏实测 (60s) ===== -->
+    <section class="slide" id="slide-2" data-page="2">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num">02 / 残酷崩坏 (60s)</div>
+          <h2 class="concl-hero">
+            1,473 场对话实测：<br>
+            <span class="hl-warn">让 AI 代聊，是彻底的伪需求</span>
+          </h2>
+          <div class="concl-sub">
+            聊到第 5 轮就开始无限漂移，<strong>89.5% 都在复读“改天喝咖啡”</strong>。<br>
+            黑盒推出来的匹配没人敢去线下见。<strong>可信度远压倒拟人度！</strong>
+          </div>
+        </div>
+
+        <div class="speech-card">
+          <div class="speech-header"><span>DAISY 口播指引 (学术诚实)</span> <span>0:30 - 1:30</span></div>
+          <div class="speech-body">
+            “但当我们跑了 1,473 场对话实测后，迎面撞上一堵巨墙：让两个大模型自由闲聊，在工程上是一场彻头彻尾的灾难！聊到第 5 轮就开始无限复读‘要不要喝杯咖啡’；更致命的是黑盒推的人你根本不敢去线下见，因为不知道它是真懂还是瞎编。我们得出了最清醒的决断：在社交领域，让 AI 替人闲聊是个伪需求。可信度远比拟人度重要。”
+          </div>
+        </div>
+      </div>
+
+      <div class="col-evidence">
+        <div class="disaster-table">
+          <div class="disaster-row bad">
+            <div style="font-size:18px; font-weight:700; color:var(--accent-red);">89.5% 复读率</div>
+            <div style="font-size:15px; color:#CBD5E1;">自由闲聊 5 轮后语义坍塌，两个 Agent 陷入“要不要喝咖啡”的死循环。</div>
+            <div class="tag" style="color:var(--accent-red);">1,473 场崩坏样本</div>
+          </div>
+
+          <div class="disaster-row bad">
+            <div style="font-size:18px; font-weight:700; color:var(--accent-red);">概率黑盒</div>
+            <div style="font-size:15px; color:#CBD5E1;">算命式推断缺乏原文佐证，给不出客观证据，信任难以建立。</div>
+            <div class="tag" style="color:var(--accent-red);">缺乏原文出处</div>
+          </div>
+
+          <div class="disaster-row good">
+            <div style="font-size:18px; font-weight:700; color:var(--brand);">我们的决断</div>
+            <div style="font-size:15px; color:#CBD5E1;"><b>彻底砍掉自由闲聊栈！</b>改做物理行为沙箱与本地可核验证据链。</div>
+            <div class="tag" style="color:var(--brand);">推倒重做</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P3: 破局之道 · 物理沙盒与原文证据 (60s) ===== -->
+    <section class="slide" id="slide-3" data-page="3">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num">03 / 破局之道 (60s)</div>
+          <h2 class="concl-hero">
+            行为替代闲扯，<br>
+            <span class="hl">原文证据</span>替代虚浮评分
+          </h2>
+          <div class="concl-sub">
+            在 36×26 地图里巡游、进真实场馆，轨迹可查；<br>
+            <strong>匹配不给抽象结论，直接给脱敏原文摘录与置信度。</strong>
+          </div>
+        </div>
+
+        <div class="speech-card">
+          <div class="speech-header"><span>DAISY 口播指引 (技术主张)</span> <span>1:30 - 2:30</span></div>
+          <div class="speech-body">
+            “所以我们彻底推翻闲聊：第一，做 36×26 像素城市，用物理寻路行为代替虚假语言；第二，所有匹配搬回本地，直接列出原文证据（例如是否读过同一本冷门书）；第三，双方事实重合后，通过微光咖啡馆等线下场馆与到店押金防爽约完成闭环。”
+          </div>
+        </div>
+      </div>
+
+      <div class="col-evidence">
+        <div class="disaster-table">
+          <div class="disaster-row good">
+            <div style="font-size:17px; font-weight:700; color:var(--brand);">01 物理沙盒</div>
+            <div style="font-size:14.5px; color:#CBD5E1;">Agent 在 36×26 像素地图上消费确定性寻路指令，入馆漫游，用真实行为建立连接。</div>
+            <div class="tag" style="color:var(--brand);">BFS 寻路</div>
+          </div>
+          <div class="disaster-row good">
+            <div style="font-size:17px; font-weight:700; color:var(--brand);">02 原文出处</div>
+            <div style="font-size:14.5px; color:#CBD5E1;">只抽取硬核事实（如共同读物、特定章节笔记），生成白纸黑字的《双向破冰简报》。</div>
+            <div class="tag" style="color:var(--brand);">可核验证据</div>
+          </div>
+          <div class="disaster-row good">
+            <div style="font-size:17px; font-weight:700; color:var(--brand);">03 零云端 Token</div>
+            <div style="font-size:14.5px; color:#CBD5E1;">核心链路匹配与五类敏感词拦截全部跑在本地 SQLite，毫秒级响应，敏感原词 0 残留。</div>
+            <div class="tag" style="color:var(--brand);">核心链路 0 Token</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P4: 实机视频演练联动 (60s) ===== -->
+    <section class="slide" id="slide-4" data-page="4">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num">04 / 实操演练 (60s)</div>
+          <h2 class="concl-hero">
+            从像素城市，<br>
+            <span class="hl">走向线下真实履约</span>
+          </h2>
+          <div class="concl-sub">
+            用户关机睡觉，分身在本地按指令排队筛选；<br>
+            <strong>醒来直奔微光咖啡馆，沙箱演练保证金防止爽约。</strong>
+          </div>
+        </div>
+
+        <div class="speech-card">
+          <div class="speech-header"><span>DAISY 口播指引 (视频联动)</span> <span>2:30 - 3:30</span></div>
+          <div class="speech-body">
+            “大家看实操画面：切片一，居民接收指令在像素街区寻路巡游；切片二，真实的 21 件数字资产与 Waffo 沙箱环境；切片三，微光咖啡馆内景与座位交互，双方在此预约线下会面。整套逻辑跑在本地数据库，关机重启零丢失。”
+          </div>
+        </div>
+      </div>
+
+      <div class="col-evidence">
+        <div class="video-stage">
+          <div class="video-viewport">
+            <video id="clipPlayer" controls autoplay muted loop playsinline poster="./assets/v050-pixel-city.png">
+              <source id="videoSource" src="./assets/videos/clip-a-city.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="clip-tabs">
+            <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">逻辑切片切换:</span>
+            <button class="clip-btn active" onclick="switchClip('a')">01 像素寻路沙箱 (25s)</button>
+            <button class="clip-btn" onclick="switchClip('b')">02 真实资产与沙箱 (19s)</button>
+            <button class="clip-btn" onclick="switchClip('c')">03 咖啡馆线下履约 (25s)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P5: 代价、单测与收尾 (90s) ===== -->
+    <section class="slide" id="slide-5" data-page="5">
+      <div class="col-narrative">
+        <div>
+          <div class="step-num">05 / 代价与收尾 (90s)</div>
+          <h2 class="concl-hero">
+            诚实的工程代价：<br>
+            <span class="hl">宁要证据，不要花哨</span>
+          </h2>
+          <div class="concl-sub">
+            画像丰度少 15%~20%，但换来端侧隐私与零 Token 成本。<br>
+            <strong>18 个测试文件 135 个单测全绿通过，到店转化 &lt; 5% 算错！</strong>
+          </div>
+        </div>
+
+        <div class="speech-card">
+          <div class="speech-header"><span>DAISY 口播指引 (有力收尾)</span> <span>3:30 - 5:00</span></div>
+          <div class="speech-body">
+            “诚实的代价是画像丰度少了 15%~20%，但换来了核心链路零 Token 成本与敏感信息不泄露。我们立下可证伪条款：到店转化低于 5% 算我们错。目前 18 个测试文件、135 个测试用例全部绿灯跑通。我们不是做陪聊玩具，而是在做本地社交代理网络。谢谢各位！”
+          </div>
+        </div>
+      </div>
+
+      <div class="col-evidence">
+        <div class="p5-wall">
+          <div class="stat-banner">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:44px; font-weight:800; color:var(--accent-green);">135 / 135 PASS</div>
+              <div style="font-size:14px; color:var(--text-muted); margin-top:4px;">18 个测试文件全部通过 (Node 22 node:test / SQLite 事务)</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:var(--font-mono); font-size:44px; font-weight:800; color:var(--brand);">478 ms</div>
+              <div style="font-size:14px; color:var(--text-muted); margin-top:4px;">核心链路零云端大模型依赖</div>
+            </div>
+          </div>
+
+          <div class="falsify-alert">
+            <strong style="color:var(--accent-red); font-family:var(--font-mono);">FALSIFIABLE CLAUSE · 可证伪条款</strong><br>
+            正式运营后，若线下真实到店转化率 &lt; 5%，证明基于行为的代理推荐失效，我们承认失败。<br>
+            <span style="color:#94A3B8; font-size:13.5px; margin-top:6px; display:inline-block;">下一步计划：在上海拓展 5 家独立书店与精品咖啡馆，跑通线下防爽约保证金闭环。</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; font-family:var(--font-mono); font-size:12.5px;">
+            <div style="padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
+              <span style="color:var(--brand);">Daisy YU</span><br>产品与架构 / 12人访谈
+            </div>
+            <div style="padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
+              <span style="color:var(--brand);">俞航</span><br>全栈 / 36×26 星城寻路
+            </div>
+            <div style="padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
+              <span style="color:var(--brand);">张西</span><br>算法 / 图谱匹配与验签总账
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部控制器与键盘提示 -->
+  <footer class="hud-footer">
+    <div class="nav-group">
+      <button class="nav-tab-btn active" onclick="goToSlide(1)">1. 困境与直觉 (30s)</button>
+      <button class="nav-tab-btn" onclick="goToSlide(2)">2. 残酷崩坏 (60s)</button>
+      <button class="nav-tab-btn" onclick="goToSlide(3)">3. 破局之道 (60s)</button>
+      <button class="nav-tab-btn" onclick="goToSlide(4)">4. 实演联动 (60s)</button>
+      <button class="nav-tab-btn" onclick="goToSlide(5)">5. 代价与收尾 (90s)</button>
+    </div>
+    <div class="key-hint">
+      键盘 <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd> 切页 · 第 4 页内嵌 3 段短切片
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 5;
+  const slides = document.querySelectorAll('.slide');
+  const navBtns = document.querySelectorAll('.nav-tab-btn');
+  const timerText = document.getElementById('timerText');
+  const player = document.getElementById('clipPlayer');
+  const videoSource = document.getElementById('videoSource');
+
+  function goToSlide(page) {
+    if (page < 1 || page > totalSlides) return;
+    currentSlide = page;
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx + 1 === page);
+    });
+    navBtns.forEach((b, idx) => {
+      b.classList.toggle('active', idx + 1 === page);
+    });
+    if (page === 4 && player) {
+      player.play().catch(() => {});
+    }
+  }
+
+  function switchClip(clipKey) {
+    if (!player || !videoSource) return;
+    const clipMap = {
+      'a': './assets/videos/clip-a-city.mp4',
+      'b': './assets/videos/clip-b-economy.mp4',
+      'c': './assets/videos/clip-c-venue.mp4'
+    };
+    videoSource.src = clipMap[clipKey] || clipMap['a'];
+    player.load();
+    player.play().catch(() => {});
+
+    const clipBtns = document.querySelectorAll('.clip-btn');
+    clipBtns.forEach((btn, idx) => {
+      btn.classList.toggle('active', (clipKey === 'a' && idx === 0) || (clipKey === 'b' && idx === 1) || (clipKey === 'c' && idx === 2));
+    });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === ' ') {
+      e.preventDefault();
+      if (currentSlide === 4 && player) {
+        if (player.paused) player.play();
+        else player.pause();
+      } else {
+        goToSlide(currentSlide + 1);
+      }
+    } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      goToSlide(currentSlide + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goToSlide(currentSlide - 1);
+    } else if (e.key >= '1' && e.key <= '5') {
+      goToSlide(parseInt(e.key, 10));
+    }
+  });
+
+  // 秒级现场倒计时
+  let secondsElapsed = 0;
+  setInterval(() => {
+    secondsElapsed++;
+    const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+    const s = String(secondsElapsed % 60).padStart(2, '0');
+    timerText.innerText = `${m}:${s} / 05:00`;
+  }, 1000);
+</script>
+
+</body>
+</html>
