@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agent Networking · 4分40秒全自动智能路演 (AI 语音自演播系统)</title>
+<title>Agent Networking · 4分40秒全自动智能路演 (旗舰电影视听版)</title>
 <style>
   :root {
     --bg: #070B12;
@@ -30,7 +30,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* 1920x1080 原生画布居中自适应 */
+  /* 1920x1080 原生画布居中自适应 + Safe Zone 防裁切视界 */
   #stage {
     position: absolute;
     width: 1920px;
@@ -40,7 +40,17 @@
     transform: translate(-50%, -50%);
     background: var(--bg);
     overflow: hidden;
-    box-shadow: 0 0 100px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 0 120px rgba(0, 0, 0, 0.95);
+  }
+
+  /* 电视与工程级 94% SMPTE Title & Action Safe Zone 容器 */
+  .safe-zone-box {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    border: 1px dashed rgba(56, 189, 248, 0.08);
   }
 
   /* 顶栏 HUD */
@@ -48,7 +58,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 72px;
-    padding: 0 48px;
+    padding: 0 56px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -110,6 +120,94 @@
     100% { opacity: 1; }
   }
 
+  /* MG 实时动态音频频谱条 */
+  .audio-spectrum {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 16px;
+    padding: 0 4px;
+  }
+  .spectrum-bar {
+    width: 3px;
+    height: 4px;
+    background: var(--brand);
+    border-radius: 2px;
+    transition: height 0.15s ease;
+  }
+  .playing .spectrum-bar:nth-child(1) { animation: soundBar 0.6s infinite alternate ease-in-out; }
+  .playing .spectrum-bar:nth-child(2) { animation: soundBar 0.8s infinite alternate 0.1s ease-in-out; }
+  .playing .spectrum-bar:nth-child(3) { animation: soundBar 0.5s infinite alternate 0.2s ease-in-out; }
+  .playing .spectrum-bar:nth-child(4) { animation: soundBar 0.7s infinite alternate 0.15s ease-in-out; }
+  .playing .spectrum-bar:nth-child(5) { animation: soundBar 0.9s infinite alternate 0.25s ease-in-out; }
+  @keyframes soundBar {
+    0% { height: 4px; opacity: 0.4; }
+    100% { height: 16px; opacity: 1; background: #38BDF8; }
+  }
+
+  /* MG 动效手写荧光划线强调器 */
+  .mg-highlight {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    white-space: nowrap;
+  }
+  .mg-highlight::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    bottom: 2px;
+    width: 0%;
+    height: 38%;
+    background: rgba(56, 189, 248, 0.28);
+    border-radius: 4px;
+    z-index: -1;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mg-highlight.warn::after {
+    background: rgba(251, 113, 133, 0.35);
+  }
+  .mg-highlight.green::after {
+    background: rgba(52, 211, 153, 0.32);
+  }
+  .slide.active .mg-highlight::after {
+    width: calc(100% + 8px);
+  }
+
+  /* MG 动效：图片缓慢推焦 (Ken Burns) 与扫描发光 */
+  .media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 8s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .slide.active .media-box img {
+    transform: scale(1.045);
+  }
+  .media-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.12), transparent);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .slide.active .media-box::before {
+    animation: scanLaser 3s ease-out 0.5s;
+  }
+  @keyframes scanLaser {
+    0% { left: -50%; }
+    100% { left: 150%; }
+  }
+
+  /* MG 动效：大数字强调呼吸跳动 */
+  .stat-digit {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s;
+  }
+
   .ctrl-btn {
     padding: 6px 18px;
     border-radius: 6px;
@@ -127,13 +225,13 @@
     border: 1px solid #334155;
   }
 
-  /* 幻灯片主体区域 */
+  /* 幻灯片主体区域 - Safe Zone 94% 内缩约束 */
   .deck-main {
     position: absolute;
     top: 72px;
     bottom: 64px;
     left: 0; right: 0;
-    padding: 40px 60px;
+    padding: 32px 56px;
   }
 
   .slide {
@@ -143,9 +241,283 @@
     grid-template-columns: 0.85fr 1.15fr;
     gap: 52px;
     align-items: stretch;
+    position: relative;
   }
   .slide.active {
     display: grid;
+  }
+
+  /* ========================================================
+     CYBER-ACADEMIC IMPRESS ENGINE & INLINE ZERO-MISALIGNMENT ANNOTATIONS
+     ======================================================== */
+
+  /* 神经网络粒子动态背景 Canvas */
+  #neuralCanvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.42;
+  }
+
+  /* 1. DOM 内联手绘圈选 (Circle) - 100% 相对自适应包裹 */
+  .cue-circle {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .cue-circle-svg {
+    position: absolute;
+    top: -12px; left: -18px;
+    width: calc(100% + 36px);
+    height: calc(100% + 24px);
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+  }
+  .cue-circle-svg path {
+    fill: none;
+    stroke: var(--accent-red);
+    stroke-width: 3.8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.6));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .cue-circle.active .cue-circle-svg path {
+    opacity: 1;
+    animation: drawInlineCircle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* 2. DOM 内联手绘微圆角框 (Rough Box) */
+  .cue-box {
+    position: relative;
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 0 2px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .cue-box-svg {
+    position: absolute;
+    top: -8px; left: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 16px);
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+  }
+  .cue-box-svg path {
+    fill: none;
+    stroke: var(--accent-green);
+    stroke-width: 3.2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+    filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.5));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .cue-box.active .cue-box-svg path {
+    opacity: 1;
+    animation: drawInlineBox 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* 3. DOM 内联双重荧光笔重点划线 (Underline) */
+  .cue-underline {
+    position: relative;
+    display: inline-block;
+    z-index: 2;
+  }
+  .cue-underline-svg {
+    position: absolute;
+    left: -4px; bottom: -8px;
+    width: calc(100% + 8px);
+    height: 18px;
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+  }
+  .cue-underline-svg path {
+    fill: none;
+    stroke: #FBBF24;
+    stroke-width: 3.4px;
+    stroke-linecap: round;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .cue-underline.active .cue-underline-svg path {
+    opacity: 1;
+    animation: drawInlineUnderline 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* 4. DOM 内联红色双重删除线 (Cross-out) 伪需求暴击 */
+  .cue-crossout {
+    position: relative;
+    display: inline-block;
+    z-index: 2;
+  }
+  .cue-crossout-svg {
+    position: absolute;
+    top: 50%; left: -8px;
+    transform: translateY(-50%);
+    width: calc(100% + 16px);
+    height: 16px;
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+  }
+  .cue-crossout-svg path {
+    fill: none;
+    stroke: var(--accent-red);
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.8));
+    opacity: 0;
+  }
+  .cue-crossout.active .cue-crossout-svg path {
+    opacity: 1;
+    animation: drawInlineCrossout 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* 5. 跨栏科技激光瞄准指示箭头 (Target Beam) */
+  .cue-beam-arrow {
+    position: absolute;
+    pointer-events: none;
+    z-index: 60;
+    overflow: visible;
+    display: none;
+  }
+  .cue-beam-arrow.active {
+    display: block;
+  }
+  .cue-beam-arrow path {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 3.6px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8));
+    animation: drawArrowBeam 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* 6. 右侧被箭头锁定目标的科技雷达十字准星与边缘脉冲 */
+  .target-locked {
+    position: relative;
+  }
+  .target-locked::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 2px solid var(--brand);
+    border-radius: calc(var(--radius) + 6px);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease-out;
+    z-index: 10;
+  }
+  .target-locked.active::after {
+    opacity: 1;
+    animation: reticlePulse 1.8s infinite alternate ease-in-out;
+  }
+
+  /* 7. 视频内部时空高亮注记层 (Temporal-Spatial Hotspot Overlay) */
+  .video-hotspot-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+  }
+  .video-hotspot {
+    position: absolute;
+    border-radius: 8px;
+    border: 2px solid var(--accent-red);
+    box-shadow: 0 0 20px rgba(251, 113, 133, 0.6), inset 0 0 15px rgba(251, 113, 133, 0.25);
+    background: rgba(251, 113, 133, 0.08);
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .video-hotspot.active {
+    opacity: 1;
+    transform: scale(1);
+    animation: hotspotBlink 1.8s infinite alternate ease-in-out;
+  }
+  .video-hotspot-label {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    background: var(--accent-red);
+    color: #FFF;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(251, 113, 133, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .video-hotspot-label::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFF;
+    animation: pulse 0.8s infinite alternate;
+  }
+  @keyframes hotspotBlink {
+    0% { border-color: rgba(251, 113, 133, 0.6); box-shadow: 0 0 15px rgba(251, 113, 133, 0.4); }
+    100% { border-color: #FB7185; box-shadow: 0 0 32px rgba(251, 113, 133, 0.85), inset 0 0 20px rgba(251, 113, 133, 0.3); }
+  }
+
+  @keyframes reticlePulse {
+    0% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.6); }
+    100% { box-shadow: 0 0 35px rgba(56, 189, 248, 0.85), inset 0 0 25px rgba(56, 189, 248, 0.3); border-color: #38BDF8; }
+  }
+
+  @keyframes drawInlineCircle {
+    0% { stroke-dashoffset: 600; opacity: 0; }
+    15% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes drawInlineBox {
+    0% { stroke-dashoffset: 800; opacity: 0; }
+    15% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes drawInlineUnderline {
+    0% { stroke-dashoffset: 500; opacity: 0; }
+    15% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes drawInlineCrossout {
+    0% { stroke-dashoffset: 400; opacity: 0; }
+    15% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes drawArrowBeam {
+    0% { stroke-dashoffset: 800; opacity: 0; }
+    15% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
   }
 
   /* 左栏：学术叙事与论据 */
@@ -159,7 +531,7 @@
   }
   .step-num {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 16px;
     color: var(--brand);
     letter-spacing: 0.12em;
     margin-bottom: 14px;
@@ -175,20 +547,20 @@
     border: 1px solid rgba(56,189,248,0.3);
   }
   .concl-hero {
-    font-size: 42px;
+    font-size: 50px;
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.24;
     letter-spacing: -0.02em;
     color: #F8FAFC;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .concl-hero .hl { color: var(--brand); }
   .concl-hero .hl-warn { color: var(--accent-red); }
   .concl-sub {
-    font-size: 18.5px;
-    line-height: 1.65;
-    color: var(--text-muted);
-    margin-bottom: 28px;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #CBD5E1;
+    margin-bottom: 24px;
   }
   .concl-sub strong { color: #E2E8F0; }
 
@@ -213,9 +585,9 @@
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
   }
   .speech-body {
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.65;
-    color: #E2E8F0;
+    color: #F1F5F9;
   }
 
   /* 右栏：高保真实演容器 */
@@ -293,7 +665,7 @@
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 64px;
-    padding: 0 48px;
+    padding: 0 56px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -339,24 +711,145 @@
     color: var(--brand);
     font-weight: 700;
   }
+
+  /* ==================== V1 CINEMATIC EXTENSIONS ==================== */
+  :root {
+    --cine-gold: #F59E0B;
+    --cine-flare: rgba(56, 189, 248, 0.4);
+  }
+
+  /* 电影宽银幕遮幅 (Anamorphic Letterbox Bars) */
+  .cine-letterbox-top, .cine-letterbox-bottom {
+    position: absolute;
+    left: 0; right: 0;
+    height: 0px;
+    background: #000;
+    z-index: 950;
+    transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    box-shadow: 0 0 30px rgba(0,0,0,0.9);
+  }
+  .cine-letterbox-top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .cine-letterbox-bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.08); }
+  body.scope-active .cine-letterbox-top,
+  body.scope-active .cine-letterbox-bottom {
+    height: 52px;
+  }
+
+  /* 电影胶片噪波与微光辉光 (35mm Film Grain & Halation Overlay) */
+  .film-grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    opacity: 0.18;
+    background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 0);
+    background-size: 4px 4px;
+    mix-blend-mode: overlay;
+  }
+
+  /* 变形镜头横向蓝色光斑 (Anamorphic Blue Streak Flare) */
+  .anamorphic-streak {
+    position: absolute;
+    top: 50%; left: -20%; right: -20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.8) 50%, transparent 100%);
+    box-shadow: 0 0 25px rgba(56,189,248,0.9), 0 0 50px rgba(129,140,248,0.6);
+    opacity: 0;
+    transform: translateY(-50%) scaleX(0.2);
+    pointer-events: none;
+    z-index: 920;
+    transition: opacity 0.5s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .anamorphic-streak.flare-pulse {
+    opacity: 0.85;
+    transform: translateY(-50%) scaleX(1);
+  }
+
+  /* 电影中英双语流光字幕带 (Cinematic Dual-Subtitles Ribbon) */
+  .cine-subtitles-ribbon {
+    position: absolute;
+    bottom: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86%;
+    max-width: 1400px;
+    background: rgba(9, 13, 22, 0.88);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 12px;
+    padding: 12px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 800;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(245, 158, 11, 0.1);
+    transition: all 0.3s ease;
+  }
+  .cine-sub-zh {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #F8FAFC;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .cine-sub-en {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #FBBF24;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.9;
+  }
+
 </style>
 </head>
 <body>
 
 <div id="stage">
+  <!-- 电视工业级 94% Safe Zone 视界留白边框 -->
+  <div class="safe-zone-box"></div>
+
+  <!-- 电影胶片噪点与变形宽银幕遮幅 -->
+  <div class="film-grain-overlay"></div>
+  <div class="cine-letterbox-top"></div>
+  <div class="cine-letterbox-bottom"></div>
+  <div class="anamorphic-streak" id="anamorphicStreak"></div>
+
+  <!-- 电影双语同步字幕带 -->
+  <div class="cine-subtitles-ribbon" id="cineSubtitle">
+    <div class="cine-sub-zh" id="cineSubZh">“现代人极度匮乏社交筛选心力，能否做一个 AI 分身替我去社交？”</div>
+    <div class="cine-sub-en" id="cineSubEn">CAN AN AI CLONE NETWORK ON MY BEHALF WHILE I REMAIN OFFLINE?</div>
+  </div>
+
+
+  <!-- 神经网络粒子动态背景 Canvas -->
+  <canvas id="neuralCanvas"></canvas>
 
   <!-- 顶栏 HUD -->
   <header class="hud-header">
     <div class="hud-left">
-      <span class="hud-badge">AI AUTO PLAY · 云扬原声</span>
+      <span class="hud-badge" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.5);color:#FBBF24;">IMAX CINEMATIC · 2.39:1 SCOPE · 云扬原声</span>
       <span class="hud-title">Agent Networking · 4分40秒全景路演实播</span>
       <span style="font-size: 13.5px; color: #64748B;">| 队名：TwinCity · 10页逻辑展开版</span>
     </div>
     <div class="hud-right">
       <button class="ctrl-btn" id="playBtn" onclick="togglePlay()">开始自动路演</button>
       <button class="ctrl-btn secondary" onclick="restart()">从头开始</button>
-      <div class="timer-pill">
+      <button class="ctrl-btn secondary" onclick="toggleCinemaScope()" title="切换 2.39:1 宽银幕电影遮幅">🎬 电影遮幅</button>
+      <div class="timer-pill" id="timerContainer">
         <span class="rec-dot" id="recDot"></span>
+        <div class="audio-spectrum" id="audioSpectrum" title="AI 语音音频反应频谱">
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+        </div>
         <span id="timerDisplay">00:00 / 04:40</span>
       </div>
     </div>
@@ -367,16 +860,18 @@
 
     <!-- 01: 困境与本能假设 (27s) -->
     <section class="slide active" id="slide-1">
+      <!-- 原生手绘注记图层：P1 圈出核心假设“替我去社交？” -->
+      
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">云扬语音</span> 01 / 困境与直觉 (27s)</div>
           <h1 class="concl-hero">
             深度工作者想找同频伙伴，<br>
-            能否做个分身<span class="hl">替我去社交？</span>
+            能否做个分身<span class="cue-circle" id="cue_p1_2"><span class="hl">替我去社交？</span><svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span>
           </h1>
           <div class="concl-sub">
-            现代人极度匮乏社交筛选的心力。<br>
-            <strong>没有人愿意在社交软件上从“你好在吗”一遍遍人工试错。</strong>
+            <span class="cue-underline" id="cue_p1_1">现代人极度匮乏社交筛选的心力。<svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span><br>
+            <strong>没有人愿意在社交软件上从“你好在吗”<span class="cue-box" id="cue_p1_3">一遍遍人工试错<svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span>。</strong>
           </div>
         </div>
         <div class="speech-card">
@@ -387,14 +882,14 @@
         </div>
       </div>
       <div class="col-evidence">
-        <div class="media-box">
+        <div class="media-box target-locked" id="p2_target_evidence">
           <img src="./assets/v050-pixel-city.png" alt="36x26 像素星城全景">
           <div class="media-caption">
             <div>
               <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">FLOATBOAT WORKBENCH</div>
-              <div style="font-size:22px; font-weight:700; color:#F8FAFC; margin-top:4px;">让 Agent 替你漫游，你不在场也不缺席</div>
+              <div style="font-size:24px; font-weight:800; color:#F8FAFC; margin-top:4px;">让 Agent 替你漫游，你不在场也不缺席</div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+            <div style="font-family:var(--font-mono); font-size:15px; color:#CBD5E1; text-align:right;">
               36×26 像素物理沙盒<br>离线自主寻路与事实存证
             </div>
           </div>
@@ -404,16 +899,24 @@
 
     <!-- 02: 残酷崩坏实测 (36s) -->
     <section class="slide" id="slide-2">
+      <!-- 跨栏科技激光瞄准指示箭头 -->
+      <svg class="cue-beam-arrow" id="cue_p2_arrow" viewBox="0 0 1800 944" style="position:absolute; width:100%; height:100%;">
+        <path d="M 640,345 C 740,240 820,290 890,360" />
+        <path d="M 870,340 L 892,362 L 872,372" />
+      </svg>
+      <!-- 原生手绘注记图层：Circle圈出复读 + 跨栏Arrow射向右侧审计证据 -->
+      
+
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">云扬语音</span> 02 / 残酷崩坏 (36s)</div>
           <h2 class="concl-hero">
-            1,473 场对话实测：<br>
-            <span class="hl-warn">让 AI 代聊，是彻底的伪需求</span>
+            <span class="stat-digit" id="p2_stat_rounds" data-target="1473">1,473</span> 场对话实测：<br>
+            <span class="cue-circle" id="cue_p2_2"><span class="hl-warn cue-crossout" id="cue_p2_2_x">让 AI 代聊<svg class="cue-crossout-svg" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M 0,6 C 25,2 75,8 100,4 M 4,8 C 30,5 70,9 96,6" /></svg></span>，是彻底的伪需求<svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span>
           </h2>
           <div class="concl-sub">
-            两个大模型聊到第 5 轮不可逆崩塌，<strong>89.5% 复读“改天喝咖啡”</strong>。<br>
-            黑盒推出来的匹配没人敢去线下见。<strong>可信度远压倒拟人度！</strong>
+            两个大模型聊到第 5 轮不可逆崩塌，<strong><span class="cue-box" id="cue_p2_3"><span class="stat-digit" id="p2_stat_rate" data-target="89.5" data-suffix="%">89.5%</span> 复读“改天喝咖啡”<svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span></strong>。<br>
+            黑盒推出来的匹配没人敢去线下见。<span class="cue-underline" id="cue_p2_1"><strong>可信度远压倒拟人度！</strong><svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span>
           </div>
         </div>
         <div class="speech-card">
@@ -429,9 +932,9 @@
           <div class="media-caption">
             <div>
               <div style="font-family:var(--font-mono); font-size:12px; color:var(--accent-red);">AUDIT EVIDENCE · 真实审计证据</div>
-              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">1,473 场真实对话审计样本</div>
+              <div style="font-size:24px; font-weight:800; color:#F8FAFC; margin-top:4px;">1,473 场真实对话审计样本</div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:13px; color:var(--accent-red); text-align:right;">
+            <div style="font-family:var(--font-mono); font-size:15px; color:var(--accent-red); text-align:right;">
               89.5% 语义复读率<br>无限循环“要不要喝咖啡”
             </div>
           </div>
@@ -441,12 +944,14 @@
 
     <!-- 03: 推倒重做 · 三大原则 (33s) -->
     <section class="slide" id="slide-3">
+      <!-- 原生手绘注记图层：P3 双横线划过“确定性行为与证据链” -->
+      
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">云扬语音</span> 03 / 推倒重构 (33s)</div>
           <h2 class="concl-hero">
-            砍掉自由闲聊，<br>
-            走向<span class="hl">确定性行为与证据链</span>
+            <span class="cue-box" id="cue_p3_1">砍掉自由闲聊<svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span>，<br>
+            走向<span class="cue-underline" id="cue_p3_2"><span class="hl">确定性行为与证据链</span><svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span>
           </h2>
           <div class="concl-sub">
             行为替代闲聊，原文证据替代虚浮打分，端侧计算替代云端黑盒。<br>
@@ -461,21 +966,21 @@
         </div>
       </div>
       <div class="col-evidence">
-        <div class="audit-grid">
+        <div class="audit-grid target-locked" id="p9_target_evidence">
           <div class="audit-row good">
-            <div style="font-size:17px; font-weight:700; color:var(--brand);">01 物理沙盒</div>
-            <div style="font-size:14.5px; color:#CBD5E1;">36×26 像素城市，确定性 BFS 寻路与入馆，用真实物理移动建立不在场连接。</div>
-            <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;">行为替代闲聊</div>
+            <div style="font-size:20px; font-weight:800; color:var(--brand);">01 物理沙盒</div>
+            <div style="font-size:17px; color:#E2E8F0; line-height:1.5;">36×26 像素城市，确定性 BFS 寻路与入馆，用真实物理移动建立不在场连接。</div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;"><span class="cue-circle" id="cue_p3_3">行为替代闲聊<svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span></div>
           </div>
           <div class="audit-row good">
-            <div style="font-size:17px; font-weight:700; color:var(--brand);">02 原文出处</div>
-            <div style="font-size:14.5px; color:#CBD5E1;">提取共同读物与重合笔记，给出脱敏原文摘录与置信度，拒绝黑盒胡编。</div>
+            <div style="font-size:20px; font-weight:800; color:var(--brand);">02 原文出处</div>
+            <div style="font-size:17px; color:#E2E8F0; line-height:1.5;">提取共同读物与重合笔记，给出脱敏原文摘录与置信度，拒绝黑盒胡编。</div>
             <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;">双向破冰简报</div>
           </div>
           <div class="audit-row good">
-            <div style="font-size:17px; font-weight:700; color:var(--brand);">03 全端侧优先</div>
-            <div style="font-size:14.5px; color:#CBD5E1;">核心链路匹配跑在本地 SQLite，毫秒级响应，敏感词硬拦截，原词绝不上云。</div>
-            <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;">核心 0 Token</div>
+            <div style="font-size:20px; font-weight:800; color:var(--brand);">03 全端侧优先</div>
+            <div style="font-size:17px; color:#E2E8F0; line-height:1.5;">核心链路匹配跑在本地 SQLite，毫秒级响应，敏感词硬拦截，原词绝不上云。</div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); text-align:right;"><span class="cue-box" id="cue_p3_4">核心 0 Token<svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span></div>
           </div>
         </div>
       </div>
@@ -483,16 +988,20 @@
 
     <!-- 04: 实演一 · 像素星城物理沙盒 (26s - 联动视频 A) -->
     <section class="slide" id="slide-4">
+      <svg class="cue-beam-arrow" id="cue_p4_arrow" viewBox="0 0 1800 944" style="position:absolute; width:100%; height:100%;">
+        <path d="M 580,340 C 700,260 760,290 850,345" />
+        <path d="M 830,325 L 852,347 L 832,357" />
+      </svg>
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">实机视频</span> 04 / 物理时空沙箱 (26s)</div>
           <h2 class="concl-hero">
             36×26 像素星城：<br>
-            <span class="hl">真实的物理寻路与漫游</span>
+            <span class="cue-underline" id="cue_p4_1"><span class="hl">真实的物理寻路与漫游</span><svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span>
           </h2>
           <div class="concl-sub">
             小人根据指令台下发坐标，在地图上自主避障寻路入馆。<br>
-            <strong>每一步动作毫秒级落库事务，可回溯、可重放。</strong>
+            <span class="cue-box" id="cue_p4_2"><strong>每一步动作毫秒级落库事务，可回溯、可重放。</strong><svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span>
           </div>
         </div>
         <div class="speech-card">
@@ -503,14 +1012,29 @@
         </div>
       </div>
       <div class="col-evidence">
-        <div class="media-box">
+        <div class="media-box target-locked" id="p4_target_evidence">
           <video id="vid_p4" src="./assets/videos/clip-a-city.mp4" muted loop playsinline></video>
+          <!-- 视频内部时空高亮圈出图层：多模态时空三拍锁定 -->
+          <div class="video-hotspot-layer">
+            <!-- 阶段 1: 顶部状态与时段倍速控制器 -->
+            <div class="video-hotspot" id="p4_spot_speed" style="top: 24%; left: 3%; width: 32%; height: 12%; border-color: var(--brand);">
+              <div class="video-hotspot-label" style="background: var(--brand);">D1 18:07 黄昏 · 2x 自主漫游加速</div>
+            </div>
+            <!-- 阶段 2: 画布中央街道小人巡游与避障寻路 -->
+            <div class="video-hotspot" id="p4_video_hotspot" style="top: 48%; left: 25%; width: 34%; height: 28%;">
+              <div class="video-hotspot-label">BFS 确定性寻路 · (18, 12) ➔ 咖啡馆</div>
+            </div>
+            <!-- 阶段 3: 右下方外部 Agent 调度台实时下发指令 -->
+            <div class="video-hotspot" id="p4_spot_cmd" style="top: 67%; left: 63%; width: 35%; height: 30%; border-color: var(--accent-green);">
+              <div class="video-hotspot-label" style="background: var(--accent-green);">外部调度台 · 移动瓦片 (17, 12) 发送</div>
+            </div>
+          </div>
           <div class="media-caption">
             <div>
               <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">REALTIME RUNTIME · 实机录屏切片</div>
-              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">36×26 Canvas + BFS 避障寻路系统</div>
+              <div style="font-size:24px; font-weight:800; color:#F8FAFC; margin-top:4px;">36×26 Canvas + BFS 避障寻路系统</div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+            <div style="font-family:var(--font-mono); font-size:15px; color:#CBD5E1; text-align:right;">
               外部指令台调度<br>8 秒端口断线自愈
             </div>
           </div>
@@ -520,16 +1044,22 @@
 
     <!-- 05: 实演二 · 本地图谱与原文证据 (25s) -->
     <section class="slide" id="slide-5">
+      <svg class="cue-beam-arrow" id="cue_p5_arrow" viewBox="0 0 1800 944" style="position:absolute; width:100%; height:100%;">
+        <path d="M 610,340 C 710,255 770,295 860,355" />
+        <path d="M 840,335 L 862,357 L 842,367" />
+      </svg>
+      <!-- 原生手绘注记图层：P5 绿色手绘微圆角线框锁定“硬核事实与出处” -->
+      
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">云扬语音</span> 05 / 原文证据链 (25s)</div>
           <h2 class="concl-hero">
             六关系图谱匹配：<br>
-            <span class="hl">只列硬核事实与出处</span>
+            <span class="cue-box" id="cue_p5_1"><span class="hl">只列硬核事实与出处</span><svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span>
           </h2>
           <div class="concl-sub">
             读过同一本小众书籍、在第三章做了相同的笔记。<br>
-            <strong>拒绝玄学契合度，给出白纸黑字的《双向破冰简报》。</strong>
+            <strong><span class="cue-circle" id="cue_p5_2">拒绝玄学契合度<svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span>，给出白纸黑字的《双向破冰简报》。</strong>
           </div>
         </div>
         <div class="speech-card">
@@ -540,14 +1070,14 @@
         </div>
       </div>
       <div class="col-evidence">
-        <div class="media-box">
+        <div class="media-box target-locked" id="p5_target_evidence">
           <img src="./assets/02-knowledge-graph-evidence.png" alt="六关系知识图谱与证据匹配卡">
           <div class="media-caption">
             <div>
               <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">STRUCTURED FACT EVIDENCE</div>
-              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">《双向破冰简报》脱敏事实证据</div>
+              <div style="font-size:24px; font-weight:800; color:#F8FAFC; margin-top:4px;">《双向破冰简报》脱敏事实证据</div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+            <div style="font-family:var(--font-mono); font-size:15px; color:#CBD5E1; text-align:right;">
               50 类目端侧加权图谱<br>带出处原文置信度
             </div>
           </div>
@@ -561,12 +1091,12 @@
         <div>
           <div class="step-num"><span class="speaker-tag">云扬语音</span> 06 / 隐私硬护栏 (27s)</div>
           <h2 class="concl-hero">
-            五类敏感词硬拦截：<br>
-            <span class="hl">敏感原词绝不出机</span>
+            <span class="cue-underline" id="cue_p6_1">五类敏感词硬拦截：<svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span><br>
+            <span class="cue-box" id="cue_p6_2"><span class="hl" style="color:var(--accent-green);">敏感原词绝不出机</span><svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span>
           </h2>
           <div class="concl-sub">
             涉及政治、宗教、财务、健康等敏感内容毫秒级打码。<br>
-            <strong>不在场社交最底层的生命线，是绝对的数据主权。</strong>
+            <strong>不在场社交最底层的生命线，是<span class="cue-circle" id="cue_p6_3">绝对的数据主权<svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span>。</strong>
           </div>
         </div>
         <div class="speech-card">
@@ -582,9 +1112,9 @@
           <div class="media-caption">
             <div>
               <div style="font-family:var(--font-mono); font-size:12px; color:var(--accent-red);">PRIVACY HARD GUARD · 隐私硬护栏</div>
-              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">五类敏感词前置毫秒级脱敏</div>
+              <div style="font-size:24px; font-weight:800; color:#F8FAFC; margin-top:4px;">五类敏感词前置毫秒级脱敏</div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+            <div style="font-family:var(--font-mono); font-size:15px; color:#CBD5E1; text-align:right;">
               本地 SQLite 事务加密<br>敏感原词 0 残留
             </div>
           </div>
@@ -594,16 +1124,20 @@
 
     <!-- 07: 实演三 · 真实资产与数字沙箱 (26s - 联动视频 B) -->
     <section class="slide" id="slide-7">
+      <svg class="cue-beam-arrow" id="cue_p7_arrow" viewBox="0 0 1800 944" style="position:absolute; width:100%; height:100%;">
+        <path d="M 590,345 C 690,265 760,300 850,350" />
+        <path d="M 830,330 L 852,352 L 832,362" />
+      </svg>
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">实机视频</span> 07 / 资产与沙箱 (26s)</div>
           <h2 class="concl-hero">
-            Waffo × Pancake 支付：<br>
+            <span class="cue-box" id="cue_p7_1">Waffo × Pancake 支付：<svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span><br>
             <span class="hl">数字资产与严肃收银闭环</span>
           </h2>
           <div class="concl-sub">
             上架 21 件真实数字资产（像素旅人、全息耳机等）。<br>
-            <strong>HMAC 密码学验签落账，杜绝虚假充值与幻觉交易。</strong>
+            <strong><span class="cue-underline" id="cue_p7_2">HMAC 密码学验签落账<svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span>，杜绝虚假充值与幻觉交易。</strong>
           </div>
         </div>
         <div class="speech-card">
@@ -614,14 +1148,25 @@
         </div>
       </div>
       <div class="col-evidence">
-        <div class="media-box">
+        <div class="media-box target-locked" id="p7_target_evidence">
           <video id="vid_p7" src="./assets/videos/clip-b-economy.mp4" muted loop playsinline></video>
+          <!-- 视频内部时空高亮圈出图层：多模态商品与验签双阶段锁定 -->
+          <div class="video-hotspot-layer">
+            <!-- 阶段 1: 21件数字资产货架购买 -->
+            <div class="video-hotspot" id="p7_spot_goods" style="top: 42%; left: 34%; width: 31%; height: 32%; border-color: #F59E0B;">
+              <div class="video-hotspot-label" style="background: #F59E0B;">货架上架 · CLTH-001 午后针织衫 ¥8.00</div>
+            </div>
+            <!-- 阶段 2: 订单与流水对账、HMAC 密码学验签 -->
+            <div class="video-hotspot" id="p7_video_hotspot" style="top: 35%; left: 3%; width: 94%; height: 48%; border-color: var(--brand); box-shadow: 0 0 24px rgba(56,189,248,0.7);">
+              <div class="video-hotspot-label" style="background: var(--brand);">Waffo-Pancake 联名对账 · HMAC-SHA256 签名校验 PASS</div>
+            </div>
+          </div>
           <div class="media-caption">
             <div>
               <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">REALTIME RUNTIME · 资产市场实机</div>
-              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">Waffo 沙箱收银与权益即时到账</div>
+              <div style="font-size:24px; font-weight:800; color:#F8FAFC; margin-top:4px;">Waffo 沙箱收银与权益即时到账</div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+            <div style="font-family:var(--font-mono); font-size:15px; color:#CBD5E1; text-align:right;">
               HMAC-SHA256 验签对账<br>21 件上架数字资产
             </div>
           </div>
@@ -631,16 +1176,20 @@
 
     <!-- 08: 实演四 · 咖啡馆到店履约 (26s - 联动视频 C) -->
     <section class="slide" id="slide-8">
+      <svg class="cue-beam-arrow" id="cue_p8_arrow" viewBox="0 0 1800 944" style="position:absolute; width:100%; height:100%;">
+        <path d="M 580,340 C 690,260 760,295 850,348" />
+        <path d="M 830,328 L 852,350 L 832,360" />
+      </svg>
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">实机视频</span> 08 / 线下真实履约 (26s)</div>
           <h2 class="concl-hero">
-            微光咖啡馆四馆系统：<br>
-            <span class="hl">走向线下真实到店</span>
+            <span class="cue-box" id="cue_p8_1">微光咖啡馆四馆系统：<svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span><br>
+            <span class="cue-circle" id="cue_p8_3"><span class="hl">走向线下真实到店</span><svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span>
           </h2>
           <div class="concl-sub">
             分身完成前置核验，把真诚的交流交还给真人。<br>
-            <strong>防爽约保证金机制，为实体咖啡馆带来高确定性客流。</strong>
+            <strong><span class="cue-underline" id="cue_p8_2">防爽约保证金机制<svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span>，为实体咖啡馆带来高确定性客流。</strong>
           </div>
         </div>
         <div class="speech-card">
@@ -651,14 +1200,25 @@
         </div>
       </div>
       <div class="col-evidence">
-        <div class="media-box">
+        <div class="media-box target-locked" id="p8_target_evidence">
           <video id="vid_p8" src="./assets/videos/clip-c-venue.mp4" muted loop playsinline></video>
+          <!-- 视频内部时空高亮圈出图层：场馆与到店预约双阶段锁定 -->
+          <div class="video-hotspot-layer">
+            <!-- 阶段 1: 实体场馆列表 (微光咖啡快闪/知更读书沙龙) -->
+            <div class="video-hotspot" id="p8_spot_venue" style="top: 36%; left: 2%; width: 42%; height: 50%; border-color: var(--brand);">
+              <div class="video-hotspot-label" style="background: var(--brand);">合作实体场馆 · 微光咖啡快闪 / 知更读书沙龙</div>
+            </div>
+            <!-- 阶段 2: 线下社交事件与防爽约保证金到店返还 -->
+            <div class="video-hotspot" id="p8_video_hotspot" style="top: 48%; left: 50%; width: 48%; height: 48%; border-color: var(--accent-green); box-shadow: 0 0 24px rgba(52,211,153,0.7);">
+              <div class="video-hotspot-label" style="background: var(--accent-green);">到店签到核销 · 防爽约保证金全额原路退还</div>
+            </div>
+          </div>
           <div class="media-caption">
             <div>
               <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand);">REALTIME RUNTIME · 咖啡馆内景</div>
-              <div style="font-size:20px; font-weight:700; color:#F8FAFC; margin-top:4px;">标准化 VenueInteractionSystem 四馆端口</div>
+              <div style="font-size:24px; font-weight:800; color:#F8FAFC; margin-top:4px;">标准化 VenueInteractionSystem 四馆端口</div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted); text-align:right;">
+            <div style="font-family:var(--font-mono); font-size:15px; color:#CBD5E1; text-align:right;">
               A/B/C 分区座位平面图<br>防爽约押金原路全额退还
             </div>
           </div>
@@ -668,16 +1228,22 @@
 
     <!-- 09: 诚实代价与可证伪单测 (30s) -->
     <section class="slide" id="slide-9">
+      <svg class="cue-beam-arrow" id="cue_p9_arrow" viewBox="0 0 1800 944" style="position:absolute; width:100%; height:100%;">
+        <path d="M 520,335 C 640,260 720,280 840,320" />
+        <path d="M 820,305 L 845,322 L 825,335" />
+      </svg>
+      <!-- 原生手绘注记图层：P9 动态跨栏箭头由左栏结论射向右栏单测与耗时 -->
+      
       <div class="col-narrative">
         <div>
           <div class="step-num"><span class="speaker-tag">云扬语音</span> 09 / 诚实代价与单测 (30s)</div>
           <h2 class="concl-hero">
-            宁要证据，不要花哨：<br>
-            <span class="hl">135 单测全绿通过</span>
+            <span class="cue-underline" id="cue_p9_1">宁要证据，不要花哨：<svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span><br>
+            <span class="cue-box" id="cue_p9_2"><span class="hl">135 单测全绿通过</span><svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span>
           </h2>
           <div class="concl-sub">
             画像文字丰富度下降 15%，换来 100% 端侧隐私与零 Token。<br>
-            <strong>立下可证伪条款：线上转化到店率 &lt; 5%，我们认错认罚！</strong>
+            <strong><span class="cue-circle" id="cue_p9_4">立下可证伪条款<svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span>：线上转化到店率 &lt; 5%，我们认错认罚！</strong>
           </div>
         </div>
         <div class="speech-card">
@@ -691,11 +1257,11 @@
         <div style="display:flex; flex-direction:column; gap:18px; height:100%; justify-content:center;">
           <div style="background:#050811; border:1px solid var(--border); border-radius:var(--radius); padding:24px 30px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="font-family:var(--font-mono); font-size:48px; font-weight:800; color:var(--accent-green);">135 / 135 PASS</div>
+              <div style="font-family:var(--font-mono); font-size:48px; font-weight:800; color:var(--accent-green);"><span class="stat-digit" id="p9_stat_tests" data-target="135">135</span> / 135 PASS</div>
               <div style="font-size:14.5px; color:var(--text-muted); margin-top:4px;">18 个测试文件全部通过 (Node 22 node:test / SQLite 事务)</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-family:var(--font-mono); font-size:48px; font-weight:800; color:var(--brand);">478 ms</div>
+              <div style="font-family:var(--font-mono); font-size:48px; font-weight:800; color:var(--brand);"><span class="stat-digit" id="p9_stat_ms" data-target="478" data-suffix=" ms">478 ms</span></div>
               <div style="font-size:14.5px; color:var(--text-muted); margin-top:4px;">核心链路零云端大模型往返</div>
             </div>
           </div>
@@ -714,11 +1280,11 @@
         <div>
           <div class="step-num"><span class="speaker-tag">云扬语音</span> 10 / 愿景与收尾 (24s)</div>
           <h2 class="concl-hero">
-            不在场，却从不缺席：<br>
-            <span class="hl">把共鸣留给真人</span>
+            <span class="cue-underline" id="cue_p10_1">不在场，却从不缺席：<svg class="cue-underline-svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M 2,10 C 25,6 60,12 98,7 M 10,16 C 35,13 70,17 92,14" /></svg></span><br>
+            <span class="cue-box" id="cue_p10_2"><span class="hl">把共鸣留给真人</span><svg class="cue-box-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 4,14 L 94,10 C 97,10 98,14 97,22 L 95,84 C 94,92 88,96 80,95 L 6,97 C 3,97 2,90 3,82 L 4,6" /></svg></span>
           </h2>
           <div class="concl-sub">
-            三人工程闭环：Daisy 访谈架构、俞航星城底座、张西图谱验签。<br>
+            <span class="cue-circle" id="cue_p10_3">三人工程闭环<svg class="cue-circle-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 12,50 C 10,18 35,8 65,8 C 88,8 96,25 94,55 C 92,82 72,94 40,92 C 16,90 6,70 12,48 C 18,22 45,12 80,18" /></svg></span>：Daisy 访谈架构、俞航星城底座、张西图谱验签。<br>
             <strong>把虚伪的寒暄交给沙箱，把真挚的共鸣留给真人！</strong>
           </div>
         </div>
@@ -801,6 +1367,66 @@
     { page: 10, start: 256.10, dur: 24.31, audio: "./assets/audio-ai-pitch/p10_summary.mp3" }
   ];
 
+  // 台词级高频时间戳调度队列 (高精度精确匹配云扬 Edge-TTS 口播发音起止)
+  const speechCueTimeline = [
+    // P1 (27s): 困境与直觉
+    { page: 1, offset: 9.3,  targetId: "cue_p1_1" },  // “现代人极度匮乏社交筛选”
+    { page: 1, offset: 18.3, targetId: "cue_p1_3" },  // “一遍遍人工破冰试错”
+    { page: 1, offset: 24.5, targetId: "cue_p1_2" },  // “能否做一个AI分身替我去社交？”
+
+    // P2 (36s): 残酷崩坏实测
+    { page: 2, offset: 15.2, targetId: "cue_p2_3" },  // “89.5%的消息都在复读”
+    { page: 2, offset: 15.6, targetId: "cue_p2_arrow", beamTarget: "p2_target_evidence" }, // 激光箭射向右侧复读证据
+    { page: 2, offset: 31.2, targetId: "cue_p2_2" },  // “让AI代替人聊天是个伪需求”
+    { page: 2, offset: 31.5, targetId: "cue_p2_2_x" },// 凌厉杠线划掉“让AI代聊”
+    { page: 2, offset: 34.0, targetId: "cue_p2_1" },  // “可信度远比拟人度重要！”
+
+    // P3 (33s): 推倒重构三大原则
+    { page: 3, offset: 1.8,  targetId: "cue_p3_1" },  // “彻底推翻了自由闲聊栈”
+    { page: 3, offset: 7.0,  targetId: "cue_p3_3" },  // “行为替代闲聊”
+    { page: 3, offset: 8.6,  targetId: "cue_p3_2" },  // “确立了三条坚决的架构原则”
+    { page: 3, offset: 30.2, targetId: "cue_p3_4" },  // “核心链路零云端Token”
+
+    // P4 (26s): 像素星城物理沙盒
+    { page: 4, offset: 2.0,  targetId: "cue_p4_arrow", beamTarget: "p4_target_evidence", videoHotspot: "p4_spot_speed" }, // “请看实操演示第一拍：三十六乘二十六网格” -> 圈出顶部状态
+    { page: 4, offset: 10.5, videoHotspot: "p4_video_hotspot" }, // “小人穿行于街道，前往微光咖啡馆” -> 圈出中心小人寻路
+    { page: 4, offset: 12.2, targetId: "cue_p4_1" },  // “确定性的广度优先搜索寻路指令”
+    { page: 4, offset: 16.5, videoHotspot: "p4_spot_cmd" }, // “空间轨迹毫秒级落库事务” -> 圈出右下指令台
+    { page: 4, offset: 18.7, targetId: "cue_p4_2" },  // “空间轨迹毫秒级落库事务”
+
+    // P5 (25s): 端侧六关系图谱与证据链
+    { page: 5, offset: 1.9,  targetId: "cue_p5_arrow", beamTarget: "p5_target_evidence" }, // “请看实操演示第二拍：端侧六关系知识图谱”
+    { page: 5, offset: 18.5, targetId: "cue_p5_1" },  // “系统直接输出脱敏原文证据”
+    { page: 5, offset: 23.5, targetId: "cue_p5_2" },  // “让每一次推荐都有据可查，绝不迎合胡编”
+
+    // P6 (27s): 隐私硬护栏
+    { page: 6, offset: 7.2,  targetId: "cue_p6_1" },  // “五类敏感词硬核前置拦截”
+    { page: 6, offset: 18.2, targetId: "cue_p6_2" },  // “敏感原词绝不出机”
+    { page: 6, offset: 23.8, targetId: "cue_p6_3" },  // “零数据上云，断网也能稳固运行”
+
+    // P7 (26s): 真实资产与收银沙箱
+    { page: 7, offset: 1.9,  targetId: "cue_p7_1", videoHotspot: "p7_spot_goods" },  // “请看实操演示第三拍：二十一件数字资产货架” -> 圈出商品卡片
+    { page: 7, offset: 16.4, targetId: "cue_p7_arrow", beamTarget: "p7_target_evidence", videoHotspot: "p7_video_hotspot" }, // “模拟出真实的购买与权益到账流程” -> 圈出流水表与签名
+    { page: 7, offset: 20.5, targetId: "cue_p7_2" },  // “所有订单流水均通过HMAC密码学验签落账”
+
+    // P8 (26s): 线下真实咖啡馆履约
+    { page: 8, offset: 2.1,  targetId: "cue_p8_1", videoHotspot: "p8_spot_venue" },  // “请看实操演示第四拍：微光咖啡馆四馆系统” -> 圈出左侧场馆列表
+    { page: 8, offset: 9.2,  targetId: "cue_p8_3" },  // “真正的交流交还给真人”
+    { page: 8, offset: 12.5, targetId: "cue_p8_arrow", beamTarget: "p8_target_evidence", videoHotspot: "p8_video_hotspot" }, // “系统引导双方在线下真实咖啡馆预约” -> 圈出右侧到店与保证金
+    { page: 8, offset: 15.4, targetId: "cue_p8_2" },  // “通过小额防爽约保证金机制”
+
+    // P9 (30s): 诚实代价与可证伪单测
+    { page: 9, offset: 4.4,  targetId: "cue_p9_2" },  // “一百三十五项自动化单测”
+    { page: 9, offset: 6.7,  targetId: "cue_p9_arrow", beamTarget: "p9_target_evidence" }, // “四百七十八毫秒内全部绿灯通过”
+    { page: 9, offset: 12.8, targetId: "cue_p9_1" },  // “我们必须诚实承认代价”
+    { page: 9, offset: 23.5, targetId: "cue_p9_4" },  // “立下可证伪条款：线上转化到店率低于5%”
+
+    // P10 (24s): 愿景与收尾
+    { page: 10, offset: 2.5,  targetId: "cue_p10_1" }, // “推倒重构为确定性物理沙盒与本地证据链”
+    { page: 10, offset: 14.8, targetId: "cue_p10_3" }, // “一张真正为深度工作者解负的社交代理网络”
+    { page: 10, offset: 20.5, targetId: "cue_p10_2" }  // “把真挚的共鸣留给真人”
+  ];
+
   let currentPage = 1;
   let isPlaying = false;
   let globalTime = 0;
@@ -821,6 +1447,9 @@
   }
 
   function setPage(pageNum) {
+    triggerAnamorphicFlare();
+    playCinematicTransitionSound();
+    updateCineSubtitle(pageNum);
     currentPage = pageNum;
     slides.forEach((s, idx) => {
       s.classList.toggle('active', idx + 1 === pageNum);
@@ -846,6 +1475,86 @@
         activeVid.play().catch(()=>{});
       }
     }
+
+    // 触发当前页的数字 CountUp 动效
+    triggerCountUp(pageNum);
+
+    // 重置并调度当前页的手绘注记动效
+    resetAndScheduleAnnotations(pageNum, 0);
+  }
+
+  // 重置指定页面的所有注记状态
+  function resetAndScheduleAnnotations(pageNum, currentOffset = 0) {
+    const activeSlide = document.getElementById(`slide-${pageNum}`);
+    if (!activeSlide) return;
+
+    // 清理所有已激活标记
+    const activeMarks = activeSlide.querySelectorAll('.active');
+    activeMarks.forEach(m => m.classList.remove('active'));
+
+    // 如果包含目标联动激光
+    const arrows = activeSlide.querySelectorAll('.cue-beam-arrow');
+    arrows.forEach(a => a.classList.remove('active'));
+    const lockedTargets = activeSlide.querySelectorAll('.target-locked');
+    lockedTargets.forEach(t => t.classList.remove('active'));
+    const videoHotspots = activeSlide.querySelectorAll('.video-hotspot');
+    videoHotspots.forEach(vh => vh.classList.remove('active'));
+
+    // 评估当前 offset 下应该预设激活哪些（比如拖动进度条跳跃时）
+    speechCueTimeline.filter(c => c.page === pageNum).forEach(c => {
+      if (currentOffset >= c.offset) {
+        triggerCueItem(c);
+      }
+    });
+  }
+
+  function triggerCueItem(c) {
+    if (c.targetId) {
+      const el = document.getElementById(c.targetId);
+      if (el && !el.classList.contains('active')) {
+        el.classList.add('active');
+      }
+    }
+    // 如果包含目标联动激光
+    if (c.beamTarget) {
+      const tEl = document.getElementById(c.beamTarget);
+      if (tEl && !tEl.classList.contains('active')) tEl.classList.add('active');
+    }
+    // 如果包含视频内部时空高亮圈出
+    if (c.videoHotspot) {
+      const vhEl = document.getElementById(c.videoHotspot);
+      if (vhEl && !vhEl.classList.contains('active')) vhEl.classList.add('active');
+    }
+  }
+
+  // CountUp 真实跳动物理补间引擎
+  function animateValue(obj, start, end, duration, decimals = 0, suffix = '') {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const val = (start + (end - start) * ease);
+      obj.innerHTML = (decimals > 0 ? val.toFixed(decimals) : Math.floor(val).toLocaleString()) + suffix;
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  function triggerCountUp(pageNum) {
+    if (pageNum === 2) {
+      const rEl = document.getElementById('p2_stat_rounds');
+      if (rEl) animateValue(rEl, 0, 1473, 1200, 0);
+      const rateEl = document.getElementById('p2_stat_rate');
+      if (rateEl) animateValue(rateEl, 0, 89.5, 1400, 1, '%');
+    } else if (pageNum === 9) {
+      const tEl = document.getElementById('p9_stat_tests');
+      if (tEl) animateValue(tEl, 0, 135, 1000, 0);
+      const mEl = document.getElementById('p9_stat_ms');
+      if (mEl) animateValue(mEl, 0, 478, 1200, 0, ' ms');
+    }
   }
 
   function playCue(index, offsetWithinCue = 0) {
@@ -858,7 +1567,22 @@
 
     audioEl.src = cue.audio;
     audioEl.currentTime = offsetWithinCue;
-    audioEl.play().catch(e => console.log('Audio autoplay prevented:', e));
+    if (offsetWithinCue > 0) {
+      resetAndScheduleAnnotations(cue.page, offsetWithinCue);
+    }
+    
+    // 初始化 Web Audio 真实频谱上下文（非阻塞）
+    initWebAudioAnalyzer();
+
+    // 如果 audioCtx 处于挂起态，立即唤醒
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(()=>{});
+    }
+
+    const playPromise = audioEl.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(e => console.log('Audio autoplay prevented or waiting user interaction:', e));
+    }
 
     if (cue.videoId) {
       const vid = document.getElementById(cue.videoId);
@@ -877,6 +1601,25 @@
     }
   });
 
+  // 原生音频高频时间轴监听与检查调度 (原生 audio.timeupdate + requestAnimationFrame 双引擎高频驱动)
+  function checkSpeechCues() {
+    if (!isPlaying) return;
+    const currentAudioTime = audioEl.currentTime || 0;
+    
+    // 检索当前页上符合时间戳触发条件的条目
+    speechCueTimeline.filter(c => c.page === currentPage).forEach(c => {
+      if (currentAudioTime >= c.offset) {
+        triggerCueItem(c);
+      }
+    });
+  }
+
+  // 绑定 audio 元素的原生高精度 timeupdate 事件，杜绝任何定时器时钟漂移
+  audioEl.addEventListener('timeupdate', () => {
+    if (!isPlaying) return;
+    checkSpeechCues();
+  });
+
   function tick() {
     if (!isPlaying) return;
     globalTime += 0.25;
@@ -886,6 +1629,8 @@
     }
     timerDisplay.innerText = `${formatTime(globalTime)} / ${formatTime(TOTAL_DURATION)}`;
     progressFill.style.width = `${(globalTime / TOTAL_DURATION) * 100}%`;
+
+    checkSpeechCues();
   }
 
   function togglePlay() {
@@ -900,8 +1645,14 @@
     isPlaying = true;
     playBtn.innerText = "暂停演播";
     recDot.classList.add('playing');
+    const tCont = document.getElementById('timerContainer');
+    if (tCont) tCont.classList.add('playing');
     
-    // 找出当前 globalTime 对应的 cue
+    // 确保在用户交互上下文内唤醒 Web Audio 管道，防止音频被挂起静音
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(()=>{});
+    }
+
     let currentCueIdx = cuePoints.findIndex(c => globalTime >= c.start && globalTime < (c.start + c.dur));
     if (currentCueIdx === -1) currentCueIdx = 0;
 
@@ -917,6 +1668,8 @@
     isPlaying = false;
     playBtn.innerText = "继续演播";
     recDot.classList.remove('playing');
+    const tCont = document.getElementById('timerContainer');
+    if (tCont) tCont.classList.remove('playing');
     audioEl.pause();
     ['vid_p4', 'vid_p7', 'vid_p8'].forEach(vidId => {
       const v = document.getElementById(vidId);
@@ -951,6 +1704,234 @@
     } else {
       audioEl.src = cue.audio;
     }
+  }
+
+  // ========================================================
+  // IMPRESS ENGINE 1: 神经网络粒子网格动态背景 (HTML5 Canvas 60fps)
+  // ========================================================
+  (function initNeuralCanvas() {
+    const canvas = document.getElementById('neuralCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = 1920;
+    let height = canvas.height = 1080;
+
+    const PARTICLE_COUNT = 45;
+    const particles = [];
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 2 + 1,
+        color: Math.random() > 0.3 ? 'rgba(56, 189, 248, 0.4)' : 'rgba(129, 140, 248, 0.3)'
+      });
+    }
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      // 绘制粒子间互联连线
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        for (let j = i + 1; j < PARTICLE_COUNT; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 160) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            const alpha = (1 - dist / 160) * 0.18;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 绘制粒子实体
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = '#38BDF8';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      requestAnimationFrame(renderParticles);
+    }
+    renderParticles();
+  })();
+
+  // ========================================================
+  // IMPRESS ENGINE 2: 真实 Web Audio API 频域响应分析器 (Safe Fallback)
+  // ========================================================
+  let audioCtx = null;
+  let analyser = null;
+  let sourceNode = null;
+  let isAudioCtxInited = false;
+
+  function initWebAudioAnalyzer() {
+    if (isAudioCtxInited) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      audioCtx = new AudioContextClass();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      
+      // 创建媒体源并接入分析节点与扬声器目标
+      sourceNode = audioCtx.createMediaElementSource(audioEl);
+      sourceNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      isAudioCtxInited = true;
+
+      // 尝试在初次创建后 resume
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(()=>{});
+      }
+
+      const spectrumBars = document.querySelectorAll('.spectrum-bar');
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+      function renderSpectrum() {
+        if (isPlaying && analyser) {
+          analyser.getByteFrequencyData(dataArray);
+          for (let i = 0; i < spectrumBars.length; i++) {
+            const val = dataArray[i * 2 + 1] || 0;
+            const height = Math.max(3, Math.min(18, (val / 255) * 18));
+            spectrumBars[i].style.height = `${height}px`;
+            if (val > 100) {
+              spectrumBars[i].style.background = '#38BDF8';
+            } else {
+              spectrumBars[i].style.background = '#0284C7';
+            }
+          }
+        }
+        requestAnimationFrame(renderSpectrum);
+      }
+      renderSpectrum();
+    } catch(e) {
+      console.log('Web Audio setup notice (native audio fallback preserved):', e);
+    }
+  }
+
+  
+  // ========================================================
+  // CINEMATIC AUDIO & VISUAL FX SYNTHESIZER
+  // ========================================================
+  let cineSynthAudioCtx = null;
+  function playCinematicTransitionSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!cineSynthAudioCtx) cineSynthAudioCtx = new AC();
+      if (cineSynthAudioCtx.state === 'suspended') cineSynthAudioCtx.resume();
+      
+      const osc = cineSynthAudioCtx.createOscillator();
+      const gain = cineSynthAudioCtx.createGain();
+      const filter = cineSynthAudioCtx.createBiquadFilter();
+
+      // 深沉电影 Whoosh + Sub Drone 扫频 (80Hz -> 30Hz)
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(120, cineSynthAudioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(32, cineSynthAudioCtx.currentTime + 0.6);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(240, cineSynthAudioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.25, cineSynthAudioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, cineSynthAudioCtx.currentTime + 0.6);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(cineSynthAudioCtx.destination);
+
+      osc.start();
+      osc.stop(cineSynthAudioCtx.currentTime + 0.6);
+    } catch(e) {}
+  }
+
+  // 镜头横向变形蓝光触发
+  function triggerAnamorphicFlare() {
+    const flare = document.getElementById('anamorphicStreak');
+    if (!flare) return;
+    flare.classList.remove('flare-pulse');
+    void flare.offsetWidth; // force reflow
+    flare.classList.add('flare-pulse');
+    setTimeout(() => flare.classList.remove('flare-pulse'), 900);
+  }
+
+  // 中英双语字幕台词词典 (10 幕精准提炼)
+  const cineSubtitles = [
+    {
+      zh: "“现代人极度匮乏社交筛选心力，能否做一个 AI 分身替我去社交？”",
+      en: "CAN AN AUTONOMOUS AGENT NETWORK FOR ME WHILE I REMAIN OFFLINE?"
+    },
+    {
+      zh: "“1,473场对话实测崩坏：89.5%在复读‘改天喝咖啡’，自由闲聊是彻底的伪需求。”",
+      en: "1,473 TRIAL RUNS COLLAPSED: 89.5% SLOP REPETITION. UNCONSTRAINED CHAT IS A PSEUDO-NEED."
+    },
+    {
+      zh: "“推翻闲聊三大原则：物理沙盒替代胡说，原文证据替代玄学，全端侧零Token。”",
+      en: "THREE PIVOT PRINCIPLES: DETERMINISTIC SANDBOX, EXTRACTED FACT EVIDENCE, 100% LOCAL SQLITE."
+    },
+    {
+      zh: "“实演一：36×26 像素星城，小人根据外部调度台指令自主避障寻路入馆。”",
+      en: "DEMO 1: 36x26 PIXEL CITY WITH BFS PATHFINDING & TRANSACTIONAL LOG AUDITING."
+    },
+    {
+      zh: "“实演二：六关系图谱匹配，提取共同读物与笔记出处，生成脱敏破冰简报。”",
+      en: "DEMO 2: EDGE GRAPH MATCHING REVEALS MUTUAL BOOK ANNOTATIONS & CONFIDENCE SCORES."
+    },
+    {
+      zh: "“实演三：五类敏感词毫秒级前置拦截，数据不出机，绝对主权防幻觉泄露。”",
+      en: "DEMO 3: FIVE SENSITIVE CATEGORIES HARD-BLOCKED LOCALLY. ZERO DATA ESCAPES TO CLOUD."
+    },
+    {
+      zh: "“实演四：真实资产与数字沙箱，接入 Waffo 与 Pancake 密码学验签对账闭环。”",
+      en: "DEMO 4: REAL ASSETS & CASHIER SANDBOX WITH HMAC-SHA256 CRYPTOGRAPHIC RECEIPT AUDITING."
+    },
+    {
+      zh: "“实演五：线下微光咖啡馆预约，小额防爽约保证金到店全额返还，锁定真实客流。”",
+      en: "DEMO 5: IN-PERSON COFFEE MEETUP WITH ANTI-FLAKE DEPOSIT FULLY REFUNDED UPON CHECK-IN."
+    },
+    {
+      zh: "“工程严检：18核心文件135项自动化单测478ms全绿；到店率<5%我们认错认罚！”",
+      en: "135/135 UNIT TESTS PASS IN 478MS. FALSIFIABLE PLEDGE: <5% ARRIVAL RATE PROVES US WRONG."
+    },
+    {
+      zh: "“不在场，却从不缺席：分身完成前置客观核验，把真诚交流交还给真人。”",
+      en: "OFFLINE BUT NEVER ABSENT: AGENTS VERIFY FACTS SO HUMANS CAN TRULY CONNECT."
+    }
+  ];
+
+  function updateCineSubtitle(pageNum) {
+    const zhEl = document.getElementById('cineSubZh');
+    const enEl = document.getElementById('cineSubEn');
+    const item = cineSubtitles[pageNum - 1];
+    if (zhEl && enEl && item) {
+      zhEl.innerText = item.zh;
+      enEl.innerText = item.en;
+    }
+  }
+
+  // 电影宽银幕 (Scope) 切换监听
+  function toggleCinemaScope() {
+    document.body.classList.toggle('scope-active');
   }
 
   // 键盘快捷监听
