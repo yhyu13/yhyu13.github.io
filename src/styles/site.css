@@ -48,6 +48,23 @@
   }
 }
 
+.weekly-link {
+  margin: 12px 0 16px;
+}
+
+.weekly-link a {
+  display: inline-block;
+  padding: 8px 0;
+  color: #e7b8b9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.weekly-link a:focus-visible {
+  outline: 2px solid #e7b8b9;
+  outline-offset: 3px;
+}
+
 .identity-profile .profile-actions {
   display: flex;
   flex-wrap: wrap;
@@ -307,6 +324,15 @@ body:has(.article-page) {
 .article-body p,
 .article-body li {
   color: #c5b79e;
+}
+
+.article-body ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.article-body li + li {
+  margin-top: 10px;
 }
 
 .article-body a {

@@ -24,7 +24,7 @@ export type ShareEntry = {
   /** Absolute image URL for og:image; empty falls back to the site card. */
   image?: string;
   /** Grouping used in the index and in error messages. */
-  kind: "deck" | "course" | "work" | "note" | "volume" | "index";
+  kind: "deck" | "course" | "work" | "note" | "volume" | "index" | "weekly";
 };
 
 export const SITE = "https://yhyu13.github.io";
@@ -93,6 +93,13 @@ export const SHARE_ENTRIES: ShareEntry[] = [
     description: `一处索引：${DECKS.length} 个 deck、${COURSES.length} 门课、${CRAFT_WORKS.length} 个作品、${ARCHIVE_POSTS.length} 篇长文，可搜索。`,
     image: `${SITE}/og/index.jpg`,
     kind: "index",
+  },
+  {
+    path: "/weekly",
+    title: "周报",
+    description: "这周能替你核对的三件事：渲染调试、游戏引擎工具链、Agent 接真实工具，附可点开的公开证据。",
+    image: `${SITE}/og/volume-identity.jpg`,
+    kind: "weekly",
   },
   ...manualEntries,
   ...deckEntries,

@@ -149,3 +149,17 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     await expect(page.getByRole("button", { name: "复制给 Agent" })).toBeFocused();
   });
 }
+
+test("weekly link opens the weekly note without horizontal overflow", async ({ page }) => {
+  await page.goto("/identity");
+  const link = page.getByRole("link", { name: "本周周报" });
+  await expect(link).toHaveAttribute("href", "/weekly");
+  await link.click();
+  await expect(page).toHaveURL(/\/weekly$/);
+  await expect(page.locator(".article-kicker")).toContainText("Weekly note");
+  await expect(page.locator(".article-page h1")).toBeVisible();
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+  }
+});

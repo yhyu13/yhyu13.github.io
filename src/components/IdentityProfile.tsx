@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { PROFILE } from "../data/profile";
 
 // Deliberately restricted Markdown. React escapes everything else, including
@@ -102,6 +103,9 @@ export function IdentityProfile() {
           <figcaption>微信公众号</figcaption>
         </figure>
       </div>
+      <p className="weekly-link">
+        <Link to="/weekly">本周周报</Link>
+      </p>
       <div className="profile-actions" aria-label="公开介绍分享">
         <a className="pill" href={PROFILE.pdf} download="hang-yu.pdf">下载 PDF</a>
         <a className="pill" href={PROFILE.onePagePdf} download="hang-yu-one-page.pdf">下载一页版 PDF</a>
