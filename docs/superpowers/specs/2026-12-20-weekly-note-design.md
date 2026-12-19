@@ -1,0 +1,9 @@
+# Weekly note at /weekly (Refs #55)
+
+The Monday distillation cron writes `src/pages/WeeklyPage.tsx` in a worktree. Its last three successful runs landed in a stale feature branch 150 commits behind `origin/master`, where the page and the `/weekly` route were never committed; the live site has no `/weekly` route (404) and `master` has no weekly page. Publish the weekly note on master and link it from Identity so each Monday's draft is written onto a mergeable base the owner can review and ship.
+
+The page is lazy-loaded at `/weekly` and reuses the existing `article-page` layout: a back link to `/identity`, a `Weekly note · YYYY-MM-DD` kicker, one title, a one-line meta and the article body. Only the latest weekly note is shown; a cron run overwrites the date, title and body. Identity adds one visible link `本周周报` to `/weekly`; photos, QR codes, profile downloads and contact details stay unchanged. Register `/weekly` in the `scripts/check-links.mjs` SPA route list and add a `/weekly` entry to `src/data/share.ts` so `gen-share-pages.mjs` writes `dist/weekly/index.html` with Open Graph and Twitter tags for WeChat and chat previews. Add the small `.weekly-link` and article list spacing rules to `src/styles/site.css`.
+
+Out of scope: the timeline/showcase page, photos, QR codes, profile PDF/Markdown, weekly cron configuration and multi-machine versioning, and other routes.
+
+Acceptance: `npm run build` exits 0; `CI=1 npx playwright test tests/identity-profile.spec.ts` exits 0 including a new test that the Identity `本周周报` link opens `/weekly` and shows the weekly heading; `/weekly` at 1280x720 and 390x844 has document scrollWidth <= viewport width; after build `dist/weekly/index.html` exists and carries `og:title`. Roll back by reverting the implementation squash commit through a PR.
