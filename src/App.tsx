@@ -18,6 +18,10 @@ const ArticlePage = lazy(() =>
   import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })),
 );
 
+const WeeklyPage = lazy(() =>
+  import("./pages/WeeklyPage").then((m) => ({ default: m.WeeklyPage })),
+);
+
 // One screen listing every deck, course, work and note.
 const BrowsePage = lazy(() =>
   import("./pages/BrowsePage").then((m) => ({ default: m.BrowsePage })),
@@ -32,6 +36,14 @@ export default function App() {
         element={
           <Suspense fallback={null}>
             <BrowsePage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/weekly"
+        element={
+          <Suspense fallback={null}>
+            <WeeklyPage />
           </Suspense>
         }
       />
