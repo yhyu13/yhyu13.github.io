@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>严格前向滚动回测与失败写回是阻断 AI 材料生成与合成配方幻觉的必要门禁 · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Conclusion 推论</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>严格前向滚动回测与失败写回是阻断 AI 材料生成与合成配方幻觉的必要门禁</h1>
+  <p class="details-inline">来源：conclusion/walk-forward-backtesting-prevents-materials-hallucination.md</p>
+  <div class="meta-box"><div><strong>title</strong>：严格前向滚动回测与失败写回是阻断 AI 材料生成与合成配方幻觉的必要门禁</div><div><strong>confidence</strong>：[inferred]</div><div><strong>layer</strong>：conclusion</div><div><strong>category</strong>：conclusion</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：walk-forward-backtesting-prevents-materials-hallucination</div><div><strong>sources (3)</strong>：3 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#ai">严格前向滚动回测与失败写回是阻断 AI 材料生成与合成配方幻觉的必要门禁</a><ul>
+<li><a href="#_1">核心命题与定义</a></li>
+<li><a href="#_2">证据与溯源</a></li>
+<li><a href="#_3">铁人反方辩护与失效边界</a></li>
+<li><a href="#_4">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p><em>单一原子主张</em>：在无机功能材料干湿闭环研发中，唯有在湿法上炉前强制执行<em>零未来/零同族泄漏的前向滚动回测（Walk-Forward Backtesting）</em>并将湿法失败批次强制反向写回物理化学约束边界，才能实质性阻断生成式模型与文献大模型产生的“理论亚稳结构幻觉”与“不可制备合成配方幻觉”。</p>
+<p>在材料科学语境下，“材料幻觉”包含两层递进的工程陷阱：
+1. <em>结构级幻觉（Structural Hallucination）</em>：生成式模型拼凑出违背电荷中性、鲍林配位规则、空间群几何容忍度，或仅在绝对零度静态 DFT 计算中贴近热力学凸包（$E_{\text{hull}}$ 极小）却在常温常压或合成高温下发生动力学分解、相分离的“纸面晶体”。
+2. <em>配方级幻觉（Recipe Hallucination）</em>：基于公开论文训练的文献大模型在推荐新材料初始合成条件时，因学术界严重的<em>幸存者偏差（只发表成功配方，绝少披露几十次杂相、挥发、腐蚀坩埚的失败炉次）</em>，将相似化学式的升温曲线生搬硬套到新体系，输出看似格式专业、实则在特定温区必然析出竞争副相的错误工艺指令。</p>
+<p>本推论断言：随机划分训练/测试集的静态交叉验证（Random Split Cross-Validation）无法检出上述两类幻觉，必须引入按发现时间轴或全新化学亚族严格切分的前向盲测与离线配对消融回放门禁，并把失败炉次作为一等公民反向编译进排产过滤规则。</p>
+<h2 id="_2">证据与溯源</h2>
+<ol>
+<li><em>行业转换漏斗与 BP 显式痛点证据</em> <code>[documented]</code>：<code>raw/documents/[已脱敏原始凭证]</code>（第 5、7、8 页）直指行业“结构数量的军备竞赛”误区——GNoME 等 AI 工具将预测稳定结构推高至 <code>[金额已脱敏]</code>种、材料总数达 <code>[金额已脱敏]</code>种，第一性原理稳定结构约 <code>[金额已脱敏]</code>种，但人类实验已知稳定晶体仅约 <code>[金额已脱敏]</code>种，真正进入工业量产的新材料寥寥无几。BP 第 5 页明确拷问三大断裂：“它真实存在吗？它有什么用？它怎么被制备？”并在第 8 页双引擎架构中专门设立“物理现实筛选（过滤 AI 幻觉：考虑复杂度、化学合理性、结构合理性、冗余性等）”与“失败样本标注 → 模型更新迭代”闭环。</li>
+<li><em>访谈纪要中的文献模型局限与失败批次反馈证据</em> <code>[documented]</code>：<code>raw/documents/[已脱敏原始凭证]</code>（第 1、3 页）记录创始人A助理教授与工程负责人D的核心判断——“公开结构数据和成功文献不足以覆盖实际合成条件及失败经验”“文献模型主要用于给出新材料的初始合成条件；实验后的反馈则帮助调整配方、温度和其他工艺参数。公司强调不仅记录成功样本，也标注未成功合成、杂相和条件不适配等结果，以识别具体工艺窗口内的失败边界”。</li>
+<li><em>跨领域回测校准与配对消融门禁实证</em> <code>[documented]</code> / <code>[measured]</code>：
+   - 在 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code> 的 9 轮时间截断盲测中（<code>87.3%</code> 综合准确率），正是依靠“切断 $T+1$ 信息 → 暴露模型忽视硬件局部性与显存带宽的理想化幻觉 → 强制写回实体边界”，才使后续窗口预测从纸面数学优美性回归工业管线可落地性；
+   - 在 <code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code> 的 <code>trace-to-replay-ablation-gate</code> 实证中，将 <code>20+</code> 条历史真实违规样本固化为“必须持续拦截的对抗负向回归集（Must-Still-Reject Adversarial Fixtures）”，配合 <code>70%</code> 开发集与 <code>30%</code> 隔离留出集的 <code>WITHOUT</code> vs <code>WITH</code> 双跑 HMAC 校验，成功封杀了“为了拟合少量新样本而把底层防错护栏改松”的过拟合退化。将此机制迁移至 <code>Project M Agent</code> 配方排序器时，须严格界定湿法物理边界：任何新版合成条件推荐策略，必须在经 $k \ge 2$ 次独立复现确认的“必出杂相硬禁区”及物理安全违例负向集上保持 <code>100%</code> 回溯拦截率、且不与历史留出成功窗口矛盾，方可获准进入湿法排产队列（同时诚实标明离线回放仅证明<strong>回溯安全性与历史非矛盾性</strong>，未执行新温区的前瞻物理产率仍须经实炉影子/实控批次检验）。</li>
+</ol>
+<h2 id="_3">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>铁人反方辩护（Steel-man Argument）</em>：挑战本结论的最强科学论据是<em>全新物相探索中的分布外跃迁本质（Out-of-Distribution Nature of De Novo Materials Discovery）</em>。在凝聚态物理与探索性固相合成中（尤其是创始人A团队擅长的磁性拓扑半金属、Kagome 晶格或新型层状碲化物探索），突破性的新单晶往往诞生于从未被前人涉足的多元相图角落或非平衡态急冷/特殊助熔剂动力学路径。若过度严苛地要求新配方或新候选结构必须先通过基于“历史已知晶体家族”构建的前向回测与负向禁区门禁，极其容易造成<em>过度保守假阴性（False Negatives）</em>——把真正具有颠覆性、恰好位于传统经验禁区边缘的亚稳态新物相直接扼杀在摇篮里。</li>
+<li><em>回应与探索-利用（Exploration-Exploitation）分级门禁设计</em>：这一反方论据在物理学上完全成立，因此前向回测门禁必须区分 BP 第 11 页界定的两类不同性质管线，不可一刀切：</li>
+<li><em>针对“1 到 10 高纯单晶优化与定制交付管线”（如 <code>7N级 Bi2Te3</code> 及目标科研客户定制单晶）</em>：核心诉求是高良率、低残余缺陷与确定性交期，必须执行<em>严格 Fail-Closed 回测与负向禁区硬拦截</em>，拒绝未经回放验证的激进配方变动；</li>
+<li><em>针对“0 到 1 新物相探索粉体管线”（如新型固态电解质或未知拓扑相初筛）</em>：硬代码底盘仅锁死<em>绝对物理与设备安全红线</em>（电荷配平、剧毒/易爆挥发分压上限、石英管/坩埚耐受温度上限），而将历史回测与负向相图匹配结果作为<em>置信度分层标签与不确定性采样权重（Uncertainty Bonus）</em>呈现给人类首席科学家，允许预留固定比例（如 <code>[已脱敏]</code> 炉台排程配额）专门用于高不确定性边界的主动探索试错。</li>
+<li><em>失效边界</em>：当某一全新多元化学体系在人类历史上完全属于零先验空白区（连相邻主族/副族同构相图与基础热力学参数均缺失）时，基于历史族系切片的前向回测无法提供有效先验，系统必须诚实降级为第一性原理高通量相图采样 + 网格化粉体高通量首轮盲探。</li>
+</ul>
+<h2 id="_4">面试与决策挂钩</h2>
+<ol>
+<li><em>应对联合创始人B助理教授与工程负责人D关于“AI 幻觉与评测基准”的深度追问</em>：当面试官问“你打算如何评测我们的 <code>Project M Agent</code> 在合成配方推荐和文献提取上的好坏”时，切忌回答“看 BLEU/ROUGE 或让 GPT-4 打分”，也不要只答“随机抽 [已脱敏] 文献做测试集”（随机切分会把同一化合物的不同论文分到训练与测试集，造成严重同族信息泄漏！）。应明确提出<em>双轴前向盲测基准</em>：① 时间轴截断（用 $\le 2023$ 年文献与内部炉次预测 $2024\text{--}2026$ 年新长出的单晶温区）；② 化学族系留出截断（Leave-One-Crystal-Family-Out，屏蔽整个目标硫族/碲化物亚族测试跨族迁移能力），并强制捆绑“历史失败杂相必拒负样本集”。</li>
+<li><em>将失败成本转化为估值叙事的工程抓手</em>：在同运营负责人F（代理 CEO &amp; COO）或创始人A助理教授交流时指出，一炉助熔剂法单晶生长动辄耗时数天至两周，若失败数据仅停留在实验员口头总结，那它就是纯粹的沉没研发费用；但一旦接入“失败归因写回 + 前向回测消融账本”，每一次测出每百炉幻觉配方拦截率的爬升曲线（就像 OpenLLMWiki 展示 9 个窗口准确率演进大屏一样），都能直接向下一轮产业投资人量化证明 Project M 数据飞轮的真实复利斜率。</li>
+</ol></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,249 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://project-m.local/schemas/v1.0.0-deliverable-contract.schema.json",
+  "title": "Project MInterviewWikiDeliverableContract",
+  "description": "Machine-verifiable deliverable and gate contract for Project M v1.0.0 release.",
+  "type": "object",
+  "required": [
+    "generated_at",
+    "summary",
+    "metrics",
+    "checks"
+  ],
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "full",
+        "wave-1"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total",
+        "pass",
+        "fail",
+        "skip"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 18
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "const": 0
+        },
+        "skip": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "wiki_card_count",
+        "report03_cjk_chars",
+        "total_cjk_chars"
+      ],
+      "properties": {
+        "wiki_card_count": {
+          "type": "integer",
+          "const": 20
+        },
+        "report03_cjk_chars": {
+          "type": "integer",
+          "minimum": 10000
+        },
+        "total_cjk_chars": {
+          "type": "integer",
+          "minimum": 25000
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 18,
+      "items": {
+        "$ref": "#/definitions/CheckEntry"
+      }
+    }
+  },
+  "definitions": {
+    "CheckEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "detail",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "skip"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 3
+        },
+        "evidence": {
+          "type": [
+            "object",
+            "string",
+            "array"
+          ]
+        }
+      }
+    },
+    "TextArtifactEvidence": {
+      "type": "object",
+      "required": [
+        "bytes",
+        "lines",
+        "utf8_valid",
+        "key_fields_ok"
+      ],
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "utf8_valid": {
+          "type": "boolean",
+          "const": true
+        },
+        "key_fields_ok": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "PlaywrightReport": {
+      "type": "object",
+      "required": [
+        "generated_at",
+        "console_errors",
+        "page_errors",
+        "external_requests",
+        "desktop_overflow_px",
+        "mobile_overflow_px",
+        "screenshots"
+      ],
+      "properties": {
+        "generated_at": {
+          "type": "string"
+        },
+        "console_errors": {
+          "type": "integer",
+          "const": 0
+        },
+        "page_errors": {
+          "type": "integer",
+          "const": 0
+        },
+        "external_requests": {
+          "type": "integer",
+          "const": 0
+        },
+        "desktop_overflow_px": {
+          "type": "number",
+          "maximum": 0
+        },
+        "mobile_overflow_px": {
+          "type": "number",
+          "maximum": 0
+        },
+        "screenshots": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "width",
+              "height",
+              "bytes"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 390
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 600
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 5000
+              }
+            }
+          }
+        }
+      }
+    },
+    "RequiredDeliverableFiles": {
+      "type": "array",
+      "default": [
+        "AGENTS.md",
+        "README.md",
+        "lanes.md",
+        "schema.md",
+        "schema.json",
+        "design.md",
+        "canonical-terms.json",
+        "package.json",
+        "bin/wiki-lint.mjs",
+        "bin/test-negative-lint.mjs",
+        "bin/verify-all.mjs",
+        "bin/verify-workbench-playwright.mjs",
+        "raw/[已脱敏]",
+        "raw/documents/[已脱敏原始凭证]",
+        "raw/documents/[已脱敏原始凭证]",
+        "raw/documents/[已脱敏原始凭证]",
+        "reports/01-founders-knowledge-tree.md",
+        "reports/02-business-4p-and-metrics.md",
+        "reports/03-openllmwiki-expert-corpus-and-distillation.md",
+        "reports/04-ue4-rsi-interview-playbook.md",
+        "skills/project-m-interview-strategist/SKILL.md",
+        "skills/project-m-interview-strategist/references/expert-glossary-and-decisions.md",
+        "skills/project-m-interview-strategist/references/blind-eval-cases.md",
+        "deliverables/v1.0.0/PROMPT_PRO_BRIEF.md",
+        "deliverables/v1.0.0/workbench.html",
+        "deliverables/v1.0.0/HANDOFF.md",
+        "deliverables/v1.0.0/PRODUCT_MANUAL.md",
+        "deliverables/v1.0.0/TECHNICAL_MANUAL.md",
+        "deliverables/v1.0.0/COUNCIL_REVIEW.md",
+        "deliverables/v1.0.0/verification-report.json",
+        "deliverables/v1.0.0/playwright-report.json",
+        "deliverables/v1.0.0/assets/diagrams-manifest.json"
+      ]
+    }
+  }
+}

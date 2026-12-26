@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project M v1.0.0 · Review Desk</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><strong>Project M Review Desk</strong> <span class="details-inline">· v1.0.0</span></div>
+    <div><span class="badge warn">本地审查版 · 未挂主页导航</span><span class="badge">noindex</span><span class="badge">生成于 2026-12-26 08:00</span></div>
+  </div>
+</div>
+<main class="wrap">
+  <h1>Project M v1.0.0 · 审查页集合</h1>
+  <p style="color:var(--muted);margin-top:0">单文件交互工作台 + 手册、5 份专题报告与 20 张知识卡的 HTML 阅读版。原始 PDF/DOCX 未复制进站点目录；工作台中的证据链接指向随附的镜像源文件。</p>
+
+  <section class="hero">
+    <div>
+      <span class="badge">Interactive · 离线单文件</span>
+      <h2 style="border:none;margin-top:10px;padding-top:0">四层 OpenLLMWiki 交互工作台</h2>
+      <p>原文件逐字节复制（SHA-256 一致），含 6 个交互标签、证据溯源抽屉、图表与响应式布局。点击按钮在独立页面中打开体验最佳。</p>
+      <a class="btn" href="deliverables/v1.0.0/workbench.html">打开交互工作台 →</a>
+      <a class="btn secondary" href="deliverables/v1.0.0/verification-report.json">verification-report.json</a>
+      <a class="btn secondary" href="deliverables/v1.0.0/playwright-report.json">playwright-report.json</a>
+      <p class="details-inline" style="margin-top:12px">文件大小：283,175 B · SHA-256 前 12 位 3d3ed06c3350</p>
+    </div>
+    <a href="deliverables/v1.0.0/workbench.html"><img src="deliverables/v1.0.0/assets/screenshots/workbench-overview-desktop.png" alt="Project M workbench desktop preview"></a>
+  </section>
+
+  <h2>架构与流程图（SVG 原图）</h2>
+  <div class="grid">
+    <a class="card" href="deliverables/v1.0.0/assets/fig1-spec-dependency-dag.svg"><img src="deliverables/v1.0.0/assets/fig1-spec-dependency-dag.svg" alt="Fig 1 dependency DAG"><h3>Fig 1 · 规范依赖 DAG</h3></a>
+    <a class="card" href="deliverables/v1.0.0/assets/fig2-session-parallel-plan.svg"><img src="deliverables/v1.0.0/assets/fig2-session-parallel-plan.svg" alt="Fig 2 session parallel plan"><h3>Fig 2 · 会话并行计划</h3></a>
+    <a class="card" href="deliverables/v1.0.0/assets/fig3-data-verification-flow.svg"><img src="deliverables/v1.0.0/assets/fig3-data-verification-flow.svg" alt="Fig 3 data verification flow"><h3>Fig 3 · 数据与校验流</h3></a>
+    <a class="card" href="deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.svg"><img src="deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.svg" alt="Fig 4 founder knowledge tree"><h3>Fig 4 · 创始人知识树</h3></a>
+  </div>
+
+  <h2>手册、提案与评审（7 篇）</h2>
+  <div class="grid"><a class="card" href="html/product_manual.html"><h3>Project M OpenLLMWiki · v1.0.0 产品、商业 4P、全球 SDL 对标与面试决策手册</h3><p>PRODUCT_MANUAL.md</p><div class="meta">HTML 阅读页 · 57,254 B</div></a><a class="card" href="html/technical_manual.html"><h3>Project M OpenLLMWiki · v1.0.0 技术架构、Spec-Kit 治理、UE4-to-SDL 受控 RSI 规范与确定性验收手册</h3><p>TECHNICAL_MANUAL.md</p><div class="meta">HTML 阅读页 · 44,176 B</div></a><a class="card" href="html/working_trial_proposal_candidate.html"><h3>面向工程负责人D（AI 工程负责人）的 14 天有界联合试做与高主权实习双轨契约提案</h3><p>WORKING_TRIAL_PROPOSAL_CANDIDATE.md</p><div class="meta">HTML 阅读页 · 30,640 B</div></a><a class="card" href="html/handoff.html"><h3>Project M OpenLLMWiki · v1.0.0 统一交付交接总览手册（产品战略精要 + 工程技术精要 + 全仓可点击资产清点）</h3><p>HANDOFF.md</p><div class="meta">HTML 阅读页 · 77,255 B</div></a><a class="card" href="html/council_review.html"><h3>3-Model Heterogeneous Adversarial Council Convergence Ledger (`001-project-m-interview-wiki` · `v1.0.0` Sealed)</h3><p>COUNCIL_REVIEW.md</p><div class="meta">HTML 阅读页 · 21,488 B</div></a><a class="card" href="html/prompt_pro_brief.html"><h3>Prompt-Pro 可执行提纲、前提检查与五槽任务包（T001 · Project M v1.0.0）</h3><p>PROMPT_PRO_BRIEF.md</p><div class="meta">HTML 阅读页 · 25,406 B</div></a><a class="card" href="html/prompt_pro_delta_sdl.html"><h3>Prompt-Pro 增量可执行提纲与任务包契约：工程负责人D AI 无人实验室深潜、实习/试做双轨卡位与全球自主材料实验室对标（T019）</h3><p>PROMPT_PRO_DELTA_SDL.md</p><div class="meta">HTML 阅读页 · 24,701 B</div></a></div>
+
+  <h2>五份专题报告（5 篇）</h2>
+  <div class="grid"><a class="card" href="html/reports/01-founders-knowledge-tree.html"><h3>Project M创始团队学术谱系与“主干-分支-叶片”知识树深度审计报告</h3><p>01-founders-knowledge-tree.md</p><div class="meta">HTML 阅读页 · 56,249 B</div></a><a class="card" href="html/reports/02-business-4p-and-metrics.html"><h3>Project M 商业 4P 营销组合、创投单位经济模型与对抗性风险审计报告</h3><p>02-business-4p-and-metrics.md</p><div class="meta">HTML 阅读页 · 56,739 B</div></a><a class="card" href="html/reports/03-openllmwiki-expert-corpus-and-distillation.html"><h3>YuHang OpenLLMWiki 架构与 AgentOS 非参数 RSI 专家语料编译及八步法思维萃取报告</h3><p>03-openllmwiki-expert-corpus-and-distillation.md</p><div class="meta">HTML 阅读页 · 149,733 B</div></a><a class="card" href="html/reports/04-ue4-rsi-interview-playbook.html"><h3>Project M 面试作战总手册：从 UE4 确定性出包管线与非编程操作员受控 RSI 到自驾驶单晶实验室</h3><p>04-ue4-rsi-interview-playbook.md</p><div class="meta">HTML 阅读页 · 121,030 B</div></a><a class="card" href="html/reports/05-candidate-sdl-and-global-benchmark.html"><h3>工程负责人D AI 无人实验室架构深潜、实习 vs 14 天试做双轨卡位策略与全球自驾驶材料实验室（Lila / Periodic / A-Lab / Orbital）六维对标报告</h3><p>05-candidate-sdl-and-global-benchmark.md</p><div class="meta">HTML 阅读页 · 78,232 B</div></a></div>
+
+  <h2>Entity 本体卡（11 张）</h2>
+  <div class="grid"><a class="card" href="html/cards/branch-engineering-team-upro-execution.html"><h3>工程与商业落地分支：运营负责人F / 工程负责人D / 团队成员E（μ-Pro）分工图谱与生产闭环缺口审计 (Engineering &amp; Commercial Execution Branch)</h3><p>branch-engineering-team-upro-execution.md</p><div class="meta">HTML 阅读页 · 14,632 B</div></a><a class="card" href="html/cards/branch-founder-b-topogivity-theory.html"><h3>联合创始人B理论与化学规则初筛分支：对称性指示器与 Topogivity 可解释机器学习快筛 (Advisor Theory &amp; Topogivity Branch)</h3><p>branch-founder-b-topogivity-theory.md</p><div class="meta">HTML 阅读页 · 14,559 B</div></a><a class="card" href="html/cards/branch-founder-a-experiment.html"><h3>创始人A实验分支：探索性单晶生长、磁性拓扑量子输运与微纳器件验证 (Founder A Experimental Branch)</h3><p>branch-founder-a-experiment.md</p><div class="meta">HTML 阅读页 · 14,013 B</div></a><a class="card" href="html/cards/branch-researcher-c-dft-computation.html"><h3>计算顾问C计算分支：第一性原理算法栈、Materiae 高通量数据库与实验-理论融合引擎 (Advisor C Computational Branch)</h3><p>branch-researcher-c-dft-computation.md</p><div class="meta">HTML 阅读页 · 13,228 B</div></a><a class="card" href="html/cards/crystal-conversion-death-funnel.html"><h3>无机晶体从虚拟生成到工业量产的死亡转化漏斗 (Crystal Conversion Death Funnel)</h3><p>crystal-conversion-death-funnel.md</p><div class="meta">HTML 阅读页 · 13,219 B</div></a><a class="card" href="html/cards/project-m-4p-marketing-mix.html"><h3>Project M 4P 营销组合与学术飞轮切入架构 (4P Marketing Mix)</h3><p>project-m-4p-marketing-mix.md</p><div class="meta">HTML 阅读页 · 13,333 B</div></a><a class="card" href="html/cards/openllmwiki-walk-forward-epistemology.html"><h3>OpenLLMWiki 前向滚动回测与四层知识编译认识论 (Walk-Forward Knowledge Compilation Epistemology)</h3><p>openllmwiki-walk-forward-epistemology.md</p><div class="meta">HTML 阅读页 · 16,058 B</div></a><a class="card" href="html/cards/three-stage-rocket-commercialization.html"><h3>Project M三级火箭商业化演进与资本配置模型 (Three-Stage Rocket Commercialization)</h3><p>three-stage-rocket-commercialization.md</p><div class="meta">HTML 阅读页 · 14,839 B</div></a><a class="card" href="html/cards/trunk-symmetry-band-topology.html"><h3>凝聚态拓扑物理主干：对称性 → 能带拓扑 → 第一性原理计算 → 单晶生长与量子输运 (Condensed-Matter Topological Trunk)</h3><p>trunk-symmetry-band-topology.md</p><div class="meta">HTML 阅读页 · 15,810 B</div></a><a class="card" href="html/cards/two-layer-hard-chassis-soft-skill-rsi.html"><h3>硬代码底盘与软元技能双层解耦的非参数自改进架构 (Two-Layer Hard-Chassis x Soft-Skill Non-Parametric RSI)</h3><p>two-layer-hard-chassis-soft-skill-rsi.md</p><div class="meta">HTML 阅读页 · 16,388 B</div></a><a class="card" href="html/cards/ue4-packaging-deterministic-dag.html"><h3>UE4 确定性出包有向无环图与增量门禁治理 (UE4 Deterministic Packaging DAG &amp; Incremental Gate Governance)</h3><p>ue4-packaging-deterministic-dag.md</p><div class="meta">HTML 阅读页 · 18,693 B</div></a></div>
+
+  <h2>Synthesis 综合网络（3 张）</h2>
+  <div class="grid"><a class="card" href="html/cards/project-m-4p-and-unit-economics-moc.html"><h3>Project M 商业 4P、单位经济模型与风险审计总览图谱 (4P &amp; Unit Economics MOC)</h3><p>project-m-4p-and-unit-economics-moc.md</p><div class="meta">HTML 阅读页 · 13,935 B</div></a><a class="card" href="html/cards/openllmwiki-to-project-m-knowledge-engine-moc.html"><h3>从 OpenLLMWiki 到 Project M 干湿闭环知识复利引擎综合图谱 (OpenLLMWiki-to-Project M Knowledge Engine MOC)</h3><p>openllmwiki-to-project-m-knowledge-engine-moc.md</p><div class="meta">HTML 阅读页 · 16,706 B</div></a><a class="card" href="html/cards/ue4-rsi-to-self-driving-crystal-lab-moc.html"><h3>从 UE4 确定性管线与受控 RSI 到自驾驶单晶实验室的结构同构综合图谱 (UE4-RSI to Self-Driving Crystal Lab Isomorphism MOC)</h3><p>ue4-rsi-to-self-driving-crystal-lab-moc.md</p><div class="meta">HTML 阅读页 · 18,237 B</div></a></div>
+
+  <h2>Conclusion 原子推论（6 张）</h2>
+  <div class="grid"><a class="card" href="html/cards/academic-flywheel-lowers-stage1-cac-but-caps-tam.html"><h3>学术署名飞轮压低首阶段获客成本但锁死单晶直销售卖天花板 (Academic Flywheel vs TAM Cap)</h3><p>academic-flywheel-lowers-stage1-cac-but-caps-tam.md</p><div class="meta">HTML 阅读页 · 13,101 B</div></a><a class="card" href="html/cards/negative-synthesis-data-is-true-defensible-moat.html"><h3>结构化合成失败数据与确定性管线才是不可复制的商业护城河 (Negative Synthesis Data Moat)</h3><p>negative-synthesis-data-is-true-defensible-moat.md</p><div class="meta">HTML 阅读页 · 13,038 B</div></a><a class="card" href="html/cards/non-technical-operator-rsi-bridges-wetlab-automation.html"><h3>面向非编程实验员的双层受控 RSI 是打通湿法单晶无人实验室最后一公里的关键桥梁 (Non-Technical Operator RSI Bridges Wet-Lab Automation)</h3><p>non-technical-operator-rsi-bridges-wetlab-automation.md</p><div class="meta">HTML 阅读页 · 16,569 B</div></a><a class="card" href="html/cards/physics-trunk-dominates-interview-vocabulary.html"><h3>结论：凝聚态拓扑物理主干统治面试话语体系，工程候选人必须完成“物理术语→管线数据结构”双向对齐 (Physics Trunk Dominates Interview Vocabulary)</h3><p>physics-trunk-dominates-interview-vocabulary.md</p><div class="meta">HTML 阅读页 · 13,498 B</div></a><a class="card" href="html/cards/topogivity-is-ml-rule-not-llm-engineering.html"><h3>结论：联合创始人B Topogivity 本质是“可解释物理化学规则发现”而非 LLM Agent 软件工程，恰构筑系统架构师黄金互补位 (Topogivity Is ML Rule Discovery, Not LLM Engineering)</h3><p>topogivity-is-ml-rule-not-llm-engineering.md</p><div class="meta">HTML 阅读页 · 13,884 B</div></a><a class="card" href="html/cards/walk-forward-backtesting-prevents-materials-hallucination.html"><h3>严格前向滚动回测与失败写回是阻断 AI 材料生成与合成配方幻觉的必要门禁</h3><p>walk-forward-backtesting-prevents-materials-hallucination.md</p><div class="meta">HTML 阅读页 · 14,673 B</div></a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>凝聚态拓扑物理主干：对称性 → 能带拓扑 → 第一性原理计算 → 单晶生长与量子输运 (Condensed-Matter Topological Trunk) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Entity 卡</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>凝聚态拓扑物理主干：对称性 → 能带拓扑 → 第一性原理计算 → 单晶生长与量子输运 (Condensed-Matter Topological Trunk)</h1>
+  <p class="details-inline">来源：entity/trunk-symmetry-band-topology.md</p>
+  <div class="meta-box"><div><strong>title</strong>：凝聚态拓扑物理主干：对称性 → 能带拓扑 → 第一性原理计算 → 单晶生长与量子输运 (Condensed-Matter Topological Trunk)</div><div><strong>confidence</strong>：[documented]</div><div><strong>layer</strong>：entity</div><div><strong>category</strong>：physics</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：trunk-symmetry-band-topology</div><div><strong>sources (2)</strong>：2 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#_1">凝聚态拓扑物理主干：对称性 → 能带拓扑 → 第一性原理计算 → 单晶生长与量子输运</a><ul>
+<li><a href="#_2">核心命题与定义</a></li>
+<li><a href="#_3">证据与溯源</a></li>
+<li><a href="#_4">铁人反方辩护与失效边界</a></li>
+<li><a href="#_5">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_2">核心命题与定义</h2>
+<p>Project M（Project M Technologies）在商业计划书外层使用了“无机材料 AI Scientist”与“双引擎智能材料发现”的创业叙事，但穿透三位科学家联合创始人（创始人A、计算顾问C、联合创始人B）过去十余年的代表作谱系，其底层共享的科学世界观是一条高度严密的凝聚态拓扑物理主干链路：</p>
+<ol>
+<li><em>晶体对称性约束（Symmetry）</em>：三维晶体中原子周期性排布受限于 230 种空间群（无磁性）或 1,651 种磁空间群（含磁矩自旋序），对称性直接决定了电子波函数在动量空间高对称点上允许出现的不可约表示（即矩阵变换规则）。</li>
+<li><em>能带拓扑分类（Band Topology）</em>：当重元素引发强自旋轨道耦合（SOC）导致导带与价带发生<em>能带反演（Band Inversion）</em>时，电子波函数在布里渊区形成无法通过连续形变消除的整体扭结（如拓扑绝缘体、外尔半金属、狄拉克半金属或脆弱拓扑态），对称性指示器（Symmetry Indicators）可在高对称点快速诊断这种非平庸拓扑性。</li>
+<li><em>第一性原理电子结构计算（First-Principles DFT &amp; Wannier Modeling）</em>：通过密度泛函理论（DFT，常用软件如 VASP、OpenMX）求解多电子薛定谔方程的近似基态，获取形成能凸包距离（$E_{\text{hull}}$，单位：meV/atom）与体态能带，再投影至最大局域化 Wannier 函数紧束缚模型（常用软件如 WannierTools），精确计算表面费米弧、贝里曲率与反常霍尔电导率。</li>
+<li><em>探索性单晶生长与极端条件物性/能谱表征（Single-Crystal Growth, Transport &amp; Spectroscopy）</em>：计算预言的候选晶体必须跨越成核动力学、化学计量偏移与杂相竞争壁垒，通过助熔剂法（Flux Growth）或化学气相输运法（CVT）长出毫米级高纯单晶，经粉末与单晶 X 射线衍射（PXRD / Laue）确认物相与晶向，进而在极低温（约 1.8 K 至 2 K）、强磁场（9 T 至 14 T 以上）及微纳器件条件下测量残余电阻比（RRR）、载流子迁移率（单位：$\text{cm}^2\text{V}^{-1}\text{s}^{-1}$）与舒布尼科夫-德哈斯（SdH）量子振荡。需严格区分物理证据层级：<em>单纯的 SdH 振荡频率仅能通过 Onsager 关系锁定费米面极值截面积（extremal cross-section），不足以单独证明非平庸拓扑态；实验上闭环证实拓扑电子结构还须结合朗道扇图（Landau-fan）贝里相位分析、角分辨光电子能谱（ARPES）对表面狄拉克锥/费米弧的直接观测，或手性反常/反常霍尔/表面态微纳输运等多维交叉证据</em>。</li>
+</ol>
+<p>这条四阶主干并非教科书式的泛泛归纳，而是把联合创始人B（第 1–2 阶理论判据与元素化学规则初筛）、计算顾问C（第 2–3 阶第一性原理算法软件与高通量拓扑材料数据库）与创始人A（第 4 阶新型量子单晶生长、磁性拓扑输运与微纳器件验证）严丝合缝咬合在一起的唯一底层骨架。</p>
+<h2 id="_3">证据与溯源</h2>
+<ul>
+<li><em>学术共同体背靠背同源证据</em>：2019 年 2 月 28 日《Nature》第 566 卷第 7745 期同期发表了奠定高通量拓扑材料发现范式的三篇里程碑论文——其中第 475–479 页由计算顾问C等共同主导构建拓扑电子材料全目录 <code>Materiae</code> [来源: 2级-DOI:10.1038/s41586-019-0944-6]，第 486–489 页由联合创始人B（Advisor）等运用其创立的对称性指示器完成全库高通量拓扑搜寻 [来源: 2级-DOI:10.1038/s41586-019-0937-5]；在统一的学术时间线上（创始人A 2017 年获海外高校博士后进入海外高校化学系 Leslie 海外课题组 课题组从事博后研究至 2020 年，2020 年后赴莱斯大学任研究科学家，后加入某高校；具体月份切换节点仓内未核实），恰在 2017–2020 年海外高校博后阶段，创始人A完成了层状反铁磁高迁移率方形晶格单晶 $\text{GdTe}_3$ 的生长与微纳剥离输运突破（2020 年发表于《Science Advances》，第一署名单位为海外高校化学系）[来源: 1级-访谈纪要 Section 5; 2级-DOI:10.1126/sciadv.aay6407]。三人分别站在同一条主干的<em>理论筛子、计算引擎与单晶熔炉</em>三个关键节点上。</li>
+<li><em>BP 与访谈纪要中的工业化投射证据</em>：商业计划书第 8 页“双引擎架构”与第 11 页“技术能力验证选择”（高纯 7N 级 $\text{Bi}_2\text{Te}_3$ 及相关碲化物单晶管线，注：$\text{Bi}_2\text{Te}_3$ 同时是最经典的三维拓扑绝缘体与商用热电单晶基准材料）直接继承了该物理主干 [来源: 1级-内部BP <code>raw/documents/[已脱敏原始凭证]</code> Page 8, 11]。</li>
+<li><em>数据库映射维度证据</em>：2026 年 10 月 14 日访谈纪要第 1–2 页明确记载，公司依托计算顾问C团队约 550 万种材料及 20 万种高通量精品数据集，核心关注<em>“从晶体结构、电子结构到电学性能的映射”</em>，强调完整电子能带与计算精度控制，并在某高校课题组过去约 3 年优化的 20 余种量子及功能单晶基础上切入科研市场 [来源: 1级-访谈纪要 <code>raw/documents/[已脱敏原始凭证]</code> Section 2, 3]。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>主干阶段</th>
+<th>核心物理/化学对象</th>
+<th>计算或实验典型耗时（单样本量级）</th>
+<th>淘汰漏斗角色与工程数据形态</th>
+<th>团队领衔节点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 阶：对称性与化学式初筛</td>
+<td>化学计量比、230 空间群、1,651 磁空间群</td>
+<td>毫秒至秒级（$10^{-3}$–$10^0$ s）</td>
+<td>零波函数成本过滤低概率元素组合；标量评分向量</td>
+<td>联合创始人B（Advisor）</td>
+</tr>
+<tr>
+<td>第 2 阶：能带不可约表示与拓扑诊断</td>
+<td>高对称点波函数宇称、对称性指示器、能带反演</td>
+<td>分钟至小时级（$10^2$–$10^3$ s）</td>
+<td>判定拓扑非平庸性与体态能隙特征；群表示张量</td>
+<td>联合创始人B + 计算顾问C</td>
+</tr>
+<tr>
+<td>第 3 阶：高通量 DFT 与 Wannier 建模</td>
+<td>$E_{\text{hull}}$（meV/atom）、完整能带、表面态、声子谱</td>
+<td>小时至天级（$10^4$–$10^5$ s HPC 核时）</td>
+<td>对比既有约 [金额已脱敏]计算稳定基线与 [金额已脱敏]高精电子结构库（注：BP 称 GNoME [金额已脱敏]池/[金额已脱敏]稳定，原文献为相对旧凸包 [金额已脱敏]稳定、更新凸包新增 [金额已脱敏]合 [金额已脱敏][来源: 2级-DOI:10.1038/s41586-023-06735-9]）；CIF / OUTCAR / hr.dat</td>
+<td>计算顾问C</td>
+</tr>
+<tr>
+<td>第 4 阶：单晶生长与极端输运表征</td>
+<td>助熔剂温控曲线、PXRD 相纯度、RRR、迁移率</td>
+<td>天至周级（$10^5$–$10^6$ s 炉台周期）</td>
+<td>年产约 [已脱敏] 实验样本收敛至数十种可交付高纯单晶；温控时序 + 衍射谱</td>
+<td>创始人A + 团队成员E</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>最强反方辩护（Steelman）</em>：商业计划书第 11 页除碲化物单晶外，还列出了“粉体材料管线｜固态电解质”用于验证从 0 到 1 的能力，第 15–16 页还提及超导带材与靶材；固态锂电池电解质关注的是离子电导率（$\text{mS}\cdot\text{cm}^{-1}$）与电化学窗口，并不依赖电子能带拓扑反演。因此，若将 Project M 完全等同于“纯拓扑电子材料公司”，可能低估其向广义无机结构/功能粉体横向迁移的野心。</li>
+<li><em>边界回应与失效条件</em>：访谈纪要第 3–4 页对此给出了极为诚实的收束——粉体管线在研发内部用于低成本探索新物相，但在商业化与量产选择上，公司明确<em>“优先避开需自行建设吨级产线的粉体、固态电解质等方向，聚焦可通过增加炉台阵列扩产的单晶路线”</em> [来源: 1级-访谈纪要 <code>raw/documents/[已脱敏原始凭证]</code> Section 3]。这证明短期（1–3 年）现金流、实验室设备选型与三位创始人最深的学术护城河依然牢牢锚定在单晶与电子/量子功能材料主干上。仅当公司未来战略彻底转向吨级大宗粉体且剥离电子结构数据库底座时，该主干统治力才会显著弱化。</li>
+</ul>
+<h2 id="_5">面试与决策挂钩</h2>
+<ul>
+<li><em>话术对齐原则</em>：非物理背景的系统/AI 工程师在面试中无需假装推导磁空间群不可约表示，但必须能把上述四阶主干准确翻译为<strong>“跨越 9 个时间数量级的多保真度有向无环图（Multi-Fidelity Screening DAG）”</strong>——即用毫秒级规则挡住昂贵的 HPC 核时，用高精 DFT 挡住更昂贵的周级单晶炉台排期，并把炉台失败样本反向回写至前序筛子。</li>
+<li><em>高价值反向提问</em>：可围绕第 3 阶向第 4 阶交接提问——<em>“目前从 [金额已脱敏]高精电子结构库进入年产 [已脱敏] 批次实验室合成清单时，系统是如何把热力学 $E_{\text{hull}}$ 与文献提取的初猜助熔剂配比耦合成可执行炉控曲线的？中间失败的杂相 PXRD 数据采用什么结构化 Schema 回写？”</em></li>
+</ul>
+<blockquote>
+<p>免责声明：本卡片涉及外部学术文献与机构公开履历核查，均已按求真分级标注来源（2级为同行评审期刊 DOI，3级为高校/研究所官网且已与2级论文署名交叉验证，仅供参考）。</p>
+</blockquote></article>
+</main>
+</body>
+</html>

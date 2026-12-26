@@ -1,0 +1,3227 @@
+{
+  "generated_at": "2026-12-25T17:31:10.767Z",
+  "mode": "strict",
+  "root": ".",
+  "summary": {
+    "total": 25,
+    "pass": 25,
+    "fail": 0,
+    "skip": 0
+  },
+  "metrics": {
+    "chinese_chars": {
+      "report_03_openllmwiki": 27284,
+      "wiki_cards_total": 41326,
+      "reports_total": 86686,
+      "wiki_plus_reports_total": 128012,
+      "raw_documents_total": 15937,
+      "skills_total": 8892,
+      "specs_total": 7214,
+      "repo_total": 230005
+    },
+    "artifact_counts": {
+      "wiki_cards_expected": 20,
+      "wiki_cards_found": 20,
+      "reports_expected": 5,
+      "reports_found": 5,
+      "diagrams_svg_found": 4,
+      "diagrams_png_found": 4,
+      "text_artifacts_inspected": 71
+    },
+    "source_binaries": {
+      "bp_pdf": {
+        "path": "Project M Technology BP.pdf",
+        "exists": true,
+        "bytes": 2778491,
+        "expected_bytes": 2778491,
+        "sha256": "3a9921b08110849289cb8f49f8f0cdd4c199a520360c132bf37834b653460e37",
+        "expected_sha256": "3a9921b08110849289cb8f49f8f0cdd4c199a520360c132bf37834b653460e37",
+        "ok": true
+      },
+      "interview_docx": {
+        "path": "Project M_访谈纪要_20261014.docx",
+        "exists": true,
+        "bytes": 1741854,
+        "expected_bytes": 1741854,
+        "sha256": "0a13de7d87f1086a10db41f6f32e2ea144ce71d58a1561abd67efeed51586013",
+        "expected_sha256": "0a13de7d87f1086a10db41f6f32e2ea144ce71d58a1561abd67efeed51586013",
+        "ok": true
+      }
+    },
+    "text_artifacts": {
+      "deliverables/v1.0.0/PROMPT_PRO_BRIEF.md": {
+        "exists": true,
+        "bytes": 15478,
+        "lines": 77,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 3140,
+        "key_fields_matched": [
+          "slot:目标",
+          "slot:验收",
+          "slot:范围",
+          "slot:输入/输出",
+          "slot:不碰/失败预案",
+          "ROI:我1/我2/你1/你2"
+        ],
+        "key_fields_missing": []
+      },
+      "raw/documents/project-m-bp-extracted.md": {
+        "exists": true,
+        "bytes": 26201,
+        "lines": 357,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 5773,
+        "key_fields_matched": [
+          "Project M",
+          "SHA-256",
+          "Page anchor"
+        ],
+        "key_fields_missing": []
+      },
+      "raw/documents/project-m-interview-20261014-extracted.md": {
+        "exists": true,
+        "bytes": 19678,
+        "lines": 159,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 4467,
+        "key_fields_matched": [
+          "Project M/访谈",
+          "SHA-256"
+        ],
+        "key_fields_missing": []
+      },
+      "raw/documents/workbuddy-v6-baseline-and-northstar.md": {
+        "exists": true,
+        "bytes": 27950,
+        "lines": 167,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 5618,
+        "key_fields_matched": [
+          "[金额已脱敏]baseline",
+          "North Star/北极星",
+          "助理教授 correction",
+          "Topogivity correction"
+        ],
+        "key_fields_missing": []
+      },
+      "raw/manifest.json": {
+        "exists": true,
+        "bytes": 5052,
+        "lines": 115,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 79,
+        "key_fields_matched": [
+          "BP reference",
+          "Interview DOCX reference"
+        ],
+        "key_fields_missing": []
+      },
+      "AGENTS.md": {
+        "exists": true,
+        "bytes": 7952,
+        "lines": 74,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1746,
+        "key_fields_matched": [
+          "Markdown heading"
+        ],
+        "key_fields_missing": []
+      },
+      "lanes.md": {
+        "exists": true,
+        "bytes": 5200,
+        "lines": 42,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 923,
+        "key_fields_matched": [
+          "Active lanes definition"
+        ],
+        "key_fields_missing": []
+      },
+      "schema.md": {
+        "exists": true,
+        "bytes": 6893,
+        "lines": 93,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1274,
+        "key_fields_matched": [
+          "falsification_condition contract"
+        ],
+        "key_fields_missing": []
+      },
+      "schema.json": {
+        "exists": true,
+        "bytes": 3103,
+        "lines": 117,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 30,
+        "key_fields_matched": [
+          "falsification_condition property"
+        ],
+        "key_fields_missing": []
+      },
+      "design.md": {
+        "exists": true,
+        "bytes": 3978,
+        "lines": 25,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 931,
+        "key_fields_matched": [
+          "Markdown heading"
+        ],
+        "key_fields_missing": []
+      },
+      "canonical-terms.json": {
+        "exists": true,
+        "bytes": 11655,
+        "lines": 229,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 996,
+        "key_fields_matched": [
+          "slug:trunk-symmetry-band-topology",
+          "slug:non-technical-operator-rsi-bridges-wetlab-automation"
+        ],
+        "key_fields_missing": []
+      },
+      "package.json": {
+        "exists": true,
+        "bytes": 770,
+        "lines": 28,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 0,
+        "key_fields_matched": [
+          "ESM module type or lint script"
+        ],
+        "key_fields_missing": []
+      },
+      "bin/wiki-lint.mjs": {
+        "exists": true,
+        "bytes": 21442,
+        "lines": 653,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 36,
+        "key_fields_matched": [
+          "falsification_condition check"
+        ],
+        "key_fields_missing": []
+      },
+      ".specify/feature.json": {
+        "exists": true,
+        "bytes": 63,
+        "lines": 4,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 0,
+        "key_fields_matched": [
+          "001-project-m-interview-wiki"
+        ],
+        "key_fields_missing": []
+      },
+      ".specify/memory/constitution.md": {
+        "exists": true,
+        "bytes": 5491,
+        "lines": 43,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 42,
+        "key_fields_matched": [
+          "Markdown heading"
+        ],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/spec.md": {
+        "exists": true,
+        "bytes": 20404,
+        "lines": 161,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 4613,
+        "key_fields_matched": [
+          "User Stories"
+        ],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/checklists/requirements.md": {
+        "exists": true,
+        "bytes": 2932,
+        "lines": 36,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 22,
+        "key_fields_matched": [
+          "Checklist items"
+        ],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/plan.md": {
+        "exists": true,
+        "bytes": 16873,
+        "lines": 242,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 281,
+        "key_fields_matched": [
+          "Sessions S0..S4"
+        ],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/research.md": {
+        "exists": true,
+        "bytes": 9608,
+        "lines": 82,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1978,
+        "key_fields_matched": [
+          "Markdown heading"
+        ],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/data-model.md": {
+        "exists": true,
+        "bytes": 8484,
+        "lines": 107,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 58,
+        "key_fields_matched": [
+          "Markdown heading"
+        ],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/quickstart.md": {
+        "exists": true,
+        "bytes": 3788,
+        "lines": 72,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 31,
+        "key_fields_matched": [
+          "Verification command"
+        ],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/contracts/deliverable-schema.json": {
+        "exists": true,
+        "bytes": 5970,
+        "lines": 250,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 0,
+        "key_fields_matched": [],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/tasks.md": {
+        "exists": true,
+        "bytes": 15265,
+        "lines": 107,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 189,
+        "key_fields_matched": [
+          "T001",
+          "T012",
+          "T018"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/trunk-symmetry-band-topology.md": {
+        "exists": true,
+        "bytes": 10068,
+        "lines": 58,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2333,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/branch-founder-a-experiment.md": {
+        "exists": true,
+        "bytes": 8647,
+        "lines": 51,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1896,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/branch-researcher-c-dft-computation.md": {
+        "exists": true,
+        "bytes": 7666,
+        "lines": 50,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1688,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/branch-founder-b-topogivity-theory.md": {
+        "exists": true,
+        "bytes": 8880,
+        "lines": 50,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1920,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/branch-engineering-team-upro-execution.md": {
+        "exists": true,
+        "bytes": 8715,
+        "lines": 59,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2029,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "conclusion/physics-trunk-dominates-interview-vocabulary.md": {
+        "exists": true,
+        "bytes": 7497,
+        "lines": 54,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1665,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "conclusion/topogivity-is-ml-rule-not-llm-engineering.md": {
+        "exists": true,
+        "bytes": 7898,
+        "lines": 53,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1793,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "reports/01-founders-knowledge-tree.md": {
+        "exists": true,
+        "bytes": 45017,
+        "lines": 195,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 10280,
+        "key_fields_matched": [
+          "主干/Trunk",
+          "创始人A",
+          "计算顾问C",
+          "联合创始人B",
+          "助理教授 correction",
+          "Topogivity correction"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/project-m-4p-marketing-mix.md": {
+        "exists": true,
+        "bytes": 7713,
+        "lines": 56,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1866,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/crystal-conversion-death-funnel.md": {
+        "exists": true,
+        "bytes": 7426,
+        "lines": 58,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1717,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/three-stage-rocket-commercialization.md": {
+        "exists": true,
+        "bytes": 9035,
+        "lines": 57,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2054,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "synthesis/project-m-4p-and-unit-economics-moc.md": {
+        "exists": true,
+        "bytes": 8035,
+        "lines": 79,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1546,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "conclusion/academic-flywheel-lowers-stage1-cac-but-caps-tam.md": {
+        "exists": true,
+        "bytes": 7439,
+        "lines": 55,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1875,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "conclusion/negative-synthesis-data-is-true-defensible-moat.md": {
+        "exists": true,
+        "bytes": 7519,
+        "lines": 55,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1802,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "reports/02-business-4p-and-metrics.md": {
+        "exists": true,
+        "bytes": 44204,
+        "lines": 243,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 10360,
+        "key_fields_matched": [
+          "4P:Product",
+          "4P:Price",
+          "4P:Place",
+          "4P:Promotion",
+          "Seed:[金额已脱敏]",
+          "Allocation:[已脱敏]",
+          "Allocation:[已脱敏]"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/openllmwiki-walk-forward-epistemology.md": {
+        "exists": true,
+        "bytes": 10136,
+        "lines": 55,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2321,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/two-layer-hard-chassis-soft-skill-rsi.md": {
+        "exists": true,
+        "bytes": 10276,
+        "lines": 53,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2288,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "synthesis/openllmwiki-to-project-m-knowledge-engine-moc.md": {
+        "exists": true,
+        "bytes": 10572,
+        "lines": 59,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2371,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "conclusion/walk-forward-backtesting-prevents-materials-hallucination.md": {
+        "exists": true,
+        "bytes": 9165,
+        "lines": 54,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2244,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "reports/03-openllmwiki-expert-corpus-and-distillation.md": {
+        "exists": true,
+        "bytes": 119305,
+        "lines": 434,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 27284,
+        "key_fields_matched": [
+          "OpenLLMWiki",
+          "L1 terminology",
+          "L4 decision rules",
+          "Honest L6 eval status"
+        ],
+        "key_fields_missing": []
+      },
+      "skills/project-m-interview-strategist/SKILL.md": {
+        "exists": true,
+        "bytes": 7949,
+        "lines": 49,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1957,
+        "key_fields_matched": [
+          "frontmatter:name",
+          "frontmatter:description"
+        ],
+        "key_fields_missing": []
+      },
+      "skills/project-m-interview-strategist/references/expert-glossary-and-decisions.md": {
+        "exists": true,
+        "bytes": 15103,
+        "lines": 62,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 3461,
+        "key_fields_matched": [
+          "L1/L4 glossary & decision rules"
+        ],
+        "key_fields_missing": []
+      },
+      "skills/project-m-interview-strategist/references/blind-eval-cases.md": {
+        "exists": true,
+        "bytes": 14386,
+        "lines": 92,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 3474,
+        "key_fields_matched": [
+          "L6 blind eval status"
+        ],
+        "key_fields_missing": []
+      },
+      "entity/ue4-packaging-deterministic-dag.md": {
+        "exists": true,
+        "bytes": 12168,
+        "lines": 61,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2876,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "synthesis/ue4-rsi-to-self-driving-crystal-lab-moc.md": {
+        "exists": true,
+        "bytes": 11711,
+        "lines": 70,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2669,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "conclusion/non-technical-operator-rsi-bridges-wetlab-automation.md": {
+        "exists": true,
+        "bytes": 10318,
+        "lines": 64,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2373,
+        "key_fields_matched": [
+          "frontmatter:id",
+          "frontmatter:title",
+          "frontmatter:layer",
+          "frontmatter:category",
+          "frontmatter:status",
+          "frontmatter:confidence",
+          "frontmatter:sources",
+          "frontmatter:related",
+          "frontmatter:falsification_condition",
+          "H2:核心命题与定义",
+          "H2:证据与溯源",
+          "H2:铁人反方辩护与失效边界",
+          "H2:面试与决策挂钩"
+        ],
+        "key_fields_missing": []
+      },
+      "reports/04-ue4-rsi-interview-playbook.md": {
+        "exists": true,
+        "bytes": 96301,
+        "lines": 367,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 24659,
+        "key_fields_matched": [
+          "UE4 packaging",
+          "RSI architecture",
+          "Interviewer:创始人A",
+          "Interviewer:计算顾问C",
+          "Interviewer:联合创始人B",
+          "System:u-Pro"
+        ],
+        "key_fields_missing": []
+      },
+      "bin/verify-all.mjs": {
+        "exists": true,
+        "bytes": 62336,
+        "lines": 1714,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 412,
+        "key_fields_matched": [
+          "ESM import"
+        ],
+        "key_fields_missing": []
+      },
+      "bin/test-negative-lint.mjs": {
+        "exists": true,
+        "bytes": 6596,
+        "lines": 213,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 126,
+        "key_fields_matched": [
+          "ESM import"
+        ],
+        "key_fields_missing": []
+      },
+      "bin/verify-workbench-playwright.mjs": {
+        "exists": true,
+        "bytes": 24152,
+        "lines": 661,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2,
+        "key_fields_matched": [
+          "ESM import"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/assets/fig1-spec-dependency-dag.svg": {
+        "exists": true,
+        "bytes": 39045,
+        "lines": 340,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 423,
+        "key_fields_matched": [
+          "<svg>",
+          "</svg>"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/assets/fig2-session-parallel-plan.svg": {
+        "exists": true,
+        "bytes": 40465,
+        "lines": 397,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 465,
+        "key_fields_matched": [
+          "<svg>",
+          "</svg>"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/assets/fig3-data-verification-flow.svg": {
+        "exists": true,
+        "bytes": 40046,
+        "lines": 340,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 778,
+        "key_fields_matched": [
+          "<svg>",
+          "</svg>"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.svg": {
+        "exists": true,
+        "bytes": 32193,
+        "lines": 313,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1378,
+        "key_fields_matched": [
+          "<svg>",
+          "</svg>"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/assets/diagrams-manifest.json": {
+        "exists": true,
+        "bytes": 3835,
+        "lines": 131,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 0,
+        "key_fields_matched": [
+          "fig1-spec-dependency-dag"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/workbench.html": {
+        "exists": true,
+        "bytes": 283175,
+        "lines": 4075,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 29190,
+        "key_fields_matched": [
+          "DOCTYPE html",
+          "data-tab navigation",
+          "[金额已脱敏]baseline",
+          "助理教授 correction",
+          "Topogivity correction"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/HANDOFF.md": {
+        "exists": true,
+        "bytes": 44542,
+        "lines": 264,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 6039,
+        "key_fields_matched": [
+          "Seed:[金额已脱敏]",
+          "Allocation:[已脱敏]",
+          "Allocation:[已脱敏]",
+          "ROI:我1/我2/你1/你2"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/PRODUCT_MANUAL.md": {
+        "exists": true,
+        "bytes": 41352,
+        "lines": 199,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 9007,
+        "key_fields_matched": [
+          "Project M",
+          "workbench.html guide"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/TECHNICAL_MANUAL.md": {
+        "exists": true,
+        "bytes": 30827,
+        "lines": 192,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 5455,
+        "key_fields_matched": [
+          "wiki-lint command",
+          "verify-all command"
+        ],
+        "key_fields_missing": []
+      },
+      "README.md": {
+        "exists": true,
+        "bytes": 13452,
+        "lines": 91,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 1936,
+        "key_fields_matched": [
+          "Project M"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/playwright-report.json": {
+        "exists": true,
+        "bytes": 13483,
+        "lines": 446,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 98,
+        "key_fields_matched": [],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/COUNCIL_REVIEW.md": {
+        "exists": true,
+        "bytes": 10871,
+        "lines": 47,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 245,
+        "key_fields_matched": [],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/COUNCIL.md": {
+        "exists": true,
+        "bytes": 11019,
+        "lines": 47,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 245,
+        "key_fields_matched": [],
+        "key_fields_missing": []
+      },
+      "specs/001-project-m-interview-wiki/council.md": {
+        "exists": true,
+        "bytes": 11019,
+        "lines": 47,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 245,
+        "key_fields_matched": [],
+        "key_fields_missing": []
+      },
+      "reports/05-candidate-sdl-and-global-benchmark.md": {
+        "exists": true,
+        "bytes": 60838,
+        "lines": 212,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 14103,
+        "key_fields_matched": [
+          "Leader:工程负责人D",
+          "Benchmark:Lila Sciences",
+          "Ken Stanley role",
+          "Benchmark:Periodic Labs",
+          "Benchmark:A-Lab"
+        ],
+        "key_fields_missing": []
+      },
+      "skills/project-m-interview-strategist/references/sdl-global-benchmark-and-intern-pitch.md": {
+        "exists": true,
+        "bytes": 13960,
+        "lines": 65,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 3017,
+        "key_fields_matched": [
+          "Leader:工程负责人D",
+          "Benchmark:Lila"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/PROMPT_PRO_DELTA_SDL.md": {
+        "exists": true,
+        "bytes": 15456,
+        "lines": 74,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 2973,
+        "key_fields_matched": [
+          "slot:目标",
+          "slot:验收",
+          "SDL delta scope"
+        ],
+        "key_fields_missing": []
+      },
+      "deliverables/v1.0.0/WORKING_TRIAL_PROPOSAL_CANDIDATE.md": {
+        "exists": true,
+        "bytes": 19419,
+        "lines": 217,
+        "encoding": "utf-8",
+        "valid_utf8": true,
+        "replacement_chars": 0,
+        "chinese_chars": 3908,
+        "key_fields_matched": [
+          "Leader:工程负责人D",
+          "Working trial / intern scope"
+        ],
+        "key_fields_missing": []
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "T001",
+      "status": "pass",
+      "detail": "PROMPT_PRO_BRIEF.md verified with 4 text metrics, task package slots, and ROI matrix",
+      "evidence": {
+        "totals": {
+          "files_checked": 1,
+          "files_found": 1,
+          "bytes": 15478,
+          "lines": 77,
+          "chinese_chars": 3140
+        },
+        "files": [
+          {
+            "path": "deliverables/v1.0.0/PROMPT_PRO_BRIEF.md",
+            "bytes": 15478,
+            "lines": 77,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 3140,
+            "key_fields_matched": [
+              "slot:目标",
+              "slot:验收",
+              "slot:范围",
+              "slot:输入/输出",
+              "slot:不碰/失败预案",
+              "ROI:我1/我2/你1/你2"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T002",
+      "status": "pass",
+      "detail": "Layer-0 raw extracted documents (3 MD + manifest.json) verified with SHA-256 & North Star evolution",
+      "evidence": {
+        "totals": {
+          "files_checked": 4,
+          "files_found": 4,
+          "bytes": 78881,
+          "lines": 798,
+          "chinese_chars": 15937
+        },
+        "files": [
+          {
+            "path": "raw/documents/[已脱敏原始凭证]",
+            "bytes": 26201,
+            "lines": 357,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 5773,
+            "key_fields_matched": [
+              "Project M",
+              "SHA-256",
+              "Page anchor"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "raw/documents/[已脱敏原始凭证]",
+            "bytes": 19678,
+            "lines": 159,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 4467,
+            "key_fields_matched": [
+              "Project M/访谈",
+              "SHA-256"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "raw/documents/[已脱敏原始凭证]",
+            "bytes": 27950,
+            "lines": 167,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 5618,
+            "key_fields_matched": [
+              "[金额已脱敏]baseline",
+              "North Star/北极星",
+              "助理教授 correction",
+              "Topogivity correction"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "raw/[已脱敏]",
+            "bytes": 5052,
+            "lines": 115,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 79,
+            "key_fields_matched": [
+              "BP reference",
+              "Interview DOCX reference"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T003",
+      "status": "pass",
+      "detail": "OpenLLMWiki chassis (8 governance files, 20 canonical slugs, wiki-lint.mjs syntax) verified",
+      "evidence": {
+        "totals": {
+          "files_checked": 8,
+          "files_found": 8,
+          "bytes": 60993,
+          "lines": 1261,
+          "chinese_chars": 5936
+        },
+        "canonical_slugs_registered": 20,
+        "wiki_lint_syntax_ok": true,
+        "files": [
+          {
+            "path": "AGENTS.md",
+            "bytes": 7952,
+            "lines": 74,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1746,
+            "key_fields_matched": [
+              "Markdown heading"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "lanes.md",
+            "bytes": 5200,
+            "lines": 42,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 923,
+            "key_fields_matched": [
+              "Active lanes definition"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "schema.md",
+            "bytes": 6893,
+            "lines": 93,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1274,
+            "key_fields_matched": [
+              "falsification_condition contract"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "schema.json",
+            "bytes": 3103,
+            "lines": 117,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 30,
+            "key_fields_matched": [
+              "falsification_condition property"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "design.md",
+            "bytes": 3978,
+            "lines": 25,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 931,
+            "key_fields_matched": [
+              "Markdown heading"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "canonical-terms.json",
+            "bytes": 11655,
+            "lines": 229,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 996,
+            "key_fields_matched": [
+              "slug:trunk-symmetry-band-topology",
+              "slug:non-technical-operator-rsi-bridges-wetlab-automation"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "package.json",
+            "bytes": 770,
+            "lines": 28,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 0,
+            "key_fields_matched": [
+              "ESM module type or lint script"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "bin/wiki-lint.mjs",
+            "bytes": 21442,
+            "lines": 653,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 36,
+            "key_fields_matched": [
+              "falsification_condition check"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T004",
+      "status": "pass",
+      "detail": "Spec-Kit full lifecycle suite (10 artifacts in .specify/ and specs/001-project-m-interview-wiki/) verified",
+      "evidence": {
+        "totals": {
+          "files_checked": 10,
+          "files_found": 10,
+          "bytes": 88878,
+          "lines": 1104,
+          "chinese_chars": 7214
+        },
+        "files": [
+          {
+            "path": ".specify/feature.json",
+            "bytes": 63,
+            "lines": 4,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 0,
+            "key_fields_matched": [
+              "001-project-m-interview-wiki"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": ".specify/memory/constitution.md",
+            "bytes": 5491,
+            "lines": 43,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 42,
+            "key_fields_matched": [
+              "Markdown heading"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/spec.md",
+            "bytes": 20404,
+            "lines": 161,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 4613,
+            "key_fields_matched": [
+              "User Stories"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/checklists/requirements.md",
+            "bytes": 2932,
+            "lines": 36,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 22,
+            "key_fields_matched": [
+              "Checklist items"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/plan.md",
+            "bytes": 16873,
+            "lines": 242,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 281,
+            "key_fields_matched": [
+              "Sessions S0..S4"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/research.md",
+            "bytes": 9608,
+            "lines": 82,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1978,
+            "key_fields_matched": [
+              "Markdown heading"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/data-model.md",
+            "bytes": 8484,
+            "lines": 107,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 58,
+            "key_fields_matched": [
+              "Markdown heading"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/quickstart.md",
+            "bytes": 3788,
+            "lines": 72,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 31,
+            "key_fields_matched": [
+              "Verification command"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/contracts/deliverable-schema.json",
+            "bytes": 5970,
+            "lines": 250,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 0,
+            "key_fields_matched": [],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/tasks.md",
+            "bytes": 15265,
+            "lines": 107,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 189,
+            "key_fields_matched": [
+              "T001",
+              "T012",
+              "T018"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T005",
+      "status": "pass",
+      "detail": "7 Founders & Physics OpenLLMWiki cards verified (4 text metrics + frontmatter + 4 H2 sections)",
+      "evidence": {
+        "totals": {
+          "files_checked": 7,
+          "files_found": 7,
+          "bytes": 59371,
+          "lines": 375,
+          "chinese_chars": 13324
+        },
+        "files": [
+          {
+            "path": "entity/trunk-symmetry-band-topology.md",
+            "bytes": 10068,
+            "lines": 58,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2333,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "entity/branch-founder-a-experiment.md",
+            "bytes": 8647,
+            "lines": 51,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1896,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "entity/branch-researcher-c-dft-computation.md",
+            "bytes": 7666,
+            "lines": 50,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1688,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "entity/branch-founder-b-topogivity-theory.md",
+            "bytes": 8880,
+            "lines": 50,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1920,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "entity/branch-engineering-team-upro-execution.md",
+            "bytes": 8715,
+            "lines": 59,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2029,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "conclusion/physics-trunk-dominates-interview-vocabulary.md",
+            "bytes": 7497,
+            "lines": 54,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1665,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "conclusion/topogivity-is-ml-rule-not-llm-engineering.md",
+            "bytes": 7898,
+            "lines": 53,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1793,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T006",
+      "status": "pass",
+      "detail": "reports/01-founders-knowledge-tree.md verified (10280 Chinese chars)",
+      "evidence": {
+        "totals": {
+          "files_checked": 1,
+          "files_found": 1,
+          "bytes": 45017,
+          "lines": 195,
+          "chinese_chars": 10280
+        },
+        "files": [
+          {
+            "path": "reports/01-founders-knowledge-tree.md",
+            "bytes": 45017,
+            "lines": 195,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 10280,
+            "key_fields_matched": [
+              "主干/Trunk",
+              "创始人A",
+              "计算顾问C",
+              "联合创始人B",
+              "助理教授 correction",
+              "Topogivity correction"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T007",
+      "status": "pass",
+      "detail": "6 Business 4P & Venture Metrics OpenLLMWiki cards verified",
+      "evidence": {
+        "totals": {
+          "files_checked": 6,
+          "files_found": 6,
+          "bytes": 47167,
+          "lines": 360,
+          "chinese_chars": 10860
+        },
+        "files": [
+          {
+            "path": "entity/project-m-4p-marketing-mix.md",
+            "bytes": 7713,
+            "lines": 56,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1866,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "entity/crystal-conversion-death-funnel.md",
+            "bytes": 7426,
+            "lines": 58,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1717,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "entity/three-stage-rocket-commercialization.md",
+            "bytes": 9035,
+            "lines": 57,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2054,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "synthesis/project-m-4p-and-unit-economics-moc.md",
+            "bytes": 8035,
+            "lines": 79,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1546,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "conclusion/academic-flywheel-lowers-stage1-cac-but-caps-tam.md",
+            "bytes": 7439,
+            "lines": 55,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1875,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "conclusion/negative-synthesis-data-is-true-defensible-moat.md",
+            "bytes": 7519,
+            "lines": 55,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1802,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T008",
+      "status": "pass",
+      "detail": "reports/02-business-4p-and-metrics.md verified (10360 Chinese chars)",
+      "evidence": {
+        "totals": {
+          "files_checked": 1,
+          "files_found": 1,
+          "bytes": 44204,
+          "lines": 243,
+          "chinese_chars": 10360
+        },
+        "files": [
+          {
+            "path": "reports/02-business-4p-and-metrics.md",
+            "bytes": 44204,
+            "lines": 243,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 10360,
+            "key_fields_matched": [
+              "4P:Product",
+              "4P:Price",
+              "4P:Place",
+              "4P:Promotion",
+              "Seed:[金额已脱敏]",
+              "Allocation:[已脱敏]",
+              "Allocation:[已脱敏]"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T009",
+      "status": "pass",
+      "detail": "OpenLLMWiki corpus & 4 wiki cards verified (report 03 alone = 27284 pure Chinese chars >= 10,000)",
+      "evidence": {
+        "totals": {
+          "files_checked": 5,
+          "files_found": 5,
+          "bytes": 159454,
+          "lines": 655,
+          "chinese_chars": 36508
+        },
+        "report_03_chinese_chars": 27284,
+        "files": [
+          {
+            "path": "entity/openllmwiki-walk-forward-epistemology.md",
+            "bytes": 10136,
+            "lines": 55,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2321,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "entity/two-layer-hard-chassis-soft-skill-rsi.md",
+            "bytes": 10276,
+            "lines": 53,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2288,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "synthesis/openllmwiki-to-project-m-knowledge-engine-moc.md",
+            "bytes": 10572,
+            "lines": 59,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2371,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "conclusion/walk-forward-backtesting-prevents-materials-hallucination.md",
+            "bytes": 9165,
+            "lines": 54,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2244,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "reports/03-openllmwiki-expert-corpus-and-distillation.md",
+            "bytes": 119305,
+            "lines": 434,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 27284,
+            "key_fields_matched": [
+              "OpenLLMWiki",
+              "L1 terminology",
+              "L4 decision rules",
+              "Honest L6 eval status"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T010",
+      "status": "pass",
+      "detail": "Distilled skill project-m-interview-strategist verified (SKILL.md = 49 lines + 2 references)",
+      "evidence": {
+        "totals": {
+          "files_checked": 3,
+          "files_found": 3,
+          "bytes": 37438,
+          "lines": 203,
+          "chinese_chars": 8892
+        },
+        "files": [
+          {
+            "path": "skills/project-m-interview-strategist/SKILL.md",
+            "bytes": 7949,
+            "lines": 49,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1957,
+            "key_fields_matched": [
+              "frontmatter:name",
+              "frontmatter:description"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "skills/project-m-interview-strategist/references/expert-glossary-and-decisions.md",
+            "bytes": 15103,
+            "lines": 62,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 3461,
+            "key_fields_matched": [
+              "L1/L4 glossary & decision rules"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "skills/project-m-interview-strategist/references/blind-eval-cases.md",
+            "bytes": 14386,
+            "lines": 92,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 3474,
+            "key_fields_matched": [
+              "L6 blind eval status"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T011",
+      "status": "pass",
+      "detail": "UE4-RSI interview war-room playbook & 3 wiki cards verified (32577 Chinese chars)",
+      "evidence": {
+        "totals": {
+          "files_checked": 4,
+          "files_found": 4,
+          "bytes": 130498,
+          "lines": 562,
+          "chinese_chars": 32577
+        },
+        "files": [
+          {
+            "path": "entity/ue4-packaging-deterministic-dag.md",
+            "bytes": 12168,
+            "lines": 61,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2876,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "synthesis/ue4-rsi-to-self-driving-crystal-lab-moc.md",
+            "bytes": 11711,
+            "lines": 70,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2669,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "conclusion/non-technical-operator-rsi-bridges-wetlab-automation.md",
+            "bytes": 10318,
+            "lines": 64,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2373,
+            "key_fields_matched": [
+              "frontmatter:id",
+              "frontmatter:title",
+              "frontmatter:layer",
+              "frontmatter:category",
+              "frontmatter:status",
+              "frontmatter:confidence",
+              "frontmatter:sources",
+              "frontmatter:related",
+              "frontmatter:falsification_condition",
+              "H2:核心命题与定义",
+              "H2:证据与溯源",
+              "H2:铁人反方辩护与失效边界",
+              "H2:面试与决策挂钩"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "reports/04-ue4-rsi-interview-playbook.md",
+            "bytes": 96301,
+            "lines": 367,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 24659,
+            "key_fields_matched": [
+              "UE4 packaging",
+              "RSI architecture",
+              "Interviewer:创始人A",
+              "Interviewer:计算顾问C",
+              "Interviewer:联合创始人B",
+              "System:u-Pro"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T012",
+      "status": "pass",
+      "detail": "All 3 verification ESM scripts (verify-all, test-negative-lint, verify-workbench-playwright) present & syntax-valid",
+      "evidence": {
+        "totals": {
+          "files_checked": 3,
+          "files_found": 3,
+          "bytes": 93084,
+          "lines": 2588,
+          "chinese_chars": 540
+        },
+        "syntax_checks": [
+          {
+            "path": "bin/verify-all.mjs",
+            "ok": true,
+            "exit_code": 0
+          },
+          {
+            "path": "bin/test-negative-lint.mjs",
+            "ok": true,
+            "exit_code": 0
+          },
+          {
+            "path": "bin/verify-workbench-playwright.mjs",
+            "ok": true,
+            "exit_code": 0
+          }
+        ],
+        "files": [
+          {
+            "path": "bin/verify-all.mjs",
+            "bytes": 62336,
+            "lines": 1714,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 412,
+            "key_fields_matched": [
+              "ESM import"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "bin/test-negative-lint.mjs",
+            "bytes": 6596,
+            "lines": 213,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 126,
+            "key_fields_matched": [
+              "ESM import"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "bin/verify-workbench-playwright.mjs",
+            "bytes": 24152,
+            "lines": 661,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2,
+            "key_fields_matched": [
+              "ESM import"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T013",
+      "status": "pass",
+      "detail": "All 4 SVG+PNG diagram pairs and diagrams-manifest.json verified (IHDR dimensions > 0, PNG bytes > [已脱敏])",
+      "evidence": {
+        "svgs_and_manifest": [
+          {
+            "path": "deliverables/v1.0.0/assets/fig1-spec-dependency-dag.svg",
+            "bytes": 39045,
+            "lines": 340,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 423,
+            "key_fields_matched": [
+              "<svg>",
+              "</svg>"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig2-session-parallel-plan.svg",
+            "bytes": 40465,
+            "lines": 397,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 465,
+            "key_fields_matched": [
+              "<svg>",
+              "</svg>"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig3-data-verification-flow.svg",
+            "bytes": 40046,
+            "lines": 340,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 778,
+            "key_fields_matched": [
+              "<svg>",
+              "</svg>"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.svg",
+            "bytes": 32193,
+            "lines": 313,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1378,
+            "key_fields_matched": [
+              "<svg>",
+              "</svg>"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/diagrams-manifest.json",
+            "bytes": 3835,
+            "lines": 131,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 0,
+            "key_fields_matched": [
+              "fig1-spec-dependency-dag"
+            ],
+            "key_fields_missing": []
+          }
+        ],
+        "pngs": [
+          {
+            "path": "deliverables/v1.0.0/assets/fig1-spec-dependency-dag.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 437656,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig2-session-parallel-plan.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 336271,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig3-data-verification-flow.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 451137,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 396606,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "T014",
+      "status": "pass",
+      "detail": "deliverables/v1.0.0/workbench.html verified (283175 B, 4075 lines, 100% offline self-contained)",
+      "evidence": {
+        "totals": {
+          "files_checked": 1,
+          "files_found": 1,
+          "bytes": 283175,
+          "lines": 4075,
+          "chinese_chars": 29190
+        },
+        "files": [
+          {
+            "path": "deliverables/v1.0.0/workbench.html",
+            "bytes": 283175,
+            "lines": 4075,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 29190,
+            "key_fields_matched": [
+              "DOCTYPE html",
+              "data-tab navigation",
+              "[金额已脱敏]baseline",
+              "助理教授 correction",
+              "Topogivity correction"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T015",
+      "status": "pass",
+      "detail": "HANDOFF.md, PRODUCT_MANUAL.md, TECHNICAL_MANUAL.md, and README.md verified with 4 text metrics",
+      "evidence": {
+        "totals": {
+          "files_checked": 4,
+          "files_found": 4,
+          "bytes": 130173,
+          "lines": 746,
+          "chinese_chars": 22437
+        },
+        "files": [
+          {
+            "path": "deliverables/v1.0.0/HANDOFF.md",
+            "bytes": 44542,
+            "lines": 264,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 6039,
+            "key_fields_matched": [
+              "Seed:[金额已脱敏]",
+              "Allocation:[已脱敏]",
+              "Allocation:[已脱敏]",
+              "ROI:我1/我2/你1/你2"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/PRODUCT_MANUAL.md",
+            "bytes": 41352,
+            "lines": 199,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 9007,
+            "key_fields_matched": [
+              "Project M",
+              "workbench.html guide"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/TECHNICAL_MANUAL.md",
+            "bytes": 30827,
+            "lines": 192,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 5455,
+            "key_fields_matched": [
+              "wiki-lint command",
+              "verify-all command"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "README.md",
+            "bytes": 13452,
+            "lines": 91,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 1936,
+            "key_fields_matched": [
+              "Project M"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "T016",
+      "status": "pass",
+      "detail": "Automated Playwright verification report & PNG screenshot artifacts verified",
+      "evidence": {
+        "report_file": {
+          "exists": true,
+          "bytes": 13483,
+          "lines": 446,
+          "encoding": "utf-8",
+          "valid_utf8": true,
+          "replacement_chars": 0,
+          "chinese_chars": 98,
+          "key_fields_matched": [],
+          "key_fields_missing": []
+        },
+        "status": "pass",
+        "summary": {
+          "total": 5,
+          "pass": 5,
+          "fail": 0
+        },
+        "telemetry": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "external_requests": 0,
+          "page_error_details": [],
+          "console_error_details": [],
+          "external_request_urls": []
+        },
+        "responsive": {
+          "desktop_max_scroll_width": 1440,
+          "desktop_overflow": false,
+          "mobile_scroll_width": 390,
+          "mobile_overflow": false
+        },
+        "interactions": {
+          "tabs_discovered": 6,
+          "tabs_clicked": 6,
+          "search_triggered": true,
+          "search_query": "Topogivity",
+          "action_controls_triggered": 6,
+          "action_labels": [
+            "done",
+            "todo",
+            "blocking",
+            "questions",
+            "all",
+            "创始人A实验分支"
+          ]
+        },
+        "screenshots_verified": [
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-overview-desktop.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 364675,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-1-overview.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 202745,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-2-founders.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 228004,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-3-business-4p.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 360666,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-4-sdl-benchmark.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 395090,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-5-interview-rsi.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 340384,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-6-wiki-governance.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 389048,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-mobile.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 206207,
+            "width": 390,
+            "height": 844,
+            "bitDepth": 8,
+            "colorType": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "T017",
+      "status": "pass",
+      "detail": "3-Model Council Round-1 blind critique verified across [deliverables/v1.0.0/COUNCIL_REVIEW.md, specs/001-project-m-interview-wiki/COUNCIL.md, specs/001-project-m-interview-wiki/council.md]",
+      "evidence": {
+        "council_files": [
+          {
+            "path": "deliverables/v1.0.0/COUNCIL_REVIEW.md",
+            "bytes": 10871,
+            "lines": 47,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 245,
+            "key_fields_matched": [],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/COUNCIL.md",
+            "bytes": 11019,
+            "lines": 47,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 245,
+            "key_fields_matched": [],
+            "key_fields_missing": []
+          },
+          {
+            "path": "specs/001-project-m-interview-wiki/council.md",
+            "bytes": 11019,
+            "lines": 47,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 245,
+            "key_fields_matched": [],
+            "key_fields_missing": []
+          }
+        ],
+        "matched_model_families": [
+          "claude",
+          "gemini-hydrogen-or-pro",
+          "gemini-neon-or-carbon-or-gpt-or-deepseek"
+        ],
+        "has_round_1": true,
+        "has_blocker_ids": true
+      }
+    },
+    {
+      "id": "T018",
+      "status": "pass",
+      "detail": "Round 2 blocker convergence and v1.0.0 task ledger seal verified",
+      "evidence": {
+        "council_files": [
+          "deliverables/v1.0.0/COUNCIL_REVIEW.md",
+          "specs/001-project-m-interview-wiki/COUNCIL.md",
+          "specs/001-project-m-interview-wiki/council.md"
+        ],
+        "has_round_2": true,
+        "has_convergence_disposition": true,
+        "unresolved_blocker_detected": false
+      }
+    },
+    {
+      "id": "T019",
+      "status": "pass",
+      "detail": "Engineering Lead D SDL deep-dive, global benchmark (Lila/Ken Stanley/Periodic/A-Lab), Prompt-Pro delta & Working-Trial proposal verified (24001 Chinese chars)",
+      "evidence": {
+        "totals": {
+          "files_checked": 4,
+          "files_found": 4,
+          "bytes": 109673,
+          "lines": 568,
+          "chinese_chars": 24001
+        },
+        "files": [
+          {
+            "path": "reports/05-candidate-sdl-and-global-benchmark.md",
+            "bytes": 60838,
+            "lines": 212,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 14103,
+            "key_fields_matched": [
+              "Leader:工程负责人D",
+              "Benchmark:Lila Sciences",
+              "Ken Stanley role",
+              "Benchmark:Periodic Labs",
+              "Benchmark:A-Lab"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "skills/project-m-interview-strategist/references/sdl-global-benchmark-and-intern-pitch.md",
+            "bytes": 13960,
+            "lines": 65,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 3017,
+            "key_fields_matched": [
+              "Leader:工程负责人D",
+              "Benchmark:Lila"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/PROMPT_PRO_DELTA_SDL.md",
+            "bytes": 15456,
+            "lines": 74,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 2973,
+            "key_fields_matched": [
+              "slot:目标",
+              "slot:验收",
+              "SDL delta scope"
+            ],
+            "key_fields_missing": []
+          },
+          {
+            "path": "deliverables/v1.0.0/WORKING_TRIAL_PROPOSAL_CANDIDATE.md",
+            "bytes": 19419,
+            "lines": 217,
+            "encoding": "utf-8",
+            "valid_utf8": true,
+            "replacement_chars": 0,
+            "chinese_chars": 3908,
+            "key_fields_matched": [
+              "Leader:工程负责人D",
+              "Working trial / intern scope"
+            ],
+            "key_fields_missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "G1",
+      "status": "pass",
+      "detail": "Gate G1 passed: wiki-lint.mjs exited 0 on repo AND test-negative-lint.mjs exited 0 (malformed card rejected with exit 1)",
+      "evidence": {
+        "wiki_lint_exit_code": 0,
+        "wiki_lint_output_excerpt": "=== Project M OpenLLMWiki AST & Graph Contract Linter ===\nRoot: . | Cards: 20 (entity=11, synthesis=3, conclusion=6)\n[PASS] OpenLLMWiki contract satisfied (0 errors, 0 warnings).",
+        "negative_self_test_exit_code": 0,
+        "negative_self_test_result": {
+          "id": "NEG-01",
+          "status": "pass",
+          "detail": "wiki-lint exited 1 on malformed card as expected",
+          "evidence": {
+            "linter": "bin/wiki-lint.mjs",
+            "fixture": "entity/bad-card.md",
+            "deliberate_violations": [
+              "missing required frontmatter field: falsification_condition",
+              "Miller's Law violation: related length === 1 (expected 3..7)"
+            ],
+            "exit_code": 1,
+            "signal": null,
+            "runtime_crash_detected": false,
+            "tmp_cleaned": true,
+            "output_excerpt": "=== Project M OpenLLMWiki AST & Graph Contract Linter ===\nRoot: <USER_HOME>\\AppData\\Local\\Temp\\project-m-neg-lint-BjrUvQ | Cards: 1 (entity=1, synthesis=0, conclusion=0)\n\n[ERROR] entity/bad-card.md: Miller's Law violation: \"related\" has 1 link(s), must be between 3 and 7 inclusive\n[ERROR] entity/bad-card.md: Dangling related slug \"trunk-symmetry-band-topology\": neither exists on disk inside --root nor in canonical-terms.json\n[ERROR] entity/bad-card.md: Missing required frontmatter string field \"falsification_condition\"\n[FAIL] OpenLLMWiki contract failed with 3 error(s)."
+          }
+        }
+      }
+    },
+    {
+      "id": "G2",
+      "status": "pass",
+      "detail": "Gate G2 passed: report 03 = 27284 Chinese chars, wiki+reports = 128012 Chinese chars, total repo = 230005 Chinese chars (>= 10,000)",
+      "evidence": {
+        "threshold": 10000,
+        "report_03_chinese_chars": 27284,
+        "wiki_cards_chinese_chars": 41326,
+        "reports_chinese_chars": 86686,
+        "wiki_plus_reports_chinese_chars": 128012,
+        "repo_total_chinese_chars": 230005
+      }
+    },
+    {
+      "id": "G3",
+      "status": "pass",
+      "detail": "Gate G3 passed: [金额已脱敏]([已脱敏]/[已脱敏]) reconciled baseline, 助理教授 & Topogivity corrections, and exact PDF/DOCX byte+SHA-256 immutability verified",
+      "evidence": {
+        "source_binaries": {
+          "bp_pdf": {
+            "path": "Project M Technology BP.pdf",
+            "exists": true,
+            "bytes": 2778491,
+            "expected_bytes": 2778491,
+            "sha256": "3a9921b08110849289cb8f49f8f0cdd4c199a520360c132bf37834b653460e37",
+            "expected_sha256": "3a9921b08110849289cb8f49f8f0cdd4c199a520360c132bf37834b653460e37",
+            "ok": true
+          },
+          "interview_docx": {
+            "path": "Project M_访谈纪要_20261014.docx",
+            "exists": true,
+            "bytes": 1741854,
+            "expected_bytes": 1741854,
+            "sha256": "0a13de7d87f1086a10db41f6f32e2ea144ce71d58a1561abd67efeed51586013",
+            "expected_sha256": "0a13de7d87f1086a10db41f6f32e2ea144ce71d58a1561abd67efeed51586013",
+            "ok": true
+          }
+        },
+        "handoff_check_mode": "checked",
+        "assertions_checked": [
+          "[金额已脱敏]+ [已脱敏] + [已脱敏] in 02-business-4p-and-metrics.md (& HANDOFF.md in Wave >= 2)",
+          "助理教授 / Assistant Professor in 01-founders-knowledge-tree.md & branch-founder-a-experiment.md",
+          "Topogivity in 01-founders-knowledge-tree.md & branch-founder-b-topogivity-theory.md",
+          "Project M Technology BP.pdf === 2,778,491 B (SHA-256 verified)",
+          "Project M_访谈纪要_20261014.docx === 1,741,854 B (SHA-256 verified)"
+        ]
+      }
+    },
+    {
+      "id": "G4",
+      "status": "pass",
+      "detail": "Gate G4 passed: All 4 SVG+PNG diagram pairs exist with valid PNG IHDR dimensions and byte size > [已脱敏] B",
+      "evidence": {
+        "pngs": [
+          {
+            "path": "deliverables/v1.0.0/assets/fig1-spec-dependency-dag.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 437656,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig2-session-parallel-plan.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 336271,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig3-data-verification-flow.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 451137,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 396606,
+            "width": 1600,
+            "height": 960,
+            "bitDepth": 8,
+            "colorType": 2
+          }
+        ],
+        "svgs_checked": [
+          "deliverables/v1.0.0/assets/fig1-spec-dependency-dag.svg",
+          "deliverables/v1.0.0/assets/fig2-session-parallel-plan.svg",
+          "deliverables/v1.0.0/assets/fig3-data-verification-flow.svg",
+          "deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.svg"
+        ]
+      }
+    },
+    {
+      "id": "G5",
+      "status": "pass",
+      "detail": "Gate G5 passed: Playwright headless check verified 0 console/page errors, 0 external requests, 0 desktop/mobile overflow, and valid PNG screenshots",
+      "evidence": {
+        "report_file": {
+          "exists": true,
+          "bytes": 13483,
+          "lines": 446,
+          "encoding": "utf-8",
+          "valid_utf8": true,
+          "replacement_chars": 0,
+          "chinese_chars": 98,
+          "key_fields_matched": [],
+          "key_fields_missing": []
+        },
+        "status": "pass",
+        "summary": {
+          "total": 5,
+          "pass": 5,
+          "fail": 0
+        },
+        "telemetry": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "external_requests": 0,
+          "page_error_details": [],
+          "console_error_details": [],
+          "external_request_urls": []
+        },
+        "responsive": {
+          "desktop_max_scroll_width": 1440,
+          "desktop_overflow": false,
+          "mobile_scroll_width": 390,
+          "mobile_overflow": false
+        },
+        "interactions": {
+          "tabs_discovered": 6,
+          "tabs_clicked": 6,
+          "search_triggered": true,
+          "search_query": "Topogivity",
+          "action_controls_triggered": 6,
+          "action_labels": [
+            "done",
+            "todo",
+            "blocking",
+            "questions",
+            "all",
+            "创始人A实验分支"
+          ]
+        },
+        "screenshots_verified": [
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-overview-desktop.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 364675,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-1-overview.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 202745,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-2-founders.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 228004,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-3-business-4p.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 360666,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-4-sdl-benchmark.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 395090,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-5-interview-rsi.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 340384,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-6-wiki-governance.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 389048,
+            "width": 1440,
+            "height": 900,
+            "bitDepth": 8,
+            "colorType": 2
+          },
+          {
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-mobile.png",
+            "exists": true,
+            "valid": true,
+            "bytes": 206207,
+            "width": 390,
+            "height": 844,
+            "bitDepth": 8,
+            "colorType": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "G6",
+      "status": "pass",
+      "detail": "Gate G6 passed: 3-Model Heterogeneous Adversarial Council Round-1 & Round-2 blocker convergence verified",
+      "evidence": {
+        "council_files": [
+          "deliverables/v1.0.0/COUNCIL_REVIEW.md",
+          "specs/001-project-m-interview-wiki/COUNCIL.md",
+          "specs/001-project-m-interview-wiki/council.md"
+        ],
+        "matched_model_families": [
+          "claude",
+          "gemini-hydrogen-or-pro",
+          "gemini-neon-or-carbon-or-gpt-or-deepseek"
+        ],
+        "has_round_1": true,
+        "has_round_2": true,
+        "has_convergence_disposition": true,
+        "unresolved_blocker_detected": false
+      }
+    }
+  ]
+}

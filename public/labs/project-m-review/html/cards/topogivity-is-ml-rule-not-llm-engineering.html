@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>结论：联合创始人B Topogivity 本质是“可解释物理化学规则发现”而非 LLM Agent 软件工程，恰构筑系统架构师黄金互补位 (Topogivity Is ML Rule Discovery, Not LLM Engineering) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Conclusion 推论</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>结论：联合创始人B Topogivity 本质是“可解释物理化学规则发现”而非 LLM Agent 软件工程，恰构筑系统架构师黄金互补位 (Topogivity Is ML Rule Discovery, Not LLM Engineering)</h1>
+  <p class="details-inline">来源：conclusion/topogivity-is-ml-rule-not-llm-engineering.md</p>
+  <div class="meta-box"><div><strong>title</strong>：结论：联合创始人B Topogivity 本质是“可解释物理化学规则发现”而非 LLM Agent 软件工程，恰构筑系统架构师黄金互补位 (Topogivity Is ML Rule Discovery, Not LLM Engineering)</div><div><strong>confidence</strong>：[documented]</div><div><strong>layer</strong>：conclusion</div><div><strong>category</strong>：conclusion</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：topogivity-is-ml-rule-not-llm-engineering</div><div><strong>sources (2)</strong>：2 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#topogivity-llm-agent">结论：联合创始人B Topogivity 本质是“可解释物理化学规则发现”而非 LLM Agent 软件工程，恰构筑系统架构师黄金互补位</a><ul>
+<li><a href="#_1">核心命题与定义</a></li>
+<li><a href="#_2">证据与溯源</a></li>
+<li><a href="#_3">铁人反方辩护与失效边界</a></li>
+<li><a href="#_4">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p><em>【证据层与推断层分离声明】</em>：
+- <em>事实层 <code>[documented]</code></em>：商业计划书第 9 页将联合创始人联合创始人B（Advisor）定位为“AI 大脑总架构师：专长于固相材料理论及 AI 方法的应用，负责设计高通量材料筛选的 AI 核心算法，以及 Project M Agent 的智能决策与学习框架” [来源: 1级-内部BP <code>raw/documents/[已脱敏原始凭证]</code> Page 9]。经核查其公开同行评审学术记录，联合创始人B主攻凝聚态对称性能带拓扑理论（对称性指示器、脆弱拓扑），其最具代表性的 AI 材料交叉论文为 2023 年发表于《Nano Letters》的 <em>Topogivity: A Machine-Learned Chemical Rule for Discovering Topological Materials</em>——该工作通过监督统计学习为 54 种化学元素拟合单一标量拓扑亲和度参数（Topogivity），构建仅凭化学计量比即可手算或毫秒级初筛拓扑材料的<strong>可解释化学启发式规则</strong> [来源: 2级-DOI:10.1021/acs.nanolett.2c03307]。
+- <em>推断层 <code>[inferred]</code>（推断）</em>：BP 为适应融资路演语境，将<em>“面向物理规律发现的可解释统计机器学习（ML for Interpretable Physical Rule Discovery）”</em>与<em>“工业级多智能体编排及干湿闭环生产软件工程（LLM/Agentic Production Harness Engineering）”</em>折叠在了同一个“AI 大脑”标签之下。看清这一结构性折叠，非但不能用来在面试中质疑创始人的工程能力，反而揭示了<strong>系统与 Agentic RSI 架构师切入 Project M 最具不可替代性的黄金互补生态位</strong>。</p>
+<h2 id="_2">证据与溯源</h2>
+<ul>
+<li><em><code>Topogivity</code> 算法机理直接证据</em>：在 <code>10.1021/acs.nanolett.2c03307</code> 工作框架中，模型输入仅为材料的化学元素组成比例 $f_E$（不含三维晶格坐标，也不调用外部工具链或自然语言推理），核心输出为一张元素周期表数值映射表 $\tau_E$ 与线性分类判别函数 $g_M = \sum_E f_E \tau_E$；基础分类采用符号规则 $g_M &gt; 0$（$\text{sign}(g_M)$；注：外部预印本摘要 <code>arXiv:2202.05255</code> 另提及高通量筛选可设更高正启发式截断如 $g_M \ge 1.0$，因仓内未归档论文全文，具体截断数值标为 <code>[inferred]</code> / 仓内未核实），随后交由第一性原理 DFT 验证，用于发掘对称性指示器难以直接诊断的外尔半金属候选体系 [来源: 2级-DOI:10.1021/acs.nanolett.2c03307]。这与莱纳斯·鲍林（Linus Pauling）电负性标度一脉相承，属于极高水准的<strong>科学归纳与特征降维艺术</strong>。</li>
+<li><em>团队工程拼图分工旁证</em>：正因为联合创始人B专注于底层物理先验、化学启发式规则与统计采样目标函数设计，公司才在 2026 年 7 月专门引入 海外高校 背景的工程负责人D担任“AI 工程负责人”推进 <code>Project M Agent</code> 工程化落地，并在早期阶段 [金额已脱敏]融资预算中拨出 [已脱敏]（[金额已脱敏]）重点扩充“AI 与算法工程师、软件与平台工程师、自动化控制工程师” [来源: 1级-内部BP Page 10, 18; 1级-访谈纪要 <code>raw/documents/[已脱敏原始凭证]</code> Section 5]。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>能力维度</th>
+<th>联合创始人B学术强项（物理启发式 ML 规则发现）</th>
+<th>生产级 Agentic Harness 架构师互补项（系统与闭环工程）</th>
+<th>协同耦合产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心求解问题</td>
+<td>从已知能带数据中提炼低维、可解释物理化学判据（如 $\tau_E$、MCMC 能量项）</td>
+<td>将跨尺度异构工具（初筛→DFT→炉控→PXRD）编排为可回放、防故障的状态机</td>
+<td><code>Project M Agent</code> 生产级多保真度发现流水线</td>
+</tr>
+<tr>
+<td>输入与输出形态</td>
+<td>干净的化学式/晶体对称群张量 → 拓扑概率或自由能评分</td>
+<td>含噪文献 PDF、HPC 超算报错日志、炉台串口遥测、实验员自然语言反馈 → 受控执行指令</td>
+<td>从“静态打分脚本”进化为“7×24 容错闭环系统”</td>
+</tr>
+<tr>
+<td>抗幻觉与安全机制</td>
+<td>物理对称性代数守恒律与热力学凸包先验</td>
+<td>硬底盘安全互锁（最高温/升降温率/有毒挥发物白名单）+ 前向无泄漏回测门禁</td>
+<td>零炸管物理安全事故 + 零未来数据泄漏</td>
+</tr>
+<tr>
+<td>小样本经验进化方式</td>
+<td>理论家人工洞察重设特征与先验分布</td>
+<td>失败批次自动归因生成显式规则补丁（Soft <code>SKILL.md</code>），经历史回放验证后热挂载</td>
+<td>[已脱敏] 炉/年负样本高信噪比复利飞轮</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>最强反方辩护（Steelman）</em>：随着通用大模型（如 Claude / Gemini / DeepSeek 推理模型）代码生成能力增强，工程负责人D加几个课题组博士生用 LangGraph 或 Python 脚本把 <code>Topogivity</code>、VASP 和炉台 API 串起来，两周就能跑通 Demo，真的需要专门重兵投入“硬底盘 × 软策略确定性管线架构”吗？</li>
+<li><em>边界回应与失效条件</em>：<strong>跑通 1 次路演 Demo 需要两周，但跑通 [已脱敏] 炉次/年且不污染数据库、不烧坏炉管、不让非编程实验员罢工的生产管线，正是无数 AI4Science 初创公司倒下的坟场</strong>。在大型 UE4 工业打包管线（单次 62 分钟、跨数百个子进程与非编程策划提交）中，未经确定性门禁治理的脚本串联会导致超过 30% 的伪失败重跑与环境漂移；放到单炉耗时 100 小时以上、单炉耗材数千元的单晶实验室，任何一次脏参数下发、单位换算幻觉或失败样本漏标，烧掉的都是真金白银的 [金额已脱敏]实验室现金流与周级时间窗口。</li>
+</ul>
+<h2 id="_4">面试与决策挂钩</h2>
+<ul>
+<li><em>面试话术红线（严禁踩坑）</em>：<strong>绝对禁止</strong>在面试中带着揭短心态说出“我查了联合创始人B论文，你们其实没做过真正的 LLM Agent 工程”——这种傲慢表述会瞬间激起科学家与工程团队的防御排斥。</li>
+<li><em>高段位建设性表达模板</em>：
+  1. <em>先致敬品味</em>：主动点出自己研读过《Nano Letters》上的 <em>Topogivity</em> 论文，高度赞赏团队拒绝盲目堆砌黑盒大模型、坚持“用可解释化学启发式规则 + 物理对称性先验在零 DFT 成本下做毫秒级降维”的科学品味。
+  2. <em>再递交互补锤子</em>：顺势指出——<em>“要把这种极高信噪比的物理判据放大到年产 [已脱敏] 批次的干湿闭环，最大的敌人是异构工具链的状态漂移与人工实验反馈的非结构化损耗。我过去在大型工业构建管线与非技术操作员 Agentic RSI 底盘上沉淀的‘硬代码物理安全互锁 + 软规则确定性回放演进’，恰好能把联合创始人B和计算顾问C的物理判据零损耗地灌进创始人A实验室的每一次炉台循环里。”</em></li>
+</ul>
+<blockquote>
+<p>免责声明：本卡片引用的外部学术论文均已标注 2 级同行评审期刊 DOI，基于事实推导的面试定位建议已显式标注 <code>[inferred]</code>（推断），外部文献引用仅供参考。</p>
+</blockquote></article>
+</main>
+</body>
+</html>

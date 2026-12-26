@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>从 OpenLLMWiki 到 Project M 干湿闭环知识复利引擎综合图谱 (OpenLLMWiki-to-Project M Knowledge Engine MOC) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Synthesis MOC</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>从 OpenLLMWiki 到 Project M 干湿闭环知识复利引擎综合图谱 (OpenLLMWiki-to-Project M Knowledge Engine MOC)</h1>
+  <p class="details-inline">来源：synthesis/openllmwiki-to-project-m-knowledge-engine-moc.md</p>
+  <div class="meta-box"><div><strong>title</strong>：从 OpenLLMWiki 到 Project M 干湿闭环知识复利引擎综合图谱 (OpenLLMWiki-to-Project M Knowledge Engine MOC)</div><div><strong>confidence</strong>：[inferred]</div><div><strong>layer</strong>：synthesis</div><div><strong>category</strong>：synthesis</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：openllmwiki-to-project-m-knowledge-engine-moc</div><div><strong>sources (3)</strong>：3 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#openllmwiki-project-m-openllmwiki-to-project-m-knowledge-engine-moc">从 OpenLLMWiki 到 Project M 干湿闭环知识复利引擎综合图谱 (OpenLLMWiki-to-Project M Knowledge Engine MOC)</a><ul>
+<li><a href="#_1">核心命题与定义</a><ul>
+<li><a href="#_2">核心系统张力与架构对比矩阵</a></li>
+</ul>
+</li>
+<li><a href="#_3">证据与溯源</a></li>
+<li><a href="#_4">铁人反方辩护与失效边界</a></li>
+<li><a href="#_5">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p>本综合图谱（Map of Content，严格遵循米勒定律锚定 7 个核心节点）旨在解决Project M从“第一级火箭（科研单晶现金流与首个无人实验室闭环）”迈向“第二、三级火箭（专有数据飞轮与科学智能云）”的核心系统张力：<em>当上游数字世界拥有 <code>[金额已脱敏]</code>总库/<code>[金额已脱敏]</code>高精第一性原理计算数据及 <code>&gt;5x</code> 提速的 MCMC 条件生成能力，而下游物理世界前期 MVP 年实验产能仅有约 <code>[已脱敏]</code> 个样本（相差 40 倍至 1,100 倍）时，如何让每一炉昂贵的湿法实验（尤其是占多数的合成失败与杂相批次）产生确定性、可审计、不退化的知识复利？</em></p>
+<p>我们的核心综合裁决是：必须在联合创始人B的可解释物理化学快筛（<code>branch-founder-b-topogivity-theory</code>）、计算顾问C的高通量 DFT 数据底座与团队成员E/工程负责人D的软硬件自动化产线（<code>branch-engineering-team-upro-execution</code>）之间，架设一座由 <em>OpenLLMWiki 前向滚动回测编译层</em>（<code>openllmwiki-walk-forward-epistemology</code>）与 <em>硬底盘 × 软元技能双层非参数 RSI 控制面</em>（<code>two-layer-hard-chassis-soft-skill-rsi</code>）组成的“干湿双速知识复利引擎”。唯有通过这套引擎，才能穿透从百万虚拟晶格到真实单晶交付的死亡漏斗（<code>crystal-conversion-death-funnel</code>），用无未来泄漏的回测阻断材料与配方幻觉（<code>walk-forward-backtesting-prevents-materials-hallucination</code>），并将负面合成数据真正锻造为外部竞争者无法靠爬取公开论文复制的护城河（<code>negative-synthesis-data-is-true-defensible-moat</code>）。</p>
+<h3 id="_2">核心系统张力与架构对比矩阵</h3>
+<table>
+<thead>
+<tr>
+<th>系统博弈维度</th>
+<th>纯黑盒生成 / 传统文献 RAG 路线</th>
+<th>OpenLLMWiki + 双层非参数 RSI 知识引擎路线</th>
+<th>对 Project M 关键指标的实质影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>小样本适应速度（[已脱敏] 样本/年 vs [金额已脱敏]计算集）</strong></td>
+<td>依赖大样本重训模型权重，几十炉局部失败不足以推动梯度收敛，甚至引发灾难性遗忘</td>
+<td>快环按批次将失败归因编译为结构化增量工艺补丁（ACE Delta Playbook），单材料族系 5~10 炉即可锁定温区禁区</td>
+<td>精准匹配访谈纪要第 3 页“失败按批次更新、成功半年审慎更新底层”的双节奏战略</td>
+</tr>
+<tr>
+<td><strong>合成配方幻觉防御（结构存在 vs 可制备）</strong></td>
+<td>文献只报成功不报失败，RAG 检索相似化学式直接拼凑升温曲线，极易产出热力学亚稳或副相支配配方</td>
+<td>强制按化学族系/时间切片做前向滚动盲测（Walk-Forward），未过历史已知相图留出集回放的推荐策略禁止上炉</td>
+<td>在消耗数天炉台工时与高纯原料（如 <code>7N级 Bi2Te3</code>）前，以零耗材成本前置拦截高危废炉配方</td>
+</tr>
+<tr>
+<td><strong>实验室自动化安全性与防自毒（Safety &amp; Anti-Poisoning）</strong></td>
+<td>纯提示词约束 Agent，传感器漂移或设备报错若混入反馈环，会导致模型错误修改正常化学窗口</td>
+<td>硬代码底盘物理隔离“设备/算力故障（Tier-2 观测）”与“真实物相合成失败（Tier-1 种子）”，锁死最高温/斜率联锁</td>
+<td>保护 <code>[金额已脱敏]</code>（早期阶段 <code>[金额已脱敏]</code> 的 <code>[已脱敏]</code>）旗舰无人实验室硬件资产与实验员安全</td>
+</tr>
+<tr>
+<td><strong>跨学科团队协同与知识产权沉淀</strong></td>
+<td>工艺诀窍散落在博后个人笔记、零散 Python 脚本与聊天记录中，人员流动或某研究机构 2 年授权到期易断层</td>
+<td>四层 DAG（只读 <code>raw/</code> 谱图哈希 → 标准术语 <code>entity/</code> → 工艺对比 <code>synthesis/</code> → 可证伪 <code>conclusion/</code>）机械化强校验</td>
+<td>确保 2028 年底前高质量建成完全属于公司自有产权的计算+实验双闭环结构化知识资产</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">证据与溯源</h2>
+<ol>
+<li><em>Project M 双节奏数据回流与小样本约束实证</em> <code>[documented]</code>：<code>raw/documents/[已脱敏原始凭证]</code>（第 2–4 页）明确记录了四项关键业务事实：① 某研究机构数据库（约 <code>[金额已脱敏]</code>种材料、<code>[金额已脱敏]</code>高质量筛选集）产权归研究机构，公司前两年付费受限商业使用，训练成果归公司并需在 2028 年底形成自有开放数据库；② 前期 MVP 年产约 <code>[已脱敏]</code> 个实验样本，团队计划“按材料类别及合成方法建立子模型，围绕同类工艺中的温度梯度等关键参数进行优化，提高少量实验数据的利用效率”；③ 数据回流分快慢两档——“失败及工艺窗口反馈按批次持续更新，用于调整后续实验；成功结果先沉淀，再以约半年为周期审慎更新结构等底层数据”；④ 商业销售科研单晶（如面向约 <code>50</code> 个目标课题组、年采购 <code>[金额已脱敏]</code>、初期 <code>[金额已脱敏]</code> 营收池）时，数据回流发生在公司<em>内部研发生产环节</em>，不依赖下游客户返还器件数据。</li>
+<li><em>物理可解释规则与双引擎过滤漏斗锚点</em> <code>[documented]</code>：<code>raw/documents/[已脱敏原始凭证]</code>（第 5–11 页）与 <code>raw/documents/[已脱敏原始凭证]</code> 证实，Project M 技术架构在“靶向生成”之后专门设置了“物理现实筛选（过滤 AI 幻觉：考虑复杂度、化学合理性、结构合理性、冗余性等）”与“自动化材料合成清单（AI 合成排序）”；且联创联合创始人B助理教授的代表作 <em>Topogivity</em> 本质上是从已知拓扑材料数据中提炼<em>可解释的元素化学启发式规则</em>，而非黑盒端到端大模型，这与 OpenLLMWiki + ACE 提炼可审计、可证伪符号规则的哲学高度同源。</li>
+<li><em>OpenLLMWiki 与 AgentOS-RSI 工程验证基线</em> <code>[documented]</code> / <code>[measured]</code>：源自 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code>（9 轮前向盲测 <code>87.3%</code> 准确率、<code>bin/wiki-lint.mjs</code> 零误差静态门禁）与 <code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code>（<code>14,050</code> 行实机事件账本去噪、HMAC-SHA256 确定性回放消融、带外人类确认令牌、<code>shadow -&gt; enforced</code> 10 轮自动降级护航）。</li>
+</ol>
+<h2 id="_4">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>铁人反方辩护（Steel-man Argument）</em>：最犀利的反方质疑来自<em>早期创业公司的工程带宽分配（Resource Allocation in Seed Stage）</em>。Project M 早期阶段预算为 <code>[金额已脱敏]人民币</code>（<code>[金额已脱敏]</code>重资产投向实验室硬件，<code>[金额已脱敏]</code>覆盖整个 AI、软件、自动化与材料团队及市场拓展），且需要在 4 个月、6 个月与 9–12 个月交出硬核阶段性里程碑（访谈纪要第 7 页）以支撑下一轮融资。在此高压窗口期，若过早追求大而全的四层知识库编译规范、多模型异构盲审与复杂的 DGM 演化档案树，极易拖慢首批 20+ 种向 100+ 种单晶扩品的排产交付速度；直接用轻量级 PostgreSQL 实验表加贝叶斯优化（Bayesian Optimization, BO）跑通单一碲化物管线，或许在首年更具投入产出比。</li>
+<li><em>回应与分阶段裁剪策略</em>：这一反驳切中要害，因此将 OpenLLMWiki + RSI 迁移至 Project M 绝不能一步堆满重型治理，而应严格对齐公司里程碑做<em>最小闭环分级落地</em>：</li>
+<li><em>Month 1–4（止血与底座期）</em>：仅落地 Layer 0 只读 <code>raw/</code> 实验批次哈希归档 + 硬件故障与化学失败二元分流闸 + 最高温/斜率硬代码联锁，零额外大模型开销；</li>
+<li><em>Month 5–8（快环复利期）</em>：针对粉体固态电解质（0→1）与 <code>7N级 Bi2Te3</code> 单晶（1→10）两条主力管线，上线按批次更新的增量工艺边界卡（Delta Playbook）与历史炉次回放门禁；</li>
+<li><em>Month 9–12+（平台输出期）</em>：当自有样本突破数千炉、准备向外部科研机构交付“实验室管线与专业数据库服务（第二、三级火箭）”时，完整的四层可审计知识图谱与可视化工作台本身就转化为高溢价 B2B/B2R 商业交付物。</li>
+<li><em>失效边界</em>：若公司战略彻底放弃自动化干湿闭环平台与数据库业务、退化为纯人工经验驱动的传统单晶代工作坊，则本知识复利引擎失去战略乘数效应。</li>
+</ul>
+<h2 id="_5">面试与决策挂钩</h2>
+<ol>
+<li><em>系统架构白板推演（双速飞轮图）</em>：在面试白板上画出“快慢双环”——内环（按炉次/天级，非参数 RSI）处理湿法失败与杂相表征，经信号清洗与历史批次离线回放后，向 <code>Project M Agent</code> 注入增量温区/配比避坑条款；外环（按半年级，参数/数据库级）汇总经多次复现确认的 <code>solid</code> 级单晶结构与电子物性，经前向滚动回测无退化后更新 <code>MatterVerse</code> 自有高通量数据库与 MCMC 条件生成先验。这一张图就能把三位物理/材料科学家与两位工程负责人的工作严丝合缝地串成闭环。</li>
+<li><em>直击商业护城河本质的高阶回答</em>：当被问及“DeepMind GNoME 或微软 MatterGen 已经开源/发布了百万级晶体生成能力，Project M 的 AI 护城河到底在哪”时，引用本图谱给出精准论断——公开大模型卷的是零温真空 DFT 热力学凸包（$E_{\text{hull}}$），而工业界真正卡脖子的是有限温度、真实前驱体杂质谱与动力学竞争相下的<em>可合成性工艺窗口</em>；通过不可篡改的 <code>raw/</code> 硬件批次溯源与前向回测编译引擎，把每年 <code>[已脱敏]</code> 炉真实成败转化为机器可执行、可回放验证的工艺约束库，才是巨头无法凭纯算力跨越的物理护城河。</li>
+</ol></article>
+</main>
+</body>
+</html>

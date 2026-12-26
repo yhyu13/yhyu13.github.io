@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>面向非编程实验员的双层受控 RSI 是打通湿法单晶无人实验室最后一公里的关键桥梁 (Non-Technical Operator RSI Bridges Wet-Lab Automation) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Conclusion 推论</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>面向非编程实验员的双层受控 RSI 是打通湿法单晶无人实验室最后一公里的关键桥梁 (Non-Technical Operator RSI Bridges Wet-Lab Automation)</h1>
+  <p class="details-inline">来源：conclusion/non-technical-operator-rsi-bridges-wetlab-automation.md</p>
+  <div class="meta-box"><div><strong>title</strong>：面向非编程实验员的双层受控 RSI 是打通湿法单晶无人实验室最后一公里的关键桥梁 (Non-Technical Operator RSI Bridges Wet-Lab Automation)</div><div><strong>confidence</strong>：[inferred]</div><div><strong>layer</strong>：conclusion</div><div><strong>category</strong>：conclusion</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：non-technical-operator-rsi-bridges-wetlab-automation</div><div><strong>sources (2)</strong>：2 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#rsi">面向非编程实验员的双层受控 RSI 是打通湿法单晶无人实验室最后一公里的关键桥梁</a><ul>
+<li><a href="#_1">核心命题与定义</a></li>
+<li><a href="#_2">证据与溯源</a></li>
+<li><a href="#_3">铁人反方辩护与失效边界</a></li>
+<li><a href="#_4">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p>本原子推论卡给出一条面向 Project M 自动化实验室落地的关键工程裁决：<em>要将单晶与无机材料研发从「少数顶尖凝聚态物理学家的手工作坊（<code>20 余种</code> 单晶）」扩展为「年产 <code>[已脱敏] 个</code> 湿法样本、可模块化复制的工业级自驾驶实验室」，决不能要求一线湿法实验员、材料学博后或设备技术员直接读写 Python/Bash 脚本去维护管线，也决不能让纯文本大模型（LLM）绕过确定性代码门禁直接控制高温单晶炉与机械臂；唯一可规模化的工程桥梁是「硬代码安全底盘 × 软工艺启发式剧本（<code>SKILL.md</code> / Delta Playbook）× <code>&lt; 30 秒</code> 四要素人工确认卡」的非编程操作员受控自进化（RSI）架构</em>。</p>
+<p>在日常工程语境中，「非编程操作员受控 RSI」包含两层精确含义：
+1. <em>对操作员零代码摩擦（Zero-Code Operator UX）</em>：实验员只需用自然语言或受控图形卡片表达实验意图与表征观察（例如「这炉碲化物在 <code>620 °C</code> 保温段析出了针状富碲副相，建议下一批把降温斜率收缓」），底层参数校验、血缘绑定、任务入队与异常分诊全部由管线底座自动完成；
+2. <em>对智能体零越权裸奔（Zero-Unconstrained Agent Mutation）</em>：智能体根据失败批次归纳出的任何工艺窗口修订单，都只是只读沙箱内的「候选增量提案（Candidate Delta）」，必须先通过硬底盘的物理安全包络校验与历史样本确定性回放门禁，再经人类实验员通过带外（Out-of-Band, OOB）一次性令牌点头确认，才能晋升为下一批次的生效配方规则。</p>
+<h2 id="_2">证据与溯源</h2>
+<p>本推论由三条相互独立的实证证据链交叉收敛得出：</p>
+<ol>
+<li><em>Project M 湿法产线的真实人力结构与高维工艺记录诉求（<code>[documented]</code>）</em>：
+   - 商业计划书第七页与第十八页明确指出，真实制造世界必须完整记录并对比「原料批次、纯度与杂质谱 -&gt; 称量、球磨、压片 -&gt; 烧结/生长路径 -&gt; 晶相、副相表征 -&gt; 设备状态与失败原因」全链条数据；早期阶段 <code>[金额已脱敏]</code> 融资中 <code>[已脱敏]</code>（<code>[金额已脱敏]</code>）投向旗舰无人实验室硬件，<code>[已脱敏]</code>（<code>[金额已脱敏]</code>）用于扩充跨学科团队 [来源: 1级-raw/documents/[已脱敏原始凭证]] [来源: 1级-raw/documents/[已脱敏原始凭证]]。
+   - 访谈纪要第三页与第六页进一步证实：融资到位后，课题组毕业的材料学博士、博后与实验人员将成为湿法产线主力，且「不存在适用于所有无机材料的单一合成方法」，必须按材料类别与合成方法拆分建立子模型并按批次持续吸收失败反馈 [来源: 1级-raw/documents/[已脱敏原始凭证]]。若每一次更换助熔剂体系或修正温控曲线都需要排期等待 AI 工程师手改代码，人机协同将立刻退化为研发排期拥堵墙。</li>
+<li><em>UE4 复杂管线面向非技术策划/QA 的决策码分流实证（<code>[measured]</code>）</em>：
+   - 在 <code>&lt;UE4_PACK_PIPELINE&gt;</code> 面向非编程策划与 QA 的出包预检（<code>plan-dryrun</code>）治理中，我们通过严格的退出码与决策归属分流彻底消除了「外行误点确认放行带病任务」的事故：将未知与阻断严格拆分为 <code>incomplete(20)</code>（<em>输入或物理证据缺失</em>，如项目根路径摘要无法解析、前置构建快照不存在——<em>人类点头也无法解除，必须先补齐证据</em>）与 <code>needs_approval(11)</code>（<em>计划与安全检查全部齐备，仅差人工业务授权</em>——<em>人类点头即可立刻放行</em>）（<code>[measured]</code>）。同时规定当两类状态并存时 <code>20</code> 绝对优先于 <code>11</code>，并在诊断卡片中一次性并列列出全部缺失项，避免操作员「补完一样再跑才发现缺第二样」的挫败循环。</li>
+<li><em>AgentOS 双层受控 RSI 与通道隔离的安全实证（<code>[documented]</code> &amp; <code>[measured]</code>）</em>：
+   - <code>Skill^∞</code>（<code>arXiv:2610.35434</code>）在 <code>83 项</code> 跨领域任务基准（SkillsBench）上证实，将优化启发式封装为结构化软技能包可取得 <code>60.7%</code> 通过率（显著优于人工静态技能 <code>56.4%</code> 与旧版自动演化 <code>54.5%</code>），同时坦承纯文本指令缺乏顺序强制力与防子域退化能力 [来源: 2级-arXiv:2610.35434 (Skill^∞, 2026)]。
+   - 在 AgentOS <code>v1.0.0</code> 加固实践中，通过架构级拆分 <code>'human-ui-verified'</code>（经鉴权 UI 签发的人类真实反馈）与 <code>'agent-tool-call'</code>（模型工具调用轨迹），从 <code>14,050 行</code> 原始事件中滤除 <code>96.6%</code> 噪音并彻底阻断被动探针自毒；由底盘独占执行 <code>run_replay</code> 生成模型不可伪造的 HMAC-SHA256 回放签名；最终把呈现给人类审批者的界面浓缩为单条审阅耗时 <code>&lt; 30 秒</code> 的<em>四要素证据决策卡</em>，辅以 <code>&lt; 5 秒</code> 快照一键回滚与 <code>10 轮</code> 异常自动降级保护（<code>[documented]</code>）。迁移至湿法多工位平板场景时，审批通道进一步由桌面单机回环（<code>127.0.0.1</code>）升级为实验室隔离局域网双向证书与身份鉴权（<code>mTLS</code> 设备证书 + <code>OIDC/RBAC</code> 角色权限），且离线 <code>run_replay</code> 严格限定为<em>默认拒止安全包络合规性与历史正负账本无矛盾核验</em>（不冒充未实烧配方的物理良率证明）。</li>
+</ol>
+<h2 id="_3">铁人反方辩护与失效边界</h2>
+<p><em>最强反方辩护（Steelman）</em>：
+- <em>反方路径 A（传统工业 LIMS / PLC 固定表单派）</em>：「既然实验室安全红线如此严格，为什么不直接采购一套传统实验室信息管理系统（LIMS），用写死的下拉菜单和 SQL 表单让技术员填表，完全砍掉 Agent 与 RSI？」
+- <em>反方路径 B（全黑灯纯自主强化学习派）</em>：「既然目标是『无人实验室（Self-Driving Lab）』，保留人类 <code>&lt; 30 秒</code> 确认卡岂不是拖慢了 <code>24 小时</code> 连续排产的吞吐上限？」</p>
+<p><em>失效边界与逐条批驳</em>：
+1. <em>为何传统静态 LIMS 表单在前沿拓扑材料探索中必败</em>：传统 LIMS 适用于工艺早已定型的成熟晶圆厂或标准检测线；但<a href="branch-founder-a-experiment.html">创始人A老师主导的前沿单晶探索</a>横跨助熔剂法（Flux）、化学气相输运（CVT）、固相烧结粉体探索及二维范德瓦尔斯剥离晶系（如高迁移率 $\text{GdTe}_3$ 与 <code>7N 级</code> $\text{Bi}_2\text{Te}_3$）[来源: 2级-Science Advances 6, eaay6407 (2020)] [来源: 1级-raw/documents/[已脱敏原始凭证]]，每个新晶系的失败模态（石英管腐蚀、助熔剂包晶反应、孪晶取向偏离、挥发分逃逸）都在动态长出新维度。写死的 SQL 表单每改一次字段都要全栈工程师排期改表，最终迫使实验员把最珍贵的失败细节写回纸质实验本或自由备注栏，导致<a href="negative-synthesis-data-is-true-defensible-moat.html">负样本数据护城河</a>彻底断流。
+2. <em>为何在 <code>[已脱敏] 样本/年</code> 阶段不能取消带外人类确认卡</em>：在已知相图且无挥发爆炸风险的窄参数网格扫描（例如同配方仅在 <code>±5 °C</code> 安全窄窗内做平行重复寻优）中，系统确实可以在人类预先签发「批次包络授权令牌」后全自动连跑——这正是本推论的<em>合理退让边界</em>。但只要涉及<em>跨晶系新配方首次进炉、失败归因改写工艺剧本（<code>SKILL.md</code> 晋升）或逼近硬件压力/温度包络边缘</em>，<code>&lt; 30 秒</code> 的带外人类确认卡就是以忽略不计的时间成本（占数天炉期的万分之一以下）换取零炸炉事故与高信噪比专家标注的最优解。</p>
+<h2 id="_4">面试与决策挂钩</h2>
+<p>在面试白板推演环节，可直接画出面向 Project M 湿法实验员的<em>「<code>&lt; 30 秒</code> 四要素工艺进化确认卡」</em>原型结构：</p>
+<table>
+<thead>
+<tr>
+<th>卡片槽位</th>
+<th>面向实验员展示的人话内容（零代码/零 JSON）</th>
+<th>底层硬代码底盘自动锁定的机器凭证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 触发批次与失败表征</td>
+<td>「批次 <code>#BT-042</code>（掺杂碲化物助熔剂生长）：XRD 检出 <code>18.4%</code> 富碲杂相，残余电阻比低于目标阈值」</td>
+<td>绑定原始 XRD 衍射谱文件 SHA-256、前驱体批次号与炉温实测曲线日志</td>
+</tr>
+<tr>
+<td>2. 候选工艺窗口 Delta</td>
+<td>「建议将高温均质段延长 <code>4 小时</code>，跨越包晶点降温速率由 <code>3 °C/h</code> 下调至 <code>1.2 °C/h</code>（附历史 <code>3 炉</code> 同族对比）」</td>
+<td>仅生成结构化参数 Diff 与上一版 <code>previousEntrySnapshot</code> 快照指针</td>
+</tr>
+<tr>
+<td>3. 硬底盘安全与回溯门禁</td>
+<td>「已认证 <code>(Te助熔剂, 石英管+氧化铝内衬, 高真空)</code> 包络 [绿灯]；最高温 <code>850 °C &lt; 1,150 °C</code> [绿灯]；同族 <code>12 批</code> 历史正样本零冲突 [绿灯]」</td>
+<td>默认拒止（Default-Deny）兼容表校验 + 回溯一致性 HMAC-SHA256 <code>replayDigest</code>（仅授前瞻实烧准入，缺称量证据则判 <code>incomplete(20)</code> 置灰）</td>
+</tr>
+<tr>
+<td>4. 带外一键裁决动作</td>
+<td><code>[批准进入前瞻实烧并排入 3 号炉]</code> / <code>[仅作单管影子对照试跑]</code> / <code>[驳回并语音/点选真实败因]</code></td>
+<td>经实验室隔离局域网 <code>mTLS + OIDC/RBAC</code> 终端签发一次性带外确认令牌（<code>humanApprovalToken</code>），驳回理由直入负样本观察池</td>
+</tr>
+</tbody>
+</table></article>
+</main>
+</body>
+</html>

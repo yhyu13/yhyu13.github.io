@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>无机晶体从虚拟生成到工业量产的死亡转化漏斗 (Crystal Conversion Death Funnel) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Entity 卡</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>无机晶体从虚拟生成到工业量产的死亡转化漏斗 (Crystal Conversion Death Funnel)</h1>
+  <p class="details-inline">来源：entity/crystal-conversion-death-funnel.md</p>
+  <div class="meta-box"><div><strong>title</strong>：无机晶体从虚拟生成到工业量产的死亡转化漏斗 (Crystal Conversion Death Funnel)</div><div><strong>confidence</strong>：[documented]</div><div><strong>layer</strong>：entity</div><div><strong>category</strong>：business</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：crystal-conversion-death-funnel</div><div><strong>sources (3)</strong>：3 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#_1">无机晶体从虚拟生成到工业量产的死亡转化漏斗</a><ul>
+<li><a href="#_2">核心命题与定义</a><ul>
+<li><a href="#_3">四阶转化漏斗与数据底座对照</a></li>
+</ul>
+</li>
+<li><a href="#_4">证据与溯源</a></li>
+<li><a href="#_5">铁人反方辩护与失效边界</a></li>
+<li><a href="#_6">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_2">核心命题与定义</h2>
+<p>当前 AI 材料赛道的核心商业误区是将“生成虚拟晶格坐标的数量”等同于“发现新材料”。事实上，从生成式模型输出的百万级候选结构到真正走入实体工业的功能材料之间，横亘着一条总转化率低于 <em>0.001%</em> 的四阶死亡转化漏斗。热力学零温近似下的能量极小值绝不等于现实高温相变动力学中的可成相性，更不等于受杂质谱、降温梯度与缺陷态支配的宏观电学或量子输运性能。谁能卡住漏斗颈部的“高通量物理合成与表征验证”，谁就掌握了下游商业定价权。</p>
+<h3 id="_3">四阶转化漏斗与数据底座对照</h3>
+<table>
+<thead>
+<tr>
+<th>漏斗层级</th>
+<th>数量规模</th>
+<th>相对顶层留存率</th>
+<th>关键筛选机制与淘汰死因</th>
+<th>数据来源标注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底座参照：某研究机构高通量库</td>
+<td>550 万种（含 [金额已脱敏]高精集）</td>
+<td>独立底座</td>
+<td>计算顾问C团队构效映射资源，按计算质量筛出 [金额已脱敏]高精度全能带结构 DFT 数据</td>
+<td><code>[documented]</code></td>
+</tr>
+<tr>
+<td>历史参照：人类实验已知稳定无机晶体</td>
+<td>约 2 万种</td>
+<td>历史基准</td>
+<td>百年实验室试错沉淀的稳定无机晶体结构原型（GNoME 扩展后稳定池达 42.1 万种）</td>
+<td><code>[documented]</code></td>
+</tr>
+<tr>
+<td>第一阶：全网 AI 虚拟结构生成总池</td>
+<td>&gt;220 万种</td>
+<td>100.0%</td>
+<td>大量存在异常价态、原子排列幻觉，99% 缺乏目标物性指向与可执行合成配方</td>
+<td><code>[documented]</code></td>
+</tr>
+<tr>
+<td>第二阶：第一性原理可算/具潜在性能集</td>
+<td>4.8 万种</td>
+<td>约 2.1%（精确比 2.18%）</td>
+<td>传统密度泛函理论（DFT，即求解电子结构近似方程的计算方法）可评估，但无温区工艺窗口</td>
+<td><code>[documented]</code></td>
+</tr>
+<tr>
+<td>第三阶：实验室可合成/MVP 年吞吐批次</td>
+<td>约 [已脱敏] 种（批次/年）</td>
+<td>约 0.2%（精确比 0.23%）</td>
+<td>受竞争副相、挥发失配与冷却动力学淘汰；多含杂相、缺陷高，面临工艺放大死谷</td>
+<td><code>[documented]</code></td>
+</tr>
+<tr>
+<td>第四阶：真正进入工业级规模应用新材料</td>
+<td>仅数十种</td>
+<td>&lt;0.001%（以 20 种计约 0.0009%）</td>
+<td>历经 3–7 年纯度一致性、服役寿命、供应链成本与下游器件导入认证后的极窄出口</td>
+<td><code>[documented]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">证据与溯源</h2>
+<ol>
+<li><em>商业计划书与路演校对基线</em>：商业计划书第 5 页明确列出“实验已知的稳定晶体结构：~2 万种；第一性原理计算方法将稳定晶体结构扩展至：4.8 万种；像谷歌 GNoME 这样的 AI 工具，将稳定晶体结构的数量扩展至：42.1 万种，而材料总数则达到 220 万种” <code>[documented]</code> <code>[来源: 2级-raw/documents/[已脱敏原始凭证]]</code>。经三方一致性审计定稿的 V4 路演稿第 04 页将漏斗四阶固定为 <code>2,200,000+ (100%)</code> → <code>48,000 (2.1%)</code> → <code>~[已脱敏] (0.2%)</code> → <code>仅数十种 (&lt;0.001%)</code> <code>[documented]</code> <code>[来源: 2级-raw/documents/[已脱敏原始凭证]]</code>。</li>
+<li><em>数字端逆向收敛效率</em>：访谈纪要第 2–3 页指出，公司依托某研究机构 550 万种材料及 20 万种高精度计算数据集，采用马尔可夫链蒙特卡罗（MCMC，一种在概率空间按目标分布定向采样的统计方法）耦合条件生成方案，给定电磁物性或无贵金属约束后，条件生成效率达到同类方法的 5 倍以上，从漏斗入口处削减无目的盲筛 <code>[documented]</code> <code>[来源: 2级-raw/documents/[已脱敏原始凭证]]</code>。</li>
+<li><em>外部学术争议对漏斗瓶颈的独立印证</em>：2023 年底谷歌 DeepMind 发表 GNoME（相对旧凸包预测 [金额已脱敏]候选晶体结构、更新内部凸包后确认 [金额已脱敏]新增稳定结构，与既有计算库约 [金额已脱敏]稳定集去重合入后使已知稳定池达 [金额已脱敏]）及伯克利国家实验室发表 A-Lab（宣称 17 天自动合成 58 个目标中的 41 种新化合物）后，固态化学权威 Anthony Cheetham 与 Ram Seshadri 在 <em>Chemistry of Materials</em>（2024）撰文指出 GNoME 充斥已知结构简单离子替换与违背化学常识的氧化态幻觉，几乎缺乏兼具新颖性、可信度与实用性的证据；伦敦大学学院 Robert Palgrave 与海外高校 Leslie 海外课题组 等学者（2024）进一步复核 A-Lab 原始衍射图谱，证实其自动化粉末 XRD 算法严重误判物相，所谓新化合物多数实为已知物相或无序固溶体混合物 <code>[来源: 2级-Merchant et al. Nature 2023 / Cheetham &amp; Seshadri Chem. Mater. 2024 / Palgrave et al. 2024]</code>。这一国际公案直接证明：没有资深晶体学家把关与高信噪比表征反馈，纯算法端扩充漏斗顶层毫无商业交付价值。</li>
+</ol>
+<h2 id="_5">铁人反方辩护与失效边界</h2>
+<p>反方最有力的质疑是：<em>既然漏斗颈部受制于物理炉台与慢速晶体生长（单炉周期长达数天），那么 Project M 每年 [已脱敏] 个实验样本的物理吞吐量相对于 [金额已脱敏]高精度计算数据依然只是沧海一粟（仅占 2.5%），如何证明湿法闭环能显著改变漏斗斜率？</em></p>
+<ul>
+<li><em>物理吞吐天花板</em>：访谈纪要第 3 页坦承“前期 MVP 规划年产约 [已脱敏] 个实验样本，相对 20 万种计算数据仍较少” <code>[documented]</code>。如果 [已脱敏] 个样本均匀撒向全元素周期表，样本密度远不足以训练通用合成大模型。</li>
+<li><em>生效边界条件</em>：Project M 的破局前提是必须在 <em>单一高价值子族</em>（如碲化物拓扑单晶或特定氧化物/硫化物固态电解质）内建立高密度局部子模型，利用联合创始人B的 Topogivity 化学启发式快筛与计算顾问C的高精能带库先在数字端砍掉 98% 无关空间，再把宝贵的 [已脱敏] 批次物理炉时集中投向同一工艺族的温度梯度与配比边界探索。一旦战线过早铺开至十余种截然不同的合成设备体系，小样本迁移学习将面临失效风险 <code>[inferred]</code>。</li>
+</ul>
+<h2 id="_6">面试与决策挂钩</h2>
+<p>面对算法与工程团队（工程负责人D、联合创始人B）及实验负责人（创始人A），应主动引用 <em>A-Lab 自动 XRD 误判风波</em> 作为切入点：</p>
+<ul>
+<li>强调死亡漏斗中最危险的不是“合成失败”，而是“把杂相误判为成功新相并污染底层训练集”（假阳性回流）。</li>
+<li>提出在自动化表征入库前设立确定性质量门禁（Gate）：将自动 XRD 精修残差、副相峰占比与人工晶体学抽检分级挂钩，仿照金融前向回测（Walk-Forward）隔离实验批次，确保进入半年周期底层模型更新的每一个正负样本都具备可追溯的物理置信度。</li>
+</ul></article>
+</main>
+</body>
+</html>

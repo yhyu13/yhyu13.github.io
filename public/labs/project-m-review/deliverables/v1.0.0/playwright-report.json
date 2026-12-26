@@ -1,0 +1,445 @@
+{
+  "generated_at": "2026-12-25T17:31:10.373Z",
+  "status": "pass",
+  "target_html": "deliverables/v1.0.0/workbench.html",
+  "browser": {
+    "engine": "chromium",
+    "module_resolution": "global-node-modules:playwright",
+    "launch_mode": "playwright-bundled-chromium",
+    "executable_name": "chrome.exe"
+  },
+  "summary": {
+    "total": 5,
+    "pass": 5,
+    "fail": 0
+  },
+  "telemetry": {
+    "page_errors": 0,
+    "console_errors": 0,
+    "external_requests": 0,
+    "page_error_details": [],
+    "console_error_details": [],
+    "external_request_urls": []
+  },
+  "responsive": {
+    "desktop": {
+      "viewport": "1440x900",
+      "initial_scroll_width": 1440,
+      "max_scroll_width": 1440,
+      "overflow": false,
+      "per_tab": [
+        {
+          "index": 1,
+          "tab_key": "overview",
+          "label": "01Spec 总览与北极星",
+          "scroll_width": 1440,
+          "overflow": false,
+          "screenshot": {
+            "label": "tab:overview",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-1-overview.png",
+            "bytes": 202745,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          }
+        },
+        {
+          "index": 2,
+          "tab_key": "founders",
+          "label": "02创始人知识树与纠偏",
+          "scroll_width": 1440,
+          "overflow": false,
+          "screenshot": {
+            "label": "tab:founders",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-2-founders.png",
+            "bytes": 228004,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          }
+        },
+        {
+          "index": 3,
+          "tab_key": "business-4p",
+          "label": "034P 商业与死亡漏斗",
+          "scroll_width": 1440,
+          "overflow": false,
+          "screenshot": {
+            "label": "tab:business-4p",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-3-business-4p.png",
+            "bytes": 360666,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          }
+        },
+        {
+          "index": 4,
+          "tab_key": "sdl-benchmark",
+          "label": "04工程负责人D & 全球 SDL 对标",
+          "scroll_width": 1440,
+          "overflow": false,
+          "screenshot": {
+            "label": "tab:sdl-benchmark",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-4-sdl-benchmark.png",
+            "bytes": 395090,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          }
+        },
+        {
+          "index": 5,
+          "tab_key": "interview-rsi",
+          "label": "05UE4×RSI 面试战情室",
+          "scroll_width": 1440,
+          "overflow": false,
+          "screenshot": {
+            "label": "tab:interview-rsi",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-5-interview-rsi.png",
+            "bytes": 340384,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          }
+        },
+        {
+          "index": 6,
+          "tab_key": "wiki-governance",
+          "label": "0620 卡图谱与门禁盲审",
+          "scroll_width": 1440,
+          "overflow": false,
+          "screenshot": {
+            "label": "tab:wiki-governance",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-6-wiki-governance.png",
+            "bytes": 389048,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          }
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "scroll_width": 390,
+      "overflow": false
+    }
+  },
+  "interactions": {
+    "tabs_discovered": 6,
+    "tabs_clicked": 6,
+    "search_triggered": true,
+    "search_query": "Topogivity",
+    "action_controls_triggered": 6,
+    "action_labels": [
+      "done",
+      "todo",
+      "blocking",
+      "questions",
+      "all",
+      "创始人A实验分支"
+    ]
+  },
+  "screenshots": [
+    {
+      "label": "desktop-overview",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-overview-desktop.png",
+      "bytes": 364675,
+      "width": 1440,
+      "height": 900,
+      "valid_png_ihdr": true
+    },
+    {
+      "label": "tab:overview",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-1-overview.png",
+      "bytes": 202745,
+      "width": 1440,
+      "height": 900,
+      "valid_png_ihdr": true
+    },
+    {
+      "label": "tab:founders",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-2-founders.png",
+      "bytes": 228004,
+      "width": 1440,
+      "height": 900,
+      "valid_png_ihdr": true
+    },
+    {
+      "label": "tab:business-4p",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-3-business-4p.png",
+      "bytes": 360666,
+      "width": 1440,
+      "height": 900,
+      "valid_png_ihdr": true
+    },
+    {
+      "label": "tab:sdl-benchmark",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-4-sdl-benchmark.png",
+      "bytes": 395090,
+      "width": 1440,
+      "height": 900,
+      "valid_png_ihdr": true
+    },
+    {
+      "label": "tab:interview-rsi",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-5-interview-rsi.png",
+      "bytes": 340384,
+      "width": 1440,
+      "height": 900,
+      "valid_png_ihdr": true
+    },
+    {
+      "label": "tab:wiki-governance",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-6-wiki-governance.png",
+      "bytes": 389048,
+      "width": 1440,
+      "height": 900,
+      "valid_png_ihdr": true
+    },
+    {
+      "label": "mobile-390x844",
+      "path": "deliverables/v1.0.0/assets/screenshots/workbench-mobile.png",
+      "bytes": 206207,
+      "width": 390,
+      "height": 844,
+      "valid_png_ihdr": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "PW-DESKTOP-01",
+      "status": "pass",
+      "detail": "Desktop 1440x900 loaded with zero horizontal overflow (scrollWidth=1440 <= 1440)",
+      "evidence": {
+        "viewport": "1440x900",
+        "scroll_width": 1440,
+        "screenshot": {
+          "label": "desktop-overview",
+          "path": "deliverables/v1.0.0/assets/screenshots/workbench-overview-desktop.png",
+          "bytes": 364675,
+          "width": 1440,
+          "height": 900,
+          "valid_png_ihdr": true
+        }
+      }
+    },
+    {
+      "id": "PW-TABS-02",
+      "status": "pass",
+      "detail": "Clicked through all 6 [data-tab] views with 0 horizontal overflow (max scrollWidth=1440 <= 1440)",
+      "evidence": {
+        "tabs_discovered": 6,
+        "tabs_clicked": 6,
+        "search_triggered": true,
+        "search_query": "Topogivity",
+        "action_controls_triggered": 6,
+        "action_labels": [
+          "done",
+          "todo",
+          "blocking",
+          "questions",
+          "all",
+          "创始人A实验分支"
+        ],
+        "per_tab": [
+          {
+            "index": 1,
+            "tab_key": "overview",
+            "label": "01Spec 总览与北极星",
+            "scroll_width": 1440,
+            "overflow": false,
+            "screenshot": {
+              "label": "tab:overview",
+              "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-1-overview.png",
+              "bytes": 202745,
+              "width": 1440,
+              "height": 900,
+              "valid_png_ihdr": true
+            }
+          },
+          {
+            "index": 2,
+            "tab_key": "founders",
+            "label": "02创始人知识树与纠偏",
+            "scroll_width": 1440,
+            "overflow": false,
+            "screenshot": {
+              "label": "tab:founders",
+              "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-2-founders.png",
+              "bytes": 228004,
+              "width": 1440,
+              "height": 900,
+              "valid_png_ihdr": true
+            }
+          },
+          {
+            "index": 3,
+            "tab_key": "business-4p",
+            "label": "034P 商业与死亡漏斗",
+            "scroll_width": 1440,
+            "overflow": false,
+            "screenshot": {
+              "label": "tab:business-4p",
+              "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-3-business-4p.png",
+              "bytes": 360666,
+              "width": 1440,
+              "height": 900,
+              "valid_png_ihdr": true
+            }
+          },
+          {
+            "index": 4,
+            "tab_key": "sdl-benchmark",
+            "label": "04工程负责人D & 全球 SDL 对标",
+            "scroll_width": 1440,
+            "overflow": false,
+            "screenshot": {
+              "label": "tab:sdl-benchmark",
+              "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-4-sdl-benchmark.png",
+              "bytes": 395090,
+              "width": 1440,
+              "height": 900,
+              "valid_png_ihdr": true
+            }
+          },
+          {
+            "index": 5,
+            "tab_key": "interview-rsi",
+            "label": "05UE4×RSI 面试战情室",
+            "scroll_width": 1440,
+            "overflow": false,
+            "screenshot": {
+              "label": "tab:interview-rsi",
+              "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-5-interview-rsi.png",
+              "bytes": 340384,
+              "width": 1440,
+              "height": 900,
+              "valid_png_ihdr": true
+            }
+          },
+          {
+            "index": 6,
+            "tab_key": "wiki-governance",
+            "label": "0620 卡图谱与门禁盲审",
+            "scroll_width": 1440,
+            "overflow": false,
+            "screenshot": {
+              "label": "tab:wiki-governance",
+              "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-6-wiki-governance.png",
+              "bytes": 389048,
+              "width": 1440,
+              "height": 900,
+              "valid_png_ihdr": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "PW-MOBILE-03",
+      "status": "pass",
+      "detail": "Mobile 390x844 verified with zero horizontal overflow (scrollWidth=390 <= 390)",
+      "evidence": {
+        "viewport": "390x844",
+        "scroll_width": 390,
+        "screenshot": {
+          "label": "mobile-390x844",
+          "path": "deliverables/v1.0.0/assets/screenshots/workbench-mobile.png",
+          "bytes": 206207,
+          "width": 390,
+          "height": 844,
+          "valid_png_ihdr": true
+        }
+      }
+    },
+    {
+      "id": "PW-OFFLINE-04",
+      "status": "pass",
+      "detail": "Offline runtime hygiene verified: 0 pageerror, 0 console.error, 0 external HTTP/HTTPS requests",
+      "evidence": {
+        "page_errors": 0,
+        "console_errors": 0,
+        "external_requests": 0,
+        "page_error_details": [],
+        "console_error_details": [],
+        "external_request_urls": []
+      }
+    },
+    {
+      "id": "PW-SCREENSHOTS-05",
+      "status": "pass",
+      "detail": "All 8 captured PNG screenshots verified via IHDR binary header (> [已脱敏] B each)",
+      "evidence": {
+        "count": 8,
+        "screenshots": [
+          {
+            "label": "desktop-overview",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-overview-desktop.png",
+            "bytes": 364675,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          },
+          {
+            "label": "tab:overview",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-1-overview.png",
+            "bytes": 202745,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          },
+          {
+            "label": "tab:founders",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-2-founders.png",
+            "bytes": 228004,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          },
+          {
+            "label": "tab:business-4p",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-3-business-4p.png",
+            "bytes": 360666,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          },
+          {
+            "label": "tab:sdl-benchmark",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-4-sdl-benchmark.png",
+            "bytes": 395090,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          },
+          {
+            "label": "tab:interview-rsi",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-5-interview-rsi.png",
+            "bytes": 340384,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          },
+          {
+            "label": "tab:wiki-governance",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-tab-6-wiki-governance.png",
+            "bytes": 389048,
+            "width": 1440,
+            "height": 900,
+            "valid_png_ihdr": true
+          },
+          {
+            "label": "mobile-390x844",
+            "path": "deliverables/v1.0.0/assets/screenshots/workbench-mobile.png",
+            "bytes": 206207,
+            "width": 390,
+            "height": 844,
+            "valid_png_ihdr": true
+          }
+        ]
+      }
+    }
+  ]
+}
