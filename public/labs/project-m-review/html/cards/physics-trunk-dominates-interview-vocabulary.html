@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>结论：凝聚态拓扑物理主干统治面试话语体系，工程候选人必须完成“物理术语→管线数据结构”双向对齐 (Physics Trunk Dominates Interview Vocabulary) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Conclusion 推论</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>结论：凝聚态拓扑物理主干统治面试话语体系，工程候选人必须完成“物理术语→管线数据结构”双向对齐 (Physics Trunk Dominates Interview Vocabulary)</h1>
+  <p class="details-inline">来源：conclusion/physics-trunk-dominates-interview-vocabulary.md</p>
+  <div class="meta-box"><div><strong>title</strong>：结论：凝聚态拓扑物理主干统治面试话语体系，工程候选人必须完成“物理术语→管线数据结构”双向对齐 (Physics Trunk Dominates Interview Vocabulary)</div><div><strong>confidence</strong>：[inferred]</div><div><strong>layer</strong>：conclusion</div><div><strong>category</strong>：conclusion</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：physics-trunk-dominates-interview-vocabulary</div><div><strong>sources (2)</strong>：2 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#_1">结论：凝聚态拓扑物理主干统治面试话语体系，工程候选人必须完成“物理术语→管线数据结构”双向对齐</a><ul>
+<li><a href="#_2">核心命题与定义</a></li>
+<li><a href="#_3">证据与溯源</a></li>
+<li><a href="#_4">铁人反方辩护与失效边界</a></li>
+<li><a href="#_5">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_2">核心命题与定义</h2>
+<p><em>【证据层与推断层分离声明】</em>：
+- <em>事实层 <code>[documented]</code></em>：Project M 初始股权中三位凝聚态物理学家（创始人A、计算顾问C、联合创始人B）合计持股 [已脱敏]（内部 [已脱敏]），技术架构从 [金额已脱敏]/[金额已脱敏]电子能带数据库、<code>Topogivity</code> / MCMC 条件生成，到 20 余种量子单晶及 7N 级 $\text{Bi}_2\text{Te}_3$ 碲化物单晶管线，全部生长在“对称性 → 能带拓扑 → 第一性原理 DFT → 单晶生长与量子输运”这一共同物理主干之上 [来源: 1级-内部BP <code>raw/documents/[已脱敏原始凭证]</code> Page 8–11; 1级-访谈纪要 <code>raw/documents/[已脱敏原始凭证]</code> Section 2, 3, 6]。
+- <em>推断层 <code>[inferred]</code>（推断）</em>：在持股 [已脱敏] 的科学家主导型硬科技初创公司中，技术面试的隐性筛选标准绝不是候选人能否背诵通用大模型八股文，而是<strong>候选人能否听懂创始人的物理主干高频词汇，并在不越界冒充物理学家的前提下，将其精准映射为确定性管线门禁（Pipeline Gates）、数据结构（Schema）与失败归因状态机</strong>。不能完成这一双向翻译的纯软件候选人，会被迅速判定为“听不懂业务语言、落地沟通成本过高”。</p>
+<h2 id="_3">证据与溯源</h2>
+<ul>
+<li><em>组织权力与评价坐标系证据</em>：访谈纪要第 1 页与第 7 页显示，即便在面向投资机构的商业尽调中，也是由创始人创始人A（物理世界总负责人）与 AI 工程负责人工程负责人D亲自出面讲解数据库电子能带精度、MCMC 5 倍效率、粉体物相探索与单晶温度梯度优化；科学家团队掌握 [已脱敏] 股权与核心实验/数据资产定义权 [来源: 1级-访谈纪要 Section 1, 2, 6]。</li>
+<li><em>跨学科沟通断层高频词证据</em>：在三位联创的代表作（$\text{GdTe}_3$ <em>Science Advances</em> 2020、$\text{TaAs}$ <em>PRX</em> 2015、<code>Materiae</code> <em>Nature</em> 2019、对称性指示器 <em>Nat. Commun.</em> 2017、<code>Topogivity</code> <em>Nano Lett.</em> 2023、<code>PXRDGen</code> <em>Nat. Commun.</em> 2025）与 BP 技术页中，反复出现 8 个决定系统输入输出契约的核心物理量：<em>空间群（Space Group）、能带反演（Band Inversion）、对称性指示器（Symmetry Indicator）、Wannier 函数、凸包距离（$E_{\text{hull}}$）、助熔剂法（Flux Growth）、XRD/Laue 定向、残余电阻比（RRR）与载流子迁移率</em> [来源: 2级-DOI:10.1038/s41586-019-0944-6; 2级-DOI:10.1021/acs.nanolett.2c03307; 2级-DOI:10.1126/sciadv.aay6407]。</li>
+<li><em>工程映射等价性证据</em>：每一个凝聚态物理概念在软件架构中都有严格的确定性等价物——例如空间群等价于<em>晶体图数据的对称等价类去重哈希键（Canonical Deduplication Key）</em>；$E_{\text{hull}}$（单位：meV/atom）等价于<em>静态热力学准入阈值门禁（Admission Threshold Gate）</em>；助熔剂升降温曲线等价于<em>带硬件安全上下界约束的分段时序配方配置（Time-Series Recipe JSON）</em>；PXRD 杂相峰等价于<em>编译/构建产物中的回归报错特征码（Failure Signature）</em>。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>面试高频物理词</th>
+<th>物理学家耳中的含义</th>
+<th>系统工程师应立即对齐的管线语义</th>
+<th>错误应对（踩雷）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间群（1–230）</td>
+<td>晶格三维旋转/平移/反演对称操作集合</td>
+<td>结构等价类去重索引键 + 生成模型几何硬约束</td>
+<td>误当成普通三维点云坐标，不做对称性规范化导致重复跑 DFT</td>
+</tr>
+<tr>
+<td>凸包距离 $E_{\text{hull}}$</td>
+<td>相对竞争稳定相的热力学分解能（meV/atom）</td>
+<td>静态热力学初筛软门禁（$E_{\text{hull}}$ 低未必能长出，太高极难稳态存在）</td>
+<td>误以为 $E_{\text{hull}} = 0$ 就代表实验室 100% 能合成出来</td>
+</tr>
+<tr>
+<td>助熔剂法（Flux）</td>
+<td>用低熔点金属/盐熔解高熔点组分缓冷析晶</td>
+<td>多段温控时序参数空间 + 离心分离温度窗口状态机</td>
+<td>误以为所有无机合成都是粉末混匀压片一锅烧结</td>
+</tr>
+<tr>
+<td>RRR 与迁移率</td>
+<td>$\rho(300\text{ K})/\rho(2\text{ K})$ 及电子散射纯净度指标</td>
+<td>单晶交付分级 QA 终验指标（7N 高纯单晶的自动化验收断言）</td>
+<td>只谈模型预测 Loss，完全不知道物理样品交付怎么判合格</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>最强反方辩护（Steelman）</em>：软件平台工程师强行在世界级物理学家面前拽物理名词，万一用错一个概念（比如把拓扑绝缘体的体能隙和表面金属性说反，或者把助熔剂法和化学气相输运法混为一谈），岂不是弄巧成拙、暴露外行底色？不如老老实实只讲分布式系统与大模型调用。</li>
+<li><em>边界回应与安全护栏</em>：这正是<em>“对齐接口语义”</em>与<em>“冒充物理权威”</em>的本质区别！正确的策略是<strong>“守住黑盒边界，打通输入输出类型签名”</strong>——明确承认自己不推导哈密顿量，但精准说出每个物理步骤在流水线里的输入文件格式、计算耗时量级、常见失败模态与下游验收指标。就像顶尖游戏引擎构建架构师不需要自己画次世代美术贴图，但必须极其清楚贴图 Mipmap 尺寸、Shader 变体爆炸原因与资产确定性哈希门禁。</li>
+</ul>
+<h2 id="_5">面试与决策挂钩</h2>
+<ul>
+<li><em>三条实战执行铁律</em>：
+  1. <em>称呼与代表作零失误</em>：见创始人A称“创始人A/创始人A”（心知是某高校助理教授，绝不叫“副教授”），自然提及二维反铁磁高迁移率单晶 $\text{GdTe}_3$ 与 20 余种单晶的炉台温度梯度迭代；见联合创始人B知其国际署名 <code>Advisor</code> 与 <em>Topogivity</em> 可解释元素规则；见计算顾问C知 <code>Materiae</code>、<code>WannierTools</code> 与 <code>PXRDGen</code> 自动衍射解析。
+  2. <em>用“多保真度编译管线”接住物理问题</em>：每听到一个物理环节，立即在脑中定位它处于毫秒级（Topogivity）、小时级（DFT）还是周级（Flux 单晶炉）漏斗层，围绕<strong>“如何用前序廉价确定性检查省掉后序昂贵炉台试错”</strong>展开回答。
+  3. <em>主动把话题引向失败样本的数据结构化</em>：物理学家最欣赏能帮他们把“长坏了的杂相炉次”变成结构化可检索、可回放负样本资产的工程师，这直接命中 BP 第 7–8 页的核心技术壁垒公式。</li>
+</ul>
+<blockquote>
+<p>免责声明：本卡片包含基于内部 BP、访谈纪要与公开同行评审文献（2级 DOI）推导的面试决策结论，推断部分已显式标注 <code>[inferred]</code>（推断），外部学术文献引用仅供参考。</p>
+</blockquote></article>
+</main>
+</body>
+</html>

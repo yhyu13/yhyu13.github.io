@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project M OpenLLMWiki · v1.0.0 产品、商业 4P、全球 SDL 对标与面试决策手册 · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">手册 / 交付文档</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>Project M OpenLLMWiki · v1.0.0 产品、商业 4P、全球 SDL 对标与面试决策手册</h1>
+  <p class="details-inline">来源：deliverables/v1.0.0/PRODUCT_MANUAL.md</p>
+  
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#project-m-openllmwiki-v100-4p-sdl">Project M OpenLLMWiki · v1.0.0 产品、商业 4P、全球 SDL 对标与面试决策手册</a><ul>
+<li><a href="#workbenchhtml">一、北极星战略演进与离线工作台（workbench.html）快速实战指南</a><ul>
+<li><a href="#11-3-vc">1.1 北极星演进：从「3 分钟 VC 路演校对」跃迁至「干湿闭环知识引擎与面试作战室」</a></li>
+<li><a href="#12-workbenchhtml">1.2 离线交互工作台（workbench.html）使用指南与面试演示动线</a></li>
+</ul>
+</li>
+<li><a href="#-">二、创始团队「主干-分支-叶片」知识树与三大强制红线校准</a><ul>
+<li><a href="#21">2.1 面试生死线：两项人物认知强制纠偏与一项数据产权倒计时红线</a></li>
+<li><a href="#22">2.2 一条凝聚态主干与四大团队分支协同全景表</a></li>
+<li><a href="#23-8">2.3 非物理科班工程师必背的 8 个高频接口词（一句话工程映射）</a></li>
+</ul>
+</li>
+<li><a href="#4p-3000">三、商业 4P 营销组合、[金额已脱敏]早期阶段财务对账、死亡漏斗与隐性战略风险</a><ul>
+<li><a href="#31-p0-3000-vs-4000-ts">3.1 P0 级融资与股权基线对账（[金额已脱敏]法定分母 vs [金额已脱敏]融资安排 投资意向书 快照）</a></li>
+<li><a href="#32-project-m-4p">3.2 Project M 4P 营销组合与三级火箭演进表</a></li>
+<li><a href="#33-documented-vs-inferred">3.3 材料发现死亡漏斗与首期单位经济模型（[documented] vs [inferred]）</a></li>
+<li><a href="#34">3.4 审计增补：「该说的没说」六大隐性战略与运营瓶颈</a></li>
+</ul>
+</li>
+<li><a href="#ai-sdl">四、工程负责人D AI 无人实验室深潜、全球五大 SDL 六维对标与双轨入职作战计划</a><ul>
+<li><a href="#41-matteragent">4.1 工程负责人D的「量化实盘 + Project M Agent 双节奏闭环」架构解码</a></li>
+<li><a href="#42-sdl">4.2 全球五大自驾驶材料/科学实验室（SDL）六维硬核对标矩阵</a></li>
+<li><a href="#43">4.3 双轨入职卡位方案：为什么绝不当「被动打杂实习生」</a></li>
+<li><a href="#44">4.4 五大面试官席位迎战作战速查卡</a></li>
+</ul>
+</li>
+<li><a href="#_1">五、分级来源免责声明与核心要点总结</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><ul>
+<li><em>文档定位</em>：面向跨界系统/智能体架构候选人、创始团队对话准备及产品战略评审的<strong>可读性优先决策手册（Human-Understandable Product &amp; Interview Decision Manual）</strong></li>
+<li><em>适用版本</em>：<code>v1.0.0</code>（对应规范 <code>[spec.md](../../specs/001-project-m-interview-wiki/spec.md)</code> · 统一交接总览见 <code>[HANDOFF.md](./HANDOFF.md)</code> · 工程架构与验机规范见 <code>[TECHNICAL_MANUAL.md](./TECHNICAL_MANUAL.md)</code>）</li>
+<li><em>配套离线工作台</em>：<code>[workbench.html](./workbench.html)</code>（单文件零外部网络依赖，支持桌面 <code>1440×900</code> 与移动端 <code>390×844</code> 双视口离线演示）</li>
+<li><em>证据与置信度口径</em>：全文严格区分 <code>[measured]</code>（本地构建遥测、源码或校验脚本实测）、<code>[documented]</code>（商业计划书、尽调访谈纪要、同行评审论文或上市公司年报）与 <code>[inferred]</code>（基于物理时间常数与行业基准建立的区间测算，推断处均显式标注）</li>
+</ul>
+<hr>
+<h2 id="workbenchhtml">一、北极星战略演进与离线工作台（<code>workbench.html</code>）快速实战指南</h2>
+<h3 id="11-3-vc">1.1 北极星演进：从「3 分钟 VC 路演校对」跃迁至「干湿闭环知识引擎与面试作战室」</h3>
+<p>Project M（Project M Technologies）致力于打通「数字世界第一性原理高通量筛选 + 条件生成逆向设计」与「物理世界机器人合成表征 + 失败负样本回流」，构建无机功能材料领域的 AI Scientist <code>[documented]</code> [来源: 1级-内部BP <code>raw/documents/[已脱敏原始凭证]</code> Page 6–8]。围绕该标的，本知识库完成了从早期路演辅助向深度技术与商业面试作战体系的北极星切换：</p>
+<table>
+<thead>
+<tr>
+<th>演进维度</th>
+<th>旧北极星（<code>&lt;WORKBUDDY_SPACE&gt;</code> V3→V6 路演阶段，已封存只读）</th>
+<th>新北极星（<code>Project M OpenLLMWiki v1.0.0</code> 面试与知识引擎）</th>
+<th>保留继承项 vs 转向重构项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>核心服务对象</em></td>
+<td>一级市场风险投资人（3 分钟快节奏路演幻灯片与配音演示）</td>
+<td>候选人本人（系统/Agentic RSI 架构师）迎战三位凝聚态物理学家联创与两位硬核工程负责人的深度技术/战略面试</td>
+<td><em>保留</em>：V6 三方审计锁死的全部底层财务与科学真值；<br><em>转向</em>：彻底放弃单向宣传口径，全面引入波普尔证伪边界与铁人反方抗辩</td>
+</tr>
+<tr>
+<td><em>知识组织形态</em></td>
+<td>线性 16 页幻灯片文案与单次一致性修补备忘录</td>
+<td>单向四层有向无环编译图谱（<code>Layer 0 raw/ -&gt; 11 entity/ -&gt; 3 synthesis/ -&gt; 6 conclusion/</code>）+ 5 份万字级深度报告 + <code>&lt;150</code> 行策略技能</td>
+<td><em>保留</em>：原始 PDF（19 页）与访谈纪要 DOCX（8 页）零字节篡改溯源；<br><em>转向</em>：受米勒定律（每卡 <code>3..7</code> 外链、全图单连通 <code>0</code> 孤岛）约束的可复利知识网络</td>
+</tr>
+<tr>
+<td><em>商业与风险深度</em></td>
+<td>展示「三级火箭」愿景与早期高校订单牵引</td>
+<td>穿透 4P 营销组合、<code>[金额已脱敏]-&gt; [金额已脱敏]-&gt; [已脱敏] -&gt; &lt;10</code> 死亡漏斗、单晶炉时物理极限测算及 6 项「该说的没说」隐性经营瓶颈</td>
+<td><em>保留</em>：<code>[金额已脱敏]</code>（<code>[金额已脱敏]/ [金额已脱敏]</code>）法定融资基准；<br><em>转向</em>：用可复现脚本拆清粉体初筛与单晶精长的混排约束及 <code>[金额已脱敏]</code> Capex 排期张力</td>
+</tr>
+<tr>
+<td><em>候选人生态位锚点</em></td>
+<td>未涉及候选人工程履历与团队缺口的咬合</td>
+<td>将候选人 <strong>UE4 179 次构建确定性管线 + 非编程操作员双层受控 RSI</strong> 精准卡位至工程负责人D <code>Project M Agent</code> 与团队成员E <code>u-Pro</code> 的生产控制面交界处，并对标全球五大自驾驶材料实验室（SDL）</td>
+<td><em>新增核心壁垒</em>：交付「高主权架构实习生 vs 14 天有界联合试做」双轨入职契约与现场可演示离线工作台</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-workbenchhtml">1.2 离线交互工作台（<code>workbench.html</code>）使用指南与面试演示动线</h3>
+<p>在企业内网隔离会议室或无访客 Wi-Fi 的现场面试环境中，候选人无需启动任何本地后端服务器，直接用任意现代浏览器双击打开 <code>[workbench.html](./workbench.html)</code> 即可完成高密度交互演示：</p>
+<ol>
+<li><em>五大功能视图速览</em>：
+   - <strong>总览与编译 DAG 视图</strong>：一屏呈现北极星指标卡（<code>[金额已脱敏]</code> 早期阶段基准、<code>20</code> 张连通卡片、<code>83,116</code> 纯中文字五大报告矩阵）及 <code>S0..S4</code> 任务依赖状态。
+   - <strong>创始团队「主干-分支-叶片」知识树视图</strong>：交互式查阅凝聚态物理四阶主干、四条团队分支、两项一级红线纠偏与 12 项非物理工程师高频生存术语映射。
+   - <strong>商业 4P、死亡漏斗与单位经济视图</strong>：直观对比四层材料转化死亡漏斗、首期 <code>50</code> 课题组单位经济模型（<code>LTV/CAC</code>、炉道吞吐配比）以及全球五大 SDL 横评坐标。
+   - <strong>UE4-RSI 八维同构与面试攻防模拟器视图</strong>：支持按面试官席位（创始人A、计算顾问C、联合创始人B、团队成员E/工程负责人D、运营负责人F）过滤 12 道高频问答脚本、三档时长（60 秒 / 3 分钟 / 5 分钟）自我介绍逐字稿、5 大一票否决禁忌与 6 大高信号反问。
+   - <strong>机器门禁与卡片拓扑检索视图</strong>：支持按层级（<code>entity / synthesis / conclusion</code>）与关键词秒级检索全部 20 张卡片的核心命题、溯源锚点与 <code>falsification_condition</code> 失效边界。</li>
+<li><em>考前 90 分钟冲刺复习顺序</em>：
+   - 前 <code>25 分钟</code>：精读本手册第二节与 <code>[01-founders-knowledge-tree.md](../../reports/01-founders-knowledge-tree.md)</code> 第五节词汇表，锁死职称、国际署名与物理术语工程直觉；
+   - 中 <code>30 分钟</code>：过一遍本手册第三、四节及 <code>[05-candidate-sdl-and-global-benchmark.md](../../reports/05-candidate-sdl-and-global-benchmark.md)</code>，掌握 <code>[金额已脱敏]</code> 炉台账本、工程负责人D量化同源话术与 A-Lab / Lila / Periodic 对标弹药；
+   - 后 <code>35 分钟</code>：打开 <code>workbench.html</code> 面试模拟器，结合 <code>[04-ue4-rsi-interview-playbook.md](../../reports/04-ue4-rsi-interview-playbook.md)</code> 开口演练 3 分钟自述稿与目标面试官专属 Q&amp;A，并备好 <code>[WORKING_TRIAL_PROPOSAL_CANDIDATE.md](./WORKING_TRIAL_PROPOSAL_CANDIDATE.md)</code> 作为终面杀手锏。</li>
+</ol>
+<hr>
+<h2 id="-">二、创始团队「主干-分支-叶片」知识树与三大强制红线校准</h2>
+<blockquote>
+<p>完整学术引文链条与 12 词详表见 <code>[reports/01-founders-knowledge-tree.md](../../reports/01-founders-knowledge-tree.md)</code>，高清矢量/位图见 <code>[fig4-founder-knowledge-tree.png](./assets/fig4-founder-knowledge-tree.png)</code>。</p>
+</blockquote>
+<h3 id="21">2.1 面试生死线：两项人物认知强制纠偏与一项数据产权倒计时红线</h3>
+<p>在与创始团队开场交流的前 3 分钟内，以下三项校准直接决定专业信任的建立或崩塌：</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>强制红线一（职称校准）：创始人A（创始人 · 物理世界总负责人）官方学术职称为某研究型大学物理系「助理教授、博士生导师（Assistant Professor）」，严禁误称「副教授」！</strong>
+- <em>核验依据 <code>[documented]</code></em>：商业计划书第 9 页明确记载，创始人A（海外高校材料学博士 → 海外高校化学系 Leslie M. 海外课题组 组博士后 → 莱斯大学 Emilia Morosan 组研究科学家 → 某高校物理系独立 PI、2024 青年学者计划计划 RGC Early Career Scheme [ECS] 得主）现任某研究型大学物理系<strong>助理教授、博导</strong> [来源: 1级-内部BP Page 9; 2级-论文通讯单位交叉核验；某高校官网公开信息属3级来源仅供参考]。在高校与海外研究型体制下，助理教授即独立执掌实验室并指导博士生；当面沟通尊称<em>「创始人A」</em>或<em>「创始人A」</em>，书面简历、提案与背景复述中绝不可写成「副教授」。</p>
+<p>[!WARNING]
+<strong>强制红线二（AI 代表作边界与国际署名）：联合创始人B（国际学术署名 Advisor · 联合创始人 · AI 大脑总架构师）的核心成果是「对称性指示器」与 <em>Topogivity</em> 可解释机器学习化学规则，绝非通用大语言模型训练或工业级多智能体 Harness 工程！</strong>
+- <em>核验依据 <code>[documented]</code></em>：联合创始人B（海外高校物理学博士、海外高校 海外博后项目 博后、某高校物理系<strong>助理教授、博导</strong>）在国际期刊统一使用粤语拼写 <strong>Advisor</strong> [来源: 2级-DOI:10.1038/s41467-017-00133-2; 2级-DOI:10.1021/acs.nanolett.2c03307]。其理论根基是 <code>230</code> 空间群与 <code>1,651</code> 磁空间群<strong>对称性指示器（Symmetry Indicators）</strong>及脆弱拓扑理论；其标志性 AI 交叉代表作 <em>Topogivity: A Machine-Learned Chemical Rule for Discovering Topological Materials</em>（<em>Nano Letters</em> 2023）是通过监督学习为 <strong>54 种化学元素</strong>拟合拓扑亲和度标量 $\tau_E$，仅凭化学组分线性加权求和符号判据（$g_M = \sum_E f_E \tau_E &gt; 0$ 指示拓扑倾向）实现零 DFT 成本的毫秒级拓扑初筛，外加模块化耦合目标物性的 <strong>MCMC 条件生成框架</strong>（效率较无约束同类方法提升 <strong><code>&gt;5 倍</code></strong>）[来源: 1级-访谈纪要 Section 2; 2级-DOI:10.1021/acs.nanolett.2c03307]。
+- <em>互补战略含义 <code>[inferred]</code></em>：联合创始人B提供的是极高物理品味的<strong>可解释先验判据与统计物理采样大脑</strong>，而并非异构实验设备容错编排、防提示注入状态机或非编程实验员交互工作台——这一边界恰恰为生产级管线与受控 Agentic RSI 架构师留出了黄金互补席位。</p>
+<p>[!CAUTION]
+<strong>强制红线三（数据底座受限期与软件署名）：计算顾问C团队 [金额已脱敏]/ [金额已脱敏]数据库仅享前 2 年某研究机构商业受限许可，2028 年底须切换自有库；团队成员E <code>u-Pro</code> 规范名为 <code>Mu-PRO</code>（<code>μ-Pro</code>）！</strong>
+- <em>核验依据 <code>[documented]</code></em>：联合创始人、数字世界总设计师<strong>计算顾问C</strong>（某研究机构<strong>研究员、博导</strong>，外尔半金属 <code>TaAs</code> 理论预言者、2024 国家自然科学奖一等奖、<code>Materiae</code> 数据库及 <code>OpenMX</code>/<code>WannierTools</code>/<code>Con-CDVAE</code>/<code>PXRDGen</code> 核心推动者）团队积累的约 <strong><code>550 万种</code></strong> 材料计算底座与 <strong><code>20 万种</code></strong> 高精完整电子能带数据集，底层产权仍归研究机构；Project M 通过付费协议获得<strong>前 2 年商业受限使用权</strong>（非营利高校仍可申请学术访问），模型训练成果与新增湿法数据归公司，目标在 <strong>2028 年底</strong>建成公司独立可开放的自有高通量数据库 [来源: 1级-访谈纪要 Section 2, 4]。此外，硬件工程负责人<strong>团队成员E博士</strong>（<em>Team Member E</em>，海外高校材料博士）曾任首席架构师的大型商业化介观相场模拟软件在学术与工业界标准名称为 <strong><code>Mu-PRO</code>（<code>μ-Pro</code>）</strong>（BP 简写为 <code>u-Pro</code>）[来源: 1级-内部BP Page 10; 2级-DOI:10.1038/s41467-022-28622-z]。</p>
+</blockquote>
+<h3 id="22">2.2 一条凝聚态主干与四大团队分支协同全景表</h3>
+<p>Project M 的核心班底源自 2019 年《Nature》背靠背开启「高通量拓扑材料目录」与海外高校/海外高校新型单晶生长及相场仿真的学术交汇，围绕同一条四阶物理降维主干分工咬合：</p>
+<table>
+<thead>
+<tr>
+<th>知识树部位</th>
+<th>核心掌门人与背景</th>
+<th>代表性科学/工程叶片（Leaves）</th>
+<th>在干湿闭环漏斗中的核心职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>物理主干（4 阶）</strong></td>
+<td>全体科学家共同语言</td>
+<td><code>230/1651 空间群对称性 -&gt; SOC 能带反演与对称性指示器 -&gt; DFT (E_hull) &amp; Wannier 表面态 -&gt; Flux/CVT 单晶生长与极低温强磁场输运 (RRR/迁移率)</code></td>
+<td>从微秒级代数初筛、小时级超算量子力学到周级千度熔炉逐级过滤算力与炉位损耗</td>
+</tr>
+<tr>
+<td><strong>分支 1：物理实验与单晶真值</strong></td>
+<td><strong>创始人A</strong>（某高校物理系<strong>助理教授、博导</strong>）</td>
+<td>二维反铁磁超高迁移率单晶 $\text{GdTe}_3$（$&gt;60,000\text{ cm}^2\text{V}^{-1}\text{s}^{-1}$）、方形晶格 $\text{EuGa}_4$、约瑟夫森结微纳器件、某高校 <code>20+</code> 种成熟单晶与 <code>7N 级 Bi2Te3</code> 管线</td>
+<td>掌控助熔剂/气相输运慢冷成核工艺与量子振荡终验，提供多晶粉末实验室无法企及的单晶物理真值 <code>[documented]</code></td>
+</tr>
+<tr>
+<td><strong>分支 2：高通量 DFT 与数据底座</strong></td>
+<td><strong>计算顾问C</strong>（某研究机构<strong>研究员、博导</strong>）</td>
+<td><code>TaAs</code> 外尔半金属预言、<code>Materiae</code>、<code>[金额已脱敏]/[金额已脱敏]</code> 高精全能带库、<code>OpenMX</code> + <code>WannierTools</code>、<code>Con-CDVAE</code> 条件生成、<code>PXRDGen</code> 自动衍射解谱（<em>Nat. Commun.</em> 2025）</td>
+<td>提供自主可控的底层波函数计算栈、高通量电子结构初筛池与自动化粉末衍射精修算法原型 <code>[documented]</code></td>
+</tr>
+<tr>
+<td><strong>分支 3：解析拓扑与启发式 AI</strong></td>
+<td><strong>联合创始人B / Advisor</strong>（某高校物理系<strong>助理教授、博导</strong>）</td>
+<td>空间群/磁空间群对称性指示器、脆弱拓扑（Fragile Topology）、<strong>Topogivity</strong> 54 元素拓扑亲和度规则、模块化 <strong>MCMC 多目标条件生成（<code>&gt;5x</code> 提速）</strong></td>
+<td>在零 DFT 成本层剪枝平庸组分，引导逆向生成兼顾稳定性、目标电学物性与无贵金属约束 <code>[documented]</code></td>
+</tr>
+<tr>
+<td><strong>分支 4：商业转化、Agent 排产与软硬管线</strong></td>
+<td><strong>运营负责人F</strong>（代理 CEO/COO）、<strong>工程负责人D</strong>（AI 工程负责人）、<strong>团队成员E</strong>（硬件工程负责人）、<strong>团队成员G</strong>（拟引入数据库负责人）</td>
+<td>运营负责人F（亿元级成果转化与某研究机构受限授权谈判）；工程负责人D（海外高校 + 美国量化实盘与多智能体评测，<code>Project M Agent</code> 连续排产）；团队成员E（<code>Mu-PRO / u-Pro</code> 相场软件首席架构师，软硬集成）；团队成员G（交割绑定全栈数据库）</td>
+<td>将科学原型转化为 <code>7×24</code> 自动化产线、双速负样本回流闭环、首期科研单晶现金流与 2028 自有数据库基建 <code>[documented]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-8">2.3 非物理科班工程师必背的 8 个高频接口词（一句话工程映射）</h3>
+<ol>
+<li><em>空间群（Space Group, <code>1..230</code> / 磁空间群 <code>1..1651</code>）</em>：三维晶格的「几何类型签名」；入库前必须用 <code>spglib</code> 做 Niggli 约化晶胞与 Wyckoff 占位规范化去重，防止同一晶相换套坐标把超算重算 8 遍。</li>
+<li><em>能带反演与自旋轨道耦合（Band Inversion &amp; SOC）</em>：Bi、Te、Ta、Gd 等重元素相对论效应把导带压入价带拧出拓扑保护表面导电态；重元素 DFT 漏开 <code>LSORBIT=.TRUE.</code> 会算出完全错误的平庸结果（开启后算力开销增 <code>4–8 倍</code>，需分级调度）。</li>
+<li><em>对称性指示器（Symmetry Indicator）</em>：联合创始人B创立的「特殊动量点对称标签商群模运算体检码」，几秒判拓扑，但对一般动量点无对称保护外尔态存在诊断盲区（需与 <em>Topogivity</em> 及 <code>WannierTools</code> 互补，严禁把 <code>unsupported</code> 误判为淘汰）。</li>
+<li><em>最大局域化 Wannier 函数（MLWF）</em>：把平面波电子云有损压缩成小尺寸紧束缚跃迁矩阵；自动选冻结能量窗口极易拟合跑飞，管线必须挂「DFT 原能带 vs Wannier 插值均方根误差 <code>&lt; 阈值</code>」回归门禁。</li>
+<li><em>凸包距离（$E_{\text{hull}}$，单位：<code>meV/atom</code>）</em>：<code>0 K</code> 下相对分解为邻近竞争稳定相的能量垫；<strong>避坑铁律</strong>：<code>0 K</code> 下 $E_{\text{hull}} = 0$ 不代表 <code>[已脱敏] °C</code> 炉膛里不被高熔点副相截胡，且 $30\text{–}80\text{ meV/atom}$ 亚稳相常可通过淬火保留，绝不可一刀切硬杀。</li>
+<li><em>助熔剂法与气相输运（Flux Growth / CVT）</em>：Flux 用低熔点液态金属溶解原料并以 <code>0.5–3 °C/h</code> 极慢降温析出单晶后高温离心甩滤；单炉耗时 <code>3–14 天</code>，最高温、挥发分压与甩滤温度点既是商业机密也是硬代码安全互锁焦点。</li>
+<li><em>粉末衍射与劳厄定向（PXRD / Rietveld / Laue）</em>：PXRD 鉴定主相与杂相比例（干湿闭环第一传感器，需严防高温无序固溶体伪装成有序新相）；Laue 无损测定单晶晶轴朝向。</li>
+<li><em>残余电阻比（$\text{RRR} = \rho_{300\text{K}}/\rho_{2\text{K}}$）与迁移率（$\mu$）</em>：晶格缺陷越少低温电阻越低、RRR 越高；极低温强磁场（PPMS）下测出高 RRR 与舒布尼科夫-德哈斯（SdH）量子振荡可标定极值费米面截面积与高晶格品质（注：严格证实非平庸能带拓扑还需结合朗道扇形图 Berry 相位截距、表面态输运或 ARPES 直接能带谱学；且在 <code>7N 级 Bi2Te3</code> 中，体态残余载流子主要受本征反位缺陷 $\text{Bi}<em>{\text{Te}}$ 与碲空位 $V</em>{\text{Te}}$ 化学计量比偏移支配，<code>7N</code> 高纯原料仅消除外源杂质，仍须耦合助熔剂温梯生长动力学抑制本征点缺陷）。</li>
+</ol>
+<hr>
+<h2 id="4p-3000">三、商业 4P 营销组合、[金额已脱敏]早期阶段财务对账、死亡漏斗与隐性战略风险</h2>
+<blockquote>
+<p>详尽财务推导与可复现 Python 验算模型见 <code>[reports/02-business-4p-and-metrics.md](../../reports/02-business-4p-and-metrics.md)</code> 及综合卡片 <code>[project-m-4p-and-unit-economics-moc.md](../../synthesis/project-m-4p-and-unit-economics-moc.md)</code>。</p>
+</blockquote>
+<h3 id="31-p0-3000-vs-4000-ts">3.1 P0 级融资与股权基线对账（[金额已脱敏]法定分母 vs [金额已脱敏]融资安排 投资意向书 快照）</h3>
+<p>全仓所有财务预算、硬件排期与现金跑道测算严格锁定以下唯一对账口径 <code>[documented]</code> [来源: 1级-内部BP Page 18; 1级-访谈纪要 Section 5, 6; 1级-V6审计基线 <code>raw/documents/[已脱敏原始凭证]</code>]：</p>
+<ul>
+<li><em>早期阶段法定融资规模</em>：<strong>[金额已脱敏]人民币</strong>。</li>
+<li><strong>[已脱敏]（[金额已脱敏]人民币）</strong>：投向深圳或上海首个旗舰级无人实验室建设（自动化配料、球磨压片、多温区单晶生长炉阵列、协作机械臂及合成表征设备）；</li>
+<li><strong>[已脱敏]（[金额已脱敏]人民币）</strong>：投向核心研发团队扩充（AI 算法、自动化软件平台、材料工程师、全栈数据库）与早期市场拓展（含某研究机构前两年商业受限数据库许可费用）。</li>
+<li><em>访谈纪要 <code>[金额已脱敏]</code> 口径精确消歧</em>：<code>2026-10-14</code> 访谈纪要第 7 页提及「首轮融资 [金额已脱敏]，两家一线机构均已给出 投资意向书 各拟投 [金额已脱敏]，另有约 4 家机构每家约 [金额已脱敏]推进至后期尽调」，该数据属于<strong>融资安排投资方协调中的谈判动态快照</strong>。历史 <code>&lt;WORKBUDDY_SPACE&gt;</code> V3 稿曾误将 <code>[金额已脱敏]</code> 当作 BP 基准并派生出 <code>[金额已脱敏]/ [金额已脱敏]</code> 错误拆分，已于 V4–V6 作为 P0 级事故彻底肃清。</li>
+<li><em>股权治理基线</em>：三位科学家联合创始人初始合计持股 <strong><code>[已脱敏]</code></strong>（内部按 <strong><code>[已脱敏]</code></strong> 分配，算术折合[股权事项已脱敏]前初始股比 <code>[已脱敏] : [已脱敏] : [已脱敏]</code> <code>[inferred]</code>），运营与工程团队合计持股 <strong><code>[已脱敏]</code></strong>，另预留 <strong><code>[已脱敏]</code> 投后[股权事项已脱敏]</strong>专项吸引顶尖博后与核心全职工程骨干。</li>
+<li><em>交割后 12 个月里程碑</em>：<strong>M4</strong> 场地敲定与设备进场调试 → <strong>M6</strong> 跑通「算法假设—自动合成表征—失败数据回流」首轮闭环 → <strong>M9–M12</strong> 完成指定材料体系（<code>7N 级 Bi2Te3</code> 碲化物单晶与固态电解质粉体）闭环验证并启动下一轮融资。</li>
+</ul>
+<h3 id="32-project-m-4p">3.2 Project M 4P 营销组合与三级火箭演进表</h3>
+<table>
+<thead>
+<tr>
+<th>4P 维度</th>
+<th>第一级火箭（1–3 年：B2R 科研单晶造血 + 龙头 POC）</th>
+<th>第二、三级火箭（3–5 年+：<code>Project M Fab</code> 工业供货 → <code>MatterSense</code> 装备与云）</th>
+<th>底层商业护城河设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product（产品）</strong></td>
+<td>依托某高校已沉淀 <strong><code>20+</code> 种</strong>高端量子/功能单晶扩向 <strong><code>100+</code> 种</strong>；双验证线并行：粉体线（固态电解质）验 <code>0-&gt;1</code> 探相，单晶线（<code>7N 级</code> <code>99.99999%</code> $\text{Bi}_2\text{Te}_3$ 碲化物）验 <code>1-&gt;10</code> 极限纯度控制 <code>[documented]</code></td>
+<td><strong>Stage 2 (<code>Project M Fab</code>)</strong>：3–5 种高壁垒材料切入半导体溅射靶材、超导带材供货与核心 IP 授权；<br><strong>Stage 3 (<code>MatterSense</code>)</strong>：标准化无人工作站 + 科学智能云 Token 订阅 + 巨头合资分红 <code>[documented]</code></td>
+<td>仅向客户交付单晶实物与质检单；数十炉试错温控曲线与<strong>杂相/未成核失败边界数据 100% 留存公司内部</strong>，不依赖高校返还数据 <code>[documented]</code></td>
+</tr>
+<tr>
+<td><strong>Price（定价）</strong></td>
+<td>核心课题组年度材料研发包 <strong><code>[金额已脱敏]人民币/组/年</code></strong>（或拆分为单笔 <code>[金额已脱敏]</code> 季度定制批次）<code>[documented]</code></td>
+<td>企业定制研发 POC / JDA 百万级合同（毛利率对标晶泰科技约 <code>[已脱敏]</code> <code>[inferred]</code>）；IP 授权毛利 <code>[已脱敏]</code> <code>[inferred]</code></td>
+<td>对标海外 HQ Graphene / 2D Semiconductors 单块 <code>$580–$[已脱敏]</code> 目录价具备极速清关交付优势，且单笔金额精准适配国内高校免公开招标采购阈值 <code>[inferred]</code></td>
+</tr>
+<tr>
+<td><strong>Place（渠道）</strong></td>
+<td>某研究机构（<code>Materiae</code>/<code>WannierTools</code> 生态）与某高校学术信任网络点对点直连首批 <strong><code>若干个</code></strong> 国内前沿课题组；供给侧靠<strong>模块化并联单晶炉阵列</strong>按订单线性扩产 <code>[documented]</code></td>
+<td>在线标准化单晶电子目录（附空间群、XRD、Laue、RRR 身份证）+ 代理 CEO 运营负责人F主导的产业研究院直客 JDA 通道 <code>[documented]</code></td>
+<td>刻意避开需自建吨级回转窑产线的重资产化工粉体放大死谷；1 台单晶炉与 40 台并联单晶炉热力学边界同构，物理放大风险趋零 <code>[documented]</code></td>
+</tr>
+<tr>
+<td><strong>Promotion（推广）</strong></td>
+<td><strong>顶刊共同署名与样品致谢飞轮</strong>：下游实验组用稀缺单晶发 <em>Nature / Science / PRL</em> 后带动全球同行复现跟买，早期温网获客成本逼近零 <code>[inferred]</code></td>
+<td>APS March Meeting / CPS 秋季会议特邀展板 +「前端拓扑规则学术开源引流 × 后端湿法配方加密闭源（复用 <code>Mu-PRO</code> 加密积淀）」<code>[inferred]</code></td>
+<td>同行评审顶刊充当零费用全球权威硬广</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-documented-vs-inferred">3.3 材料发现死亡漏斗与首期单位经济模型（<code>[documented]</code> vs <code>[inferred]</code>）</h3>
+<pre><code class="language-text">[第1层 · 全网AI虚拟结构池]  &gt; 2,200,000 种 (100.00% | GNoME相对旧凸包预测稳定[金额已脱敏]，更新联合凸包后新增[金额已脱敏]/合计稳定[金额已脱敏]；某研究机构总库[金额已脱敏]/高精集[金额已脱敏]) [documented]
+        │  剔除化学价态幻觉与无合成路径结构
+        ▼
+[第2层 · 既有DFT稳定基线集]   ~ 48,000 种 (  2.18% | MP/OQMD等既有第一性原理计算已知稳定结构基线；人类历史实验已合成稳定无机晶体仅 ~20,000 种) [documented]
+        │  跨越 0 K 静态计算到 [已脱敏] °C 高温竞争副相动力学鸿沟
+        ▼
+[第3层 · MVP无人实验室合成]     ~ [已脱敏] 批/年 (  0.23% | 物理炉时约束下必为 ~[已脱敏] 粉体快筛 + ~[已脱敏] 单晶精长 [inferred])
+        │  跨越批次纯度一致性(7N+本征缺陷控制)、成本降维与 3-7 年下游工业认证
+        ▼
+[第4层 · 工业规模化应用新材料]    &lt; 10~数十种 (&lt;0.001% | 真正支撑 Stage-2/3 百亿估值的极少数幸存品种) [documented]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>单位经济与产能指标</th>
+<th>数值 / 测算区间</th>
+<th>单位口径</th>
+<th>属性</th>
+<th>关键核算依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首期可触达科研客户与年营收（ARR）</td>
+<td><code>50</code> 组 × <code>[已脱敏]</code> = <strong><code>[已脱敏]</code></strong></td>
+<td>万元人民币/年</td>
+<td><code>[documented]</code></td>
+<td>访谈纪要第 4 页明确披露；不含龙头企业付费 POC 增量</td>
+</tr>
+<tr>
+<td>科研单晶直销稳态毛利率</td>
+<td><code>[已脱敏]</code>（基准 <strong><code>72.0%</code></strong>）</td>
+<td>百分比</td>
+<td><code>[inferred]</code></td>
+<td>扣除 5N–7N 高纯原料、石英管封接、连续炉电、XRD/Laue 质检及 ~40% 杂相废炉分摊</td>
+</tr>
+<tr>
+<td>客户生命周期毛利（GM-LTV）与 LTV/CAC</td>
+<td>GM-LTV <strong><code>44.1</code></strong> 万；温网 <strong><code>36.8x</code></strong>（<code>1.14</code> 月回本）/ 冷网 <strong><code>10.5x</code></strong>（<code>4.0</code> 月回本）</td>
+<td>万元 / 倍数</td>
+<td><code>[inferred]</code></td>
+<td>按国自然面上（4 年）/ RGC GRF（3 年）经费周期取 <code>3.5 年</code> 留存；温网 CAC <code>~[金额已脱敏]</code>，跨国冷网 CAC <code>~[金额已脱敏]</code></td>
+</tr>
+<tr>
+<td>单通道单晶炉物理吞吐极限</td>
+<td><code>292</code> 有效炉天 ÷ <code>8</code> 天/炉 = <strong><code>36.5</code></strong></td>
+<td>批次/通道/年</td>
+<td><code>[inferred]</code></td>
+<td><code>[已脱敏]</code> 年稼动率；慢冷成核速率 <code>0.5–2 °C/h</code> 物理不可压缩</td>
+</tr>
+<tr>
+<td><code>[已脱敏]</code> 样本/年真实排产配比</td>
+<td><strong><code>~[已脱敏]</code> 粉体初筛 + <code>~[已脱敏]</code> 单晶生长</strong></td>
+<td>批次/年</td>
+<td><code>[inferred]</code></td>
+<td>若 [已脱敏] 批全为 8 天单晶需 <code>137</code> 个独立炉道；首期配置 <code>28–40</code> 单晶炉道支撑若干课题组 + 粉体炉群快筛</td>
+</tr>
+<tr>
+<td>团队年毛烧钱率与综合现金跑道</td>
+<td>毛烧钱 <code>[已脱敏]</code>（基准 <code>810</code>）万/年；综合跑道 <strong><code>18–24</code></strong></td>
+<td>万元/年 · 月</td>
+<td><code>[inferred]</code></td>
+<td><code>[金额已脱敏]</code> 满产营收按 <code>[已脱敏]</code> 毛利率折算稳态毛利现金贡献 <strong><code>[金额已脱敏]/年</code></strong>（覆盖 <code>~[金额已脱敏]</code> 核心薪酬或抵消 <code>[金额已脱敏]</code> 基准 Opex 的 <code>[已脱敏]</code>；首年含 M4–M6 爬坡约贡献 <code>[金额已脱敏]</code>），叠加 <code>[金额已脱敏]</code> Opex 池与设备分期</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34">3.4 审计增补：「该说的没说」六大隐性战略与运营瓶颈</h3>
+<ol>
+<li><em><code>[金额已脱敏]</code> Capex 紧约束下的重型表征设备挤兑</em>：场地特种排风电力装修加手套箱群（<code>[金额已脱敏]</code>）、30–40 通道单晶炉阵列与浮区炉（<code>[金额已脱敏]</code>）、自动配料压片与协作机械臂集成（<code>[金额已脱敏]</code>）、自动进样高精 XRD 与台式电镜（<code>[金额已脱敏]</code>）之后，单台全新极低温强磁场 PPMS（<code>[金额已脱敏]</code>）加高纯原料库存将直接击穿 <code>[金额已脱敏]</code> 上限——首期必然采取「自建高频炉群与自动室温 XRD + 借力某高校/某研究机构低频极低温强磁场机时」的务实组合 <code>[inferred]</code>。</li>
+<li><em>高危石英封管与高温离心甩助熔剂的人机混排现实</em>：氢氧焰高真空熔封石英安瓿与数百摄氏度瞬态离心甩滤极易碎管，未来 18–24 个月必然是「机器臂配料上下炉 + 实验员封管/离心/解理」的人机混排（Human-in-the-Loop），软件若无防呆扫码状态机就会沦为数据黑洞 <code>[inferred]</code>。</li>
+<li><em>科研单晶 TAM 天花板与工业认证死谷</em>：全球采购前沿拓扑单晶的活跃课题组仅 <code>300–500 家</code>，纯科研单晶全球年容量封顶约 <code>[金额已脱敏]人民币</code>；而跨向半导体靶材或固态电解质面临 <code>3–7 年</code> 下游工业导入认证周期，必须在首年即锁定 1–2 家产业龙头付费 JDA <code>[inferred]</code>。</li>
+<li><em>某研究机构数据库 <code>2 年</code> 受限倒计时悬崖</em>：2028 年底前若未能跑通自有计算重算库与高纯度湿法失败数据库，受限窗口关闭后底层静态数据溢价将显著衰减 <code>[documented]</code>。</li>
+<li><em><code>[已脱敏]</code> 教授股比与全职工程攻坚带宽张力</em>：初始 <code>[已脱敏]</code> 运营工程股比经首轮假设 <code>[已脱敏]</code> 融资[股权事项已脱敏]并划出 <code>[已脱敏]</code> 投后[股权事项已脱敏]后，直接持股约压缩至 <code>[已脱敏]</code> <code>[inferred]</code>；三位教授需兼顾高校教职，M4/M6/M12 现场连轴集成 100% 仰仗工程负责人D、团队成员E、团队成员G等全职工程骨干，亟需将教授脑中的物理判据编译为不依赖教授坐班盯屏的确定性代码门禁 <code>[inferred]</code>。</li>
+<li><em>硬件漂移假失败毒化主动学习风险</em>：若热电偶老化虚高 <code>20 °C</code> 或装样偏心未被硬件遥测拦截而混入化学失败库，小样本子模型将在数轮内自毒坍缩 <code>[inferred]</code>。</li>
+</ol>
+<hr>
+<h2 id="ai-sdl">四、工程负责人D AI 无人实验室深潜、全球五大 SDL 六维对标与双轨入职作战计划</h2>
+<blockquote>
+<p>完整文献溯源与对标论证见 <code>[reports/05-candidate-sdl-and-global-benchmark.md](../../reports/05-candidate-sdl-and-global-benchmark.md)</code>，一页试做契约与机器校验 JSON 见 <code>[WORKING_TRIAL_PROPOSAL_CANDIDATE.md](./WORKING_TRIAL_PROPOSAL_CANDIDATE.md)</code>。</p>
+</blockquote>
+<h3 id="41-matteragent">4.1 工程负责人D的「量化实盘 + <code>Project M Agent</code> 双节奏闭环」架构解码</h3>
+<p><strong>工程负责人D</strong>（海外高校 本科，具备美国量化实盘交易系统策略开发运行与复杂多智能体上线及工业评测全流程经验，2026 年 7 月入职任 <strong>AI 工程负责人</strong>，系 <code>2026-10-14</code> 机构尽调中唯一与创始人创始人A同席受访的工程高管）掌管连接「物理先验大脑」与「[金额已脱敏]自动化硬件」的中枢 <strong><code>Project M Agent</code></strong> <code>[documented]</code> [来源: 1级-内部BP Page 10; 1级-访谈纪要 Page 1, 3, 6]：</p>
+<ul>
+<li><em>量化实盘基因与自主实验室的深度同构 <code>[inferred]</code></em>：量化交易中的「Alpha 信号与 Pre-Trade 硬风控柜台物理隔离」「严防未来函数泄漏（Walk-Forward Backtesting）」及「受限通道订单切片路由」，分别对应 <code>Project M Agent</code> 的「LLM/主动学习配方提案与炉温蒸汽压硬安全联锁隔离」「按时间与晶体亚族整族留出的无泄漏配方回测」以及「多温区炉阵列连续排产」。</li>
+<li><em>核心护城河机制——快慢双节奏数据回流 <code>[documented]</code></em>：
+  1. <strong>快循环（Batch-Cadence Fast Loop）</strong>：未成功合成、杂相析出与温区条件不适配等失败反馈，<strong>按批次持续更新</strong>至按「材料类别 × 合成方法」拆分的子模型与工艺窗口规则，立刻指导下一炉排产；
+  2. <strong>慢循环（Semi-Annual Slow Loop）</strong>：成功高质单晶结果经长周期复现沉淀后，以<strong>约半年（6 个月）为周期</strong>审慎更新底层晶体结构库与基座生成先验。</li>
+<li><em>候选人切入的三堵湿法物理墙 <code>[inferred]</code></em>：① 样本密度从量化每日百万 Tick 坍缩至年产仅 <code>[已脱敏]</code> 批（分摊至各晶系仅几十炉，严禁端到端微调权重，必须走非参数增量规则 RSI）；② 反馈信号从干净盈亏浮点数变成混杂热电偶漂移/封管微漏的多模态脏谱图（必须做设备故障 <code>invalid</code> 与化学失败 <code>fail</code> 防毒分流）；③ 一线用户从全员精通 Python 的交易员变成不写代码的材料博后与湿法技术员（必须提供 <code>&lt; 30 秒</code> 零代码分诊确认台）。</li>
+</ul>
+<h3 id="42-sdl">4.2 全球五大自驾驶材料/科学实验室（SDL）六维硬核对标矩阵</h3>
+<table>
+<thead>
+<tr>
+<th>对标维度</th>
+<th><strong>Project M</strong></th>
+<th><strong>Lila Sciences</strong>（Flagship 孵化）</th>
+<th><strong>Periodic Labs</strong>（硅谷超级种子）</th>
+<th><strong>Berkeley A-Lab &amp; Radical AI</strong></th>
+<th><strong>Orbital Materials / Orbital Industries</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 核心班底与高管精准头衔</strong></td>
+<td><strong>创始人A</strong>（某高校<strong>助理教授</strong>）+ <strong>计算顾问C</strong>（某研究机构研究员）+ <strong>联合创始人B Advisor</strong>（某高校<strong>助理教授</strong>）+ <strong>工程负责人D</strong>（AI 工程负责人）+ <strong>团队成员E</strong>（<code>Mu-PRO</code> 架构师）<code>[documented]</code></td>
+<td><strong>Geoffrey von Maltzahn</strong>（<strong>联创兼 CEO</strong>）+ <strong>George Church</strong>（首席科学家）+ <strong>Kenneth O. Stanley (Ken Stanley)</strong>（<strong>SVP of Open-Endedness</strong>，<em>注：非单一 CEO</em>）[来源: 3级-官方公告, 仅供参考]</td>
+<td><strong>Liam Fedus</strong>（前 OpenAI 研究 VP / ChatGPT 联合缔造者）+ <strong>Ekin Dogus Cubuk</strong>（前 DeepMind 材料负责人 / GNoME 一作）[来源: 3级-TechCrunch, 仅供参考]</td>
+<td><strong>Gerbrand Ceder</strong>（UC Berkeley / LBNL 院士）+ Nathan Szymanski / Joseph Krause（Radical AI CEO）[来源: 2级-Nature 2023; 3级-官方披露, 仅供参考]</td>
+<td><strong>Jonathan Godwin</strong>（CEO，前 DeepMind GNS / GraphCast 核心研究员）[来源: 3级-官方公告, 仅供参考]</td>
+</tr>
+<tr>
+<td><strong>2. 算法认识论主线</strong></td>
+<td><strong>对称性先验 + <em>Topogivity</em> 化学规则 + 目标导向 MCMC（<code>&gt;5x</code> 效率）+ 双速负样本死区测绘</strong> <code>[documented]</code></td>
+<td><strong>开放式演化与新奇性搜索（Novelty Search）</strong>：放弃窄目标函数，在大规模科学工厂中搜寻非直觉踏脚石 [来源: 2级-DOI:10.1162/EVCO_a_00025]</td>
+<td><strong>大自然即强化学习环境（Nature as RL Env）</strong>：将海量固相合成成败轨迹作为后训练物理奖励信号</td>
+<td><strong>热力学凸包（MP/GNoME）+ NLP 文献配方提取 + 固相反应主动学习</strong></td>
+<td><strong>开源通用原子间势函数 <code>Orb</code>（Universal MLIP）+ <code>CurieOS</code> 工程智能体系统</strong></td>
+</tr>
+<tr>
+<td><strong>3. 物理材料形态与表征真值深度</strong></td>
+<td><strong>毫米级高纯拓扑/量子单晶（Flux 助熔剂 / CVT 气相输运，如 <code>7N 级 Bi2Te3</code>、$\text{GdTe}_3$）</strong> + PPMS 量子振荡终验；粉体仅作 <code>0-&gt;1</code> 初探 <code>[documented]</code></td>
+<td>跨生物大分子（核酸/蛋白）、化学催化剂与多孔吸附材料（高通量微孔板/液相为主）</td>
+<td>多晶无机功能粉体与块体前驱体（主攻高温/室温超导与 AI 芯片散热材料）</td>
+<td><strong>多晶无机氧化物/磷酸盐固相烧结粉末</strong>（Radical AI 延伸至国防航空特种合金）</td>
+<td>多孔碳捕集吸附剂 → 聚焦 <strong>AI 数据中心无氟（PFAS-free）介电冷却液与散热硬件</strong></td>
+</tr>
+<tr>
+<td><strong>4. 资本规模与效率对比</strong></td>
+<td><strong>BP 早期阶段 <code>[金额已脱敏] RMB</code></strong>（<code>[金额已脱敏]</code> 实验室 / <code>[金额已脱敏]</code> 团队；<code>[金额已脱敏]</code> 投资意向书 快照），靠中国供应链红利与模块化单晶炉阵列打出极高非对称资本效率 <code>[documented]</code></td>
+<td>累计融资 <strong><code>$550M</code></strong>（<code>$200M</code> 早期阶段 + <code>$235M</code> A 轮首笔 + <code>$115M</code> NVentures 等参投 A 轮扩募，A 轮合计 <code>$350M</code>），超重资本多学科工厂</td>
+<td>早期阶段高达 <strong><code>$300M</code></strong>（a16z 投资方），硅谷重金自建大型机器人粉末合成与表征产线</td>
+<td>A-Lab 依托国家实验室；<strong>Radical AI</strong> 早期阶段 <strong><code>$55M</code></strong>（纽约布鲁克林海军船厂建线）</td>
+<td>累计约 <strong><code>$66M+</code></strong>（<code>$16M</code> A 轮 + <code>$50M</code> B 轮），升级更名为 Orbital Industries</td>
+</tr>
+<tr>
+<td><strong>5. Stage-1 商业造血能力</strong></td>
+<td><strong>Day-1 正向现金流清晰</strong>：<code>20+</code> 种现货单晶直供 <code>~50</code> 个课题组，锁定 <strong><code>[金额已脱敏] RMB/年</code></strong> 高毛利收入 + 龙头 POC <code>[documented]</code></td>
+<td>依赖大型药企/能源巨头高额平台合作里程碑与数亿美元级一级市场持续输血</td>
+<td><strong>早期零产品收入（纯研发烧钱）</strong>，长周期押注超导与散热颠覆性专利</td>
+<td>A-Lab 纯学术；Radical AI 走国防/工业联合研发合同</td>
+<td>放弃纯卖软件幻想，直接下场交付数据中心液冷流体与模块化散热硬件变现</td>
+</tr>
+<tr>
+<td><strong>6. 核心前车之鉴与面试破局洞察</strong></td>
+<td>半自动期实验员交互断层、<code>[金额已脱敏]</code> 设备紧约束及 2028 自建库倒计时——<strong>恰使管线确定性门禁与受控 RSI 具备最高战略溢价</strong> <code>[inferred]</code></td>
+<td>无目标 Novelty Search 在单炉 8 天单晶上会烧穿现金流；但可在<strong>单一晶系卡死副相死区时引入安全包络内「工艺踏脚石采样」</strong> <code>[inferred]</code></td>
+<td>印证「物理负样本即核心壁垒」，但多晶粉末晶界散射无法替代量子单晶本征物性验证</td>
+<td><strong>Leslie M. 海外课题组（创始人A海外高校博后导师）与 Palgrave 在 <em>PRX Energy</em> 2024 证伪 A-Lab 自动 PXRD 把高温无序固溶体误判为有序新相</strong>，促成 <em>Nature</em> 2026 官方更正将 <code>41 种</code> 下修至 <code>36 种</code>！[来源: 2级-DOI:10.1103/PRXEnergy.3.011002]</td>
+<td>开源底座模型极易同质化内卷，必须像 Project M 单晶/靶材一样绑定下游实体交付</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43">4.3 双轨入职卡位方案：为什么绝不当「被动打杂实习生」</h3>
+<p>靶定<strong>工程负责人D（<code>Project M Agent</code>）× 团队成员E（<code>Mu-PRO / u-Pro</code>）交叉线</strong>是全公司杠杆率断层第一的切入口，但在早期阶段 M1–M6 争分夺秒期，必须按候选人时间约束采用以下<strong>双轨高主权方案</strong>（详见 <code>[WORKING_TRIAL_PROPOSAL_CANDIDATE.md](./WORKING_TRIAL_PROPOSAL_CANDIDATE.md)</code>）：</p>
+<ol>
+<li><em>Track A · 高主权 Agent/RSI 架构实习生（适用在校学籍/签注必须走实习编制场景）</em>：拒绝零散胶水脚本派活；自带已验证的确定性 DAG 与双层 RSI 底盘，独立承包 <strong><code>Project M Agent</code> 批次失败确定性回放门禁与 <code>&lt; 30 秒</code> 湿法实验员异常分诊台</strong>，书面约定 Day 14 原型验收与 Day 60 产线闭环转正核心工程师及纳入 <strong><code>[已脱敏]</code> 投后[股权事项已脱敏]</strong>的量化红线。</li>
+<li><em>Track B · <code>14 天</code> 有界联合试做直通核心创始工程师（适用可全职/准全职冲刺场景）</em>：依据 <code>cofounder-working-trial</code> 契约，锁定 <strong>14 个自然日</strong>、候选人上限 <code>56 人时</code>、占用工程负责人D/团队成员E总协同时间 <strong><code>≤ 4 人时</code></strong>、支出上限 <code>¥500</code>，用公开或脱敏碲化物/粉体失败批次实测两道硬门——① <strong>一线湿法行为门</strong>：至少观察 <code>4</code> 名独立非编程湿法实验员（按人去重，不含内部软件架构师），其中 <code>≥ 3</code> 人在 <code>&lt; 30 秒</code> 内零指导完成杂相分诊并主动提交本人真实失败记录请求生成下一炉工艺 Delta（<code>qualified_reuse_hit</code>）；② <strong>工程协作门</strong>：工程负责人D 5 分钟内本地跑通正向 HMAC 回放与 4 条越界/PXRD 灰区对抗负例 <code>100%</code> 拦截（<code>exit 1</code>），沉淀 1 份真实灰区架构拍板单。双门全过即发核心平台/Agent 工程师正式 Offer。</li>
+</ol>
+<h3 id="44">4.4 五大面试官席位迎战作战速查卡</h3>
+<blockquote>
+<p>12 道完整问答逐字稿、3 档自我介绍、5 大红线禁忌与 6 大反问全文见 <code>[reports/04-ue4-rsi-interview-playbook.md](../../reports/04-ue4-rsi-interview-playbook.md)</code>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>面试官席位</th>
+<th>对方第一关切</th>
+<th>候选人破冰暗号与核心交付主张</th>
+<th>绝对禁区（触之即败）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>创始人A</strong>（创始人 · 某高校<strong>助理教授</strong> · 物理世界总负责人）</td>
+<td>实验博后愿不愿意用、高温挥发炸管怎么防、杂相失败怎么变工艺窗口</td>
+<td>尊称「创始人A/创始人A」；点出其博后导师 <strong>Leslie 海外课题组 <em>PRX Energy</em> 对 A-Lab 自动 PXRD 无序相误判的批判</strong>，证明懂「粉末 $\neq$ Flux/CVT 单晶」；展示扫码自动绑血缘 + <code>incomplete(20)</code> 防漏填 + <code>&lt; 30 秒</code> 语音/四要素分诊卡 + 硬代码锁死石英管温压包络</td>
+<td>严禁称「雷副教授」；严禁鼓吹大模型看 XRD 图直接裸改高温炉 PLC 脚本</td>
+</tr>
+<tr>
+<td><strong>计算顾问C</strong>（联创 · 某研究机构研究员 · 数字世界总设计师）</td>
+<td>高通量 DFT 队列卡死/SCF 不收敛损耗、2028 自建库数据血缘纯洁性</td>
+<td>映射 UE4 <code>-iterate</code> 双层白名单（并行核数 <code>NCORE/KPAR</code> 豁免 vs 泛函/<code>ENCUT</code>/PAW 哈希强失效传递）、空間群 Niggli/Wyckoff 规范化去重与集合守恒式审计，严守某研究机构 2 年受限库与自有增量资产的 SHA-256 血缘隔离</td>
+<td>严禁班门弄斧现编能带拓扑公式；严禁忽视 Wannier 冻结能窗自动拟合跑飞风险</td>
+</tr>
+<tr>
+<td><strong>联合创始人B / Advisor</strong>（联创 · 某高校<strong>助理教授</strong> · AI 大脑总架构师）</td>
+<td><em>Topogivity</em> 与对称性指示器盲区衔接、快循环噪声是否会自毒并污染慢循环</td>
+<td>精准指出对称性指示器在非高对称点外尔态存在盲区（必须标 <code>unsupported</code> 转交 <em>Topogivity</em> 互补而非误杀）；用 AgentOS 四道阻尼（<code>96.6%</code> 噪音隔离、<code>shadow</code> 影子排产、正交边界探索槽位、快慢单向净化闸）护航双速回流</td>
+<td>严禁把 <em>Topogivity</em> 当成大模型微调；严禁建议在小样本期每做几炉就端到端重训生成基座</td>
+</tr>
+<tr>
+<td><strong>工程负责人D &amp; 团队成员E</strong>（AI 工程负责人 <code>Project M Agent</code> &amp; 硬件负责人 <code>Mu-PRO / u-Pro</code>）</td>
+<td>LLM 自评自批旁路、设备串口沉默挂死、多团队职责边界与前 90 天可验收产出</td>
+<td>直接用量化 Pre-Trade 硬风控、底盘独占 <code>HMAC-SHA256 replayDigest</code>、<code>switch default</code> 抛 <code>UNKNOWN_ACTION</code>、<code>FrozenSec &gt; 900s</code> 双轴心跳熔断、隔离负例自证说话；递交 <strong>14 天有界试做契约</strong></td>
+<td>严禁把 <code>u-Pro</code> 误当聊天框；严禁只谈空泛 Agent 概念而不给退出码与负例测试方案</td>
+</tr>
+<tr>
+<td><strong>运营负责人F</strong>（代理 CEO &amp; COO · 商业转化与融资）</td>
+<td><code>[金额已脱敏]</code> 跑道效率、<code>50</code> 课题组现金流履约稳定性与 A 轮平台化估值故事</td>
+<td>算清 <code>[金额已脱敏]/ [金额已脱敏]</code> 下 <code>18–24 个月</code> 跑道账：靠零代码 SOP 状态机让初级技术员稳健履约 <code>20+</code> 成熟单晶（守住 <code>~[已脱敏]</code> 毛利），腾出核心博后与炉位攻坚龙头付费 POC 与 2028 自建库</td>
+<td>严禁混用 <code>[金额已脱敏]/ [金额已脱敏]</code> 旧错数；严禁建议重资产自建百吨级固态电解质粉体大化工产线</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_1">五、分级来源免责声明与核心要点总结</h2>
+<blockquote>
+<p>免责声明（依据方法论 §6）：本手册引用的公司融资规模（[金额已脱敏]早期阶段及 [金额已脱敏]/ [金额已脱敏]预算分配、[金额已脱敏]融资安排 投资意向书 谈判快照）、股权结构、数据库授权期限及团队分工均溯源至一级项目原始档案；创始人学术代表作与 A-Lab / Novelty Search 理论批判均溯源至二级同行评审 DOI 文献；海外未上市企业（Lila Sciences、Periodic Labs、Radical AI、Orbital Industries）公开融资额、高管职务及国际单晶/设备目录报价均经多源交叉核验并标为三级来源仅供参考；凡标注 <code>[inferred]</code> 之财务单位经济与排产配比均基于显式物理与商业假设推演，不构成证券投资建议或商业履约承诺。</p>
+</blockquote>
+<ul>
+<li><strong>北极星全面升级</strong>：从一次性投资人路演 PPT 校对，升级为<strong>可离线交互（<code>workbench.html</code>）、受米勒定律与波普尔证伪契约保护的四层 OpenLLMWiki 知识引擎与跨界面试作战室</strong>。</li>
+<li><strong>三大事实红线零误差</strong>：死守 <strong>[金额已脱敏]人民币早期阶段法定基线（[金额已脱敏][已脱敏] 无人实验室 + [金额已脱敏][已脱敏] 团队市场，[金额已脱敏]系融资安排 投资意向书 快照）</strong>；死守<strong>创始人A为某高校物理系助理教授、博导（绝非副教授）</strong>；死守<strong>联合创始人B（Advisor）代表作 <em>Topogivity</em> 为 54 元素可解释机器学习化学规则（绝非通用 LLM/Agent 运行时工程）</strong>，并谨记某研究机构 <code>[金额已脱敏]/[金额已脱敏]</code> 数据库 <strong>2 年商业受限期与 2028 自建库切换</strong>。</li>
+<li><strong>全球 SDL 对标确立物理护城河</strong>：精准掌握 <strong>Lila Sciences（Geoffrey von Maltzahn 任 CEO，Ken Stanley 任 SVP of Open-Endedness）</strong>、<strong>Periodic Labs（<code>$300M</code> 粉末合成 RL）</strong>、<strong>Orbital Industries（转向数据中心液冷实体交付）</strong>，并用创始人A博后导师 <strong>Leslie 海外课题组 在 <em>PRX Energy</em> 对 Berkeley A-Lab 自动粉末 XRD 无序固溶体假阳性的批判（<em>Nature</em> 2026 下修 <code>41 -&gt; 36</code>）</strong>一针见血点破<strong>多晶粉末烧结 $\neq$ Flux/CVT 毫米级拓扑单晶生长</strong>。</li>
+<li><strong>双轨高主权破局工程负责人D × 团队成员E交叉线</strong>：拒绝被动打杂的普通实习生降维，以 <strong>UE4 179 次构建确定性管线 + OpenLLMWiki 无泄漏前向回测 + AgentOS 硬底盘受控 RSI</strong> 对齐工程负责人D量化实盘工程母语，携<strong>「高主权转正架构实习生（Track A）」或「14 天有界联合试做契约（Track B）」</strong>直取干湿闭环生产控制面一号工程席位。</li>
+</ul></article>
+</main>
+</body>
+</html>

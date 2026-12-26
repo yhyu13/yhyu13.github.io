@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>硬代码底盘与软元技能双层解耦的非参数自改进架构 (Two-Layer Hard-Chassis x Soft-Skill Non-Parametric RSI) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Entity 卡</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>硬代码底盘与软元技能双层解耦的非参数自改进架构 (Two-Layer Hard-Chassis x Soft-Skill Non-Parametric RSI)</h1>
+  <p class="details-inline">来源：entity/two-layer-hard-chassis-soft-skill-rsi.md</p>
+  <div class="meta-box"><div><strong>title</strong>：硬代码底盘与软元技能双层解耦的非参数自改进架构 (Two-Layer Hard-Chassis x Soft-Skill Non-Parametric RSI)</div><div><strong>confidence</strong>：[documented]</div><div><strong>layer</strong>：entity</div><div><strong>category</strong>：rsi</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：two-layer-hard-chassis-soft-skill-rsi</div><div><strong>sources (3)</strong>：3 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#two-layer-hard-chassis-x-soft-skill-non-parametric-rsi">硬代码底盘与软元技能双层解耦的非参数自改进架构 (Two-Layer Hard-Chassis x Soft-Skill Non-Parametric RSI)</a><ul>
+<li><a href="#_1">核心命题与定义</a></li>
+<li><a href="#_2">证据与溯源</a></li>
+<li><a href="#_3">铁人反方辩护与失效边界</a></li>
+<li><a href="#_4">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p><em>硬代码底盘与软元技能双层解耦的非参数自改进架构（Two-Layer Hard-Chassis × Soft-Skill RSI）</em>是一种在不微调基座大模型参数权重的前提下，让智能体系统通过经验反馈安全实现跨周期能力复利进化的生产级系统架构。用通俗工程语言概括：它把“负责诊断失败、起草增量规则与动态分配搜索预算的灵活大脑”装进可编辑的标准 <code>SKILL.md</code> 软元技能层，同时把“物理与安全联锁、信号防毒隔离、确定性回放计分、带外人类签批令牌与故障秒级回滚”锁死在不可被大模型绕过的确定性代码硬底盘（Hard Chassis）之中。</p>
+<p>该架构直接吸收了元技能递归自优化范式 <code>Skill^∞</code>（<code>arXiv:2610.35434</code>）、增量上下文工程 ACE（<code>arXiv:2510.04618</code>）、达尔文哥德尔机 DGM（<code>arXiv:2505.22954</code>）与离线睡眠计算（Sleep-Time Compute，<code>arXiv:2504.13171</code>）的前沿成果，并针对真实生产环境的四大脆弱点实施刚柔切分：</p>
+<ol>
+<li><em>软认知与元过程规划层（Soft Editable Meta-Skill Plane）</em>：以宿主可原生加载的 <code>SKILL.md</code> 承载四阶段离线演进循环——① <em>轨迹聚类诊断（Diagnosis）</em>：从高信噪比失败与纠偏轨迹中定位规则缺口；② <em>结构化增量提案（Delta Proposal）</em>：严禁整篇重写提示词以防“简洁偏见”与“上下文坍缩”，仅输出 <code>ADD</code> / <code>PATCH</code> / <code>MERGE_DEDUP</code> / <code>DEPRECATE</code> 原子补丁；③ <em>物理隔离独立盲审打包（Isolated Review Packaging）</em>：剥离生成者内部推理链，送交独立评审席与级联异构风控席；④ <em>自适应搜索预算与低噪审阅卡交付（Adaptive Budget &amp; Review Card）</em>：根据问题复杂度动态分配 $k \in {1, 2, 3}$ 候选分支，向人类输出 4 项硬证据摘要卡。</li>
+<li><em>不可绕过的硬编码执行底盘（Hard Deterministic Chassis）</em>：
+   - <em>信号源三层防毒隔离闸</em>：严格分离认证人类通道（<code>human-ui-verified</code>）与被动运行探针（<code>passive-auto</code>）及模型自提工具调用，过滤超 <code>96%</code> 的原始执行过程噪音，彻底阻断“把模型顽固违规或设备瞬时通信抖动误判为规则太严、进而自动放宽护栏”的自毒化闭环。
+   - <em>底盘独占 HMAC-SHA256 确定性回放门禁（Trace-to-Replay Ablation Gate）</em>：剥夺大模型手填消融分数的权限，由底盘回放器在“70% 开发回归集 + 30% 不可见留出集 + 必拒对抗负样本集”上自动执行 <code>WITHOUT</code> vs <code>WITH</code> 配对消融，并用仅底盘可读密钥签发 <code>HMAC-SHA256 replayDigest</code>。
+   - <em>Fail-Closed 双锁与带外人类主权令牌（OOB <code>humanApprovalToken</code>）</em>：任何持久规则晋升必须在代码层同时验明合法 HMAC 回放签名与认证人类 UI/CLI 带外签发的一次性令牌；新规则默认进入 <code>shadow</code> 影子观察期（如满 <code>10</code> 轮真实评估且跨 <code>≥ 2</code> 独立会话），转入 <code>enforced</code> 后仍受“前 10 轮异常拦截率自动降级回 <code>shadow</code>”及内嵌 <code>previousEntrySnapshot</code> 秒级回滚保护。
+   - <em>在线执行与离线演化异步解耦 + 4 维预算熔断</em>：在线主循环严禁实时改写全局持久规则；离线演化运行在只读受限沙箱内，并受硬编码时长、连续 3 次同错、最大轮次与最大 Token 熔断器（<code>PersistentGuard</code>）兜底。</li>
+</ol>
+<h2 id="_2">证据与溯源</h2>
+<ol>
+<li><em>学术基准与实机账本双重实证</em> <code>[documented]</code> / <code>[measured]</code>：在 <code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code> 核验档案中，<code>Skill^∞</code> 在 83 项跨领域任务基准 SkillsBench 上以 <code>60.7%</code> 通过率超越人工专家技能（<code>56.4%</code>）与 SkillEvolver（<code>54.5%</code>），在 KernelBench Level-3 取得 <code>1.62x</code> 加速比；ACE 增量规则手册在智能体基准上实现 <code>+10.6%</code> 净提升；DGM 借沙箱经验验证与演化档案树将 SWE-bench 通过率从 <code>20.0%</code> 推升至 <code>50.0%</code>。同时，在 <code>@vibe-x/agentos-dsh v2.15.0</code> 的实机运行账本中（<code>14,050</code> 行 <code>events.jsonl</code> 含 <code>96.6%</code> 工具回执噪音与 <code>488</code> 条有效治理事件；<code>94</code> 条 <code>feedback.jsonl</code> 中含 <code>20</code> 条被动 <code>bluff_fail_open</code> 顽固吹牛记录与仅 <code>5</code> 条真误拦），实测暴露出若无来源隔离，4:1 的被动噪音会直接诱导系统自我解除门禁武装；经双层加固设计后，该架构在固定 <code>12/12</code> 工具零膨胀约束下通过了三席异构模型（Claude Sonnet 5.5 / Gemini Carbon / Gemini Hydrogen）Round 2 <code>3/3 PASS</code> 对抗盲审。</li>
+<li><em>同源模型回音室与级联异构成本实证</em> <code>[documented]</code>：基于 Panickssery（<code>arXiv:2404.13076</code>）自偏好偏差定理、Estornell &amp; Liu（NeurIPS 2024）同质辩论共享误解收敛证明及 RouteLLM（<code>arXiv:2406.18665</code>）超 <code>2x</code> 降本路由实证，硬底盘以 Tier 0 零 Token 程序校验打底，日常约 <code>85%</code> 低危流量维持轻量快模型隔离盲审，仅在约 <code>[已脱敏]</code> 高危/分歧/连续两次同错场景按需升舱单席异构风控位，兼顾零打扰与高危破盲。</li>
+<li><em>与 Project M 无人实验室架构的精确锚定</em> <code>[documented]</code>：据 <code>raw/documents/[已脱敏原始凭证]</code>（第 6、8、10、18 页）及 <code>raw/documents/[已脱敏原始凭证]</code>（第 2–6 页），Project M 拟投入早期阶段 <code>[金额已脱敏]</code>（BP 基线口径，其中 <code>[已脱敏]</code> 即 <code>[金额已脱敏]</code>建设自动化单晶/粉体实验室，采购机器人、合成炉与表征设备），由前大型相场模拟软件 <code>u-Pro</code> 首席架构师团队成员E负责软硬件管线集成，由具备量化交易策略与多智能体评测经验的工程负责人D负责 <code>Project M Agent</code>“将复杂物理判据深度转化为机器可执行约束，保障无人实验室连续排产”。双层刚柔解耦架构恰好为 <code>u-Pro</code> + <code>Project M Agent</code> 提供了工业级安全控制面。</li>
+</ol>
+<h2 id="_3">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>铁人反方辩护（Steel-man Argument）</em>：反对“非参数双层 RSI”的有力观点来自两个相反方向：其一，<em>纯文本元技能派</em>认为硬编码底盘锁死了状态机与工具枚举，限制了智能体像 Gödel Agent（<code>arXiv:2410.04444</code>）那样在运行时动态发明全新工具与控制流的演化上限，且牺牲了纯 Markdown 跨宿主零代码迁移的轻便性；其二，<em>端到端参数微调派（RL/SFT）</em>认为在晶体结构生成与合成参数寻优中，把经验写成离散 <code>SKILL.md</code> 与 JSON 规则无法改变生成式扩散模型或能量势函数（MLIP）内部的连续潜空间分布，真正决定材料发现上限的仍是底层物理模型权重的微调。</li>
+<li><em>回应与折中边界</em>：在操纵高温炉台、腐蚀性/挥发性前驱体与昂贵高纯原料（如 <code>7N级 Bi2Te3</code> 碲化物管线）的自主材料实验室（Self-Driving Lab）中，运行时自改控制流代码的爆破半径完全不可接受——最高炉温上限、升降温斜率、真空/惰性气氛联锁与预算熔断<em>必须</em>作为 Tier-0 物理宪法锁死在硬代码底盘与 PLC 校验层中，绝不允许任何大模型概率性覆写。与此同时，在湿实验年样本量仅约 <code>[已脱敏]</code> 个、单一材料族系初期仅有十余炉失败样本的小样本区间（见访谈纪要第 3 页），端到端微调大型模型极易过拟合崩溃，而按批次沉淀“同类工艺温度梯度与副相抑制增量 Playbook”的非参数 RSI 恰恰具备最高的小样本利用效率，并与半年一次的底层结构模型重训形成完美的快慢双环互补。</li>
+<li><em>失效边界</em>：当底层物理场模型已拥有百万级同构湿实验在线闭环数据、且完全无需人类科学家审阅工艺假设即可在封闭微流控芯片内零风险试错时，符号化增量 Playbook 的边际价值将让位于端到端贝叶斯主动学习。</li>
+</ul>
+<h2 id="_4">面试与决策挂钩</h2>
+<ol>
+<li><em>面向工程负责人D（AI 工程负责人）的量化系统共鸣话术</em>：工程负责人D具备量化实盘交易系统策略开发与多智能体评测背景（BP 第 10 页）。面试时可直接点破量化交易与自主实验室的深层同构：在量化实盘中，策略信号层（Alpha Model）可以高频迭代，但风控柜台（Risk Engine：仓位上限、最大回撤熔断、防乌龙指校验、样本外回测门禁）必须是硬编码 Fail-Closed 代码；同理，<code>Project M Agent</code> 的文献工艺推理与主动学习提案应做在软 <code>SKILL.md</code> 与增量规则层，而物理判据约束、炉台参数安全包络、热电偶/机械臂被动故障隔离与历史批次离线回放消融必须做成硬代码底盘。</li>
+<li><em>面向团队成员E博士（硬件工程负责人，<code>u-Pro</code> 首席架构师）的软硬解耦方案</em>：针对设备传感器噪声与湿法故障混淆痛点，提出借鉴 AgentOS 信号源隔离铁律——将“石英管破损、热电偶断偶、机械臂抓取超时、VASP 节点 OOM”归入硬件/算力基础设施异常桶（严禁污染化学相图记忆），唯有经设备自检确认为“物理执行忠实完成但 XRD 检出杂相/未成核”的样本，才经脱敏归一化进入工艺增量规则候选池，并以 4 项硬证据审阅卡供实验科学家在 30 秒内一键签批进入下一批影子排产。</li>
+</ol></article>
+</main>
+</body>
+</html>

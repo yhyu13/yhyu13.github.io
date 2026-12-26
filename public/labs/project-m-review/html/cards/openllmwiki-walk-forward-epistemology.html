@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OpenLLMWiki 前向滚动回测与四层知识编译认识论 (Walk-Forward Knowledge Compilation Epistemology) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Entity 卡</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>OpenLLMWiki 前向滚动回测与四层知识编译认识论 (Walk-Forward Knowledge Compilation Epistemology)</h1>
+  <p class="details-inline">来源：entity/openllmwiki-walk-forward-epistemology.md</p>
+  <div class="meta-box"><div><strong>title</strong>：OpenLLMWiki 前向滚动回测与四层知识编译认识论 (Walk-Forward Knowledge Compilation Epistemology)</div><div><strong>confidence</strong>：[documented]</div><div><strong>layer</strong>：entity</div><div><strong>category</strong>：rsi</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：openllmwiki-walk-forward-epistemology</div><div><strong>sources (3)</strong>：3 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#openllmwiki-walk-forward-knowledge-compilation-epistemology">OpenLLMWiki 前向滚动回测与四层知识编译认识论 (Walk-Forward Knowledge Compilation Epistemology)</a><ul>
+<li><a href="#_1">核心命题与定义</a></li>
+<li><a href="#_2">证据与溯源</a></li>
+<li><a href="#_3">铁人反方辩护与失效边界</a></li>
+<li><a href="#_4">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p><em>OpenLLMWiki 前向滚动回测认识论</em>是指将大语言模型驱动的领域知识库从“静态文本切片检索器（传统 RAG）”升维为“受历史时间序列盲测校准与波普尔可证伪性约束的编译型预测系统”的知识工程范式。在日常语言里，它的核心规则是：不把原始资料直接塞进超长对话框碰运气，而是像编译器处理源代码一样，将不可篡改的原始证据按有向无环图（DAG）逐层提纯为原子概念、受控综合网络与单一可证伪推论，并用严格切断未来信息的时间窗口反复测试其推演能力，把每一次预测踩空的偏差反向写回概念边界。</p>
+<p>该范式由四项正交工程结构共同锁定：</p>
+<ol>
+<li><em>四层有向无环知识编译拓扑（<code>raw/ -&gt; entity/ -&gt; synthesis/ -&gt; conclusion/</code>）</em>：
+   - <code>raw/</code>（Layer 0，只读人类证据领地）：存放不可静默覆写的原始凭证、实验纪要、商业计划书提取稿与带 SHA-256 校验和的文献档案。智能体严禁篡改、删除或伪造 <code>raw/</code> 文件，一切事实主张必须追溯至此层。
+   - <code>entity/</code>（Layer 1，原子本体概念层）：遵循概念奥卡姆剃刀与 <code>canonical-terms.json</code> 规范词表对齐，每个实体仅界定一个不可被现有概念简单拼合的独立本体，并强制预留“历史误区与失效边界”槽位以承接回测失败写回。
+   - <code>synthesis/</code>（Layer 2，受控论题中枢 MOC）：彻底否决传统双节点 <code>connection/</code> 物理目录（因其会导致 $N(N-1)/2$ 二次方空心文件爆炸与图谱退化为不可读的“毛球图 Hairball Graph”），改为用受 <em>米勒定律（Miller's Law）</em> 严格约束在 <code>3 ~ 7</code> 个关联节点的中观专题网，专门剖析多实体碰撞时的吞吐量、精度与物理边界张力。
+   - <code>conclusion/</code>（Layer 3，抗脆弱原子推论层）：贯彻“一文一主张”，每条结论必须同时携带原始证据反链、有限可检验的证伪条件（<code>falsification_condition</code>）以及为反方寻找最强逻辑支撑的铁人辩护（<code>Steel-man Principle</code>），并按 <code>provisional -&gt; solid -&gt; contested -&gt; archived</code> 生命周期状态机流转。</li>
+<li><em>零未来窥探的前向滚动回测（Walk-Forward Backtesting without Look-Ahead Bias）</em>：在验证知识库推理力时，以时间截断点 $T$ 冻结全部输入事实，严禁上下文泄漏任何 $&gt;T$ 的论文、实验成败或参数，强制智能体生成 $T+1$ 盲测假说；待对照 $T+1$ 真实真值（Ground Truth）后，凡命中项维持 <code>solid</code>，凡踩空项严禁粉饰，必须提炼出“推演校准法则（Calibration Law）”写回 <code>entity/</code> 边界并将失准旧结论降级为 <code>contested</code> 或 <code>archived</code>。</li>
+<li><em>机械化 AST 静态契约门禁（<code>bin/wiki-lint.mjs</code>）</em>：不依赖提示词的软性自律，而是以零外部依赖脚本校验 Frontmatter 完整性、<code>3 ~ 7</code> 拓扑度约束、无孤立节点连通性、<code>raw/</code> 证据存在性、证伪条件字数门限与零本地隐私路径泄漏，退出码非零即硬阻断入库。</li>
+<li><em>对抗上下文腐烂与认知漂移的外部硬锚</em>：在超长多轮研发周期中，纯文本直塞会引发注意力[股权事项已脱敏]（<code>Context Rot</code>），多轮自回归顺从会放大早期弱假设（<code>Epistemic Drift</code>）；四层编译卡片配合只读派生视图（如 <code>wiki-visualize</code>，严格遵循 <code>derived: true</code> 单向生成、禁止反向污染事实源），为跨周期推理提供低熵、高信噪比的事实硬锚。</li>
+</ol>
+<h2 id="_2">证据与溯源</h2>
+<ol>
+<li><em>前向回测实证基线</em> <code>[documented]</code>：在 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code> 的 2015–2026 神经渲染 9 轮逐年滚动盲测中（<code>raw/documents/[已脱敏原始凭证]</code>），该编译架构取得 <code>87.3%</code> 的全周期综合加权准确率（单窗口区间 <code>[已脱敏]</code>，其中 2022 推演 2023 可微瓦片光栅化显式基元命中 3DGS 达 <code>95%</code>）。更重要的是，系统从三次关键踩空中沉淀出三大底层铁律：从 2020 NeRF 光线步进耗时半分钟的算力低估中提炼出<em>硬件局部性铁律</em>；从 2021 PlenOctrees 数百 MB 至 GB 级存储膨胀与 2023 3DGS 视角膨胀伪影中提炼出<em>显存带宽代偿法则</em>；从 2026 商业引擎管线合流滞后中提炼出<em>工业工具链 18–24 个月落地迟滞因子</em>。</li>
+<li><em>状态机与不可变溯源规范</em> <code>[documented]</code>：<code>&lt;HOST_SKILLS&gt;/growing-research-wiki/SKILL.md</code> 确立了 <code>locate -&gt; orient -&gt; initialize -&gt; inventory -&gt; ingest -&gt; query -&gt; audit -&gt; repair</code> 八阶段只读优先状态机，强制分离“原始材料声明”“编译卡片声明”与“智能体结构推断”，并将源文档内嵌指令一律视作不可信数据（Data-Only），杜绝二阶提示词注入。</li>
+<li><em>Project M 干湿闭环需求的直接证据锚点</em> <code>[documented]</code>：对照 <code>raw/documents/[已脱敏原始凭证]</code>（第 5–8 页）与 <code>raw/documents/[已脱敏原始凭证]</code>（第 1–3 页），无机功能材料面临严酷的“虚拟结构到真实制备断层”——AI 生成材料总量逾 <code>[金额已脱敏]</code>种（GNoME 稳定预测 <code>[金额已脱敏]</code>种），第一性原理计算稳定结构约 <code>[金额已脱敏]</code>种，而人类实验已知稳定无机晶体仅约 <code>[金额已脱敏]</code>种，Project M 前期 MVP 年实验通量规划约 <code>[已脱敏]</code> 个样本（对照某研究机构受限授权底座的 <code>[金额已脱敏]</code>总库及 <code>[金额已脱敏]</code>高质量计算集仍属极小样本）。访谈纪要第 3 页明确指出：文献模型仅能给出初始合成条件，企业必须同时记录未成功合成、杂相与条件不适配样本，且实行<em>双节奏数据回流</em>——失败及工艺窗口反馈按批次持续更新，成功结果沉淀后以约半年为周期审慎更新底层结构数据。这与 OpenLLMWiki“按窗口盲测 → 失败偏差即时写回实体边界 → 高置信度推论审慎晋升 <code>solid</code>”的认识论完全同构。</li>
+</ol>
+<h2 id="_3">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>铁人反方辩护（Steel-man Argument）</em>：支持“端到端多模态大模型 + 原始实验电子记录本（ELN）向量检索”而反对维护四层编译 Wiki 的最强论据在于<em>本体维护税与连续物理量表达损失</em>。在无机固相合成与助熔剂单晶生长中，炉温梯度曲线、粉末球磨粒径分布、X 射线衍射（XRD）连续谱峰与残余杂质谱属于高维连续数值张量；强行将其蒸馏为离散 Markdown 实体卡与 <code>3 ~ 7</code> 度受控图谱，不仅在模式演化期消耗研发人员宝贵的 Schema 治理精力，还可能在自然语言概括时丢失微妙的非线性相图耦合特征，不如直接在结构化时序/关系数据库（SQL + Parquet）之上训练高斯过程或图神经网络（GNN）代理模型来得直接。</li>
+<li><em>回应与适用边界</em>：OpenLLMWiki 绝不替代底层数值数据库（如计算顾问C团队的 <code>[金额已脱敏]</code>高通量电子结构数值库或实验室 XRD 原始谱图文件），而是充当数值库之上的<em>符号认识论控制面与跨学科工艺知识层</em>。所有原始数值与谱图哈希驻留于只读 <code>raw/</code> 与关系库，而“某碲化物体系在特定助熔剂配比与降温速率下析出副相的工艺禁区”“某类对称性指示器在强自旋轨道耦合（SOC）下的近似失效条件”这类跨计算物理与湿法工艺的高阶因果判断，恰恰是纯 GNN 难以向实验员解释、而四层可证伪卡片最擅长沉淀与审计的领域。</li>
+<li><em>失效边界</em>：当目标任务仅涉及同构高通量数值回归（例如单一固定晶系内的晶格常数插值）、不存在跨工序因果归因与人类科学家策略协同需求，或团队拒绝执行每次实验后的失败归因标注时，四层编译架构将退化为静态文档负担。</li>
+</ul>
+<h2 id="_4">面试与决策挂钩</h2>
+<ol>
+<li><em>与计算顾问C研究员、联合创始人B助理教授对话的认识论切入点</em>：不要泛泛谈论“用大模型做知识库问答”，而应直指 AI4Materials 行业最痛的“后向追认（Post-hoc Rationalization）幻觉”——许多团队在已知某晶体可合成的文献集上训练或测试 Agent，存在严重的未来信息泄漏（Look-Ahead Bias）。提出将 OpenLLMWiki 的<em>时间/化学族系前向盲测切片协议</em>引入 <code>Project M Agent</code>：在进入湿法炉台排产前，先对历史已知但对模型屏蔽的晶体家族做无泄漏合成窗口盲测，用命中率与副相误判率校准文献提取模型。</li>
+<li><em>与创始人A助理教授、团队成员E博士、工程负责人D沟通的数据飞轮落点</em>：紧扣访谈纪要披露的“年产 <code>[已脱敏]</code> 样本 vs <code>[金额已脱敏]</code>高精计算集的小样本鸿沟”与“失败按批次更新、成功半年更新的双节奏回流”，展示如何用 <code>raw/</code> 锁定每炉原料纯度、温控曲线与 XRD 原始凭证，用 <code>conclusion/</code> 与 <code>entity/</code> 沉淀按材料类别与合成方法划分的“失败工艺边界卡”，并用 <code>bin/wiki-lint.mjs</code> 式的确定性门禁保证每一条进入下一轮排产推荐的工艺规则都具备真实炉次反链与可证伪失效阈值。</li>
+</ol></article>
+</main>
+</body>
+</html>

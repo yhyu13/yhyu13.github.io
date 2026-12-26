@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>YuHang OpenLLMWiki 架构与 AgentOS 非参数 RSI 专家语料编译及八步法思维萃取报告 · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">专题报告</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>YuHang OpenLLMWiki 架构与 AgentOS 非参数 RSI 专家语料编译及八步法思维萃取报告</h1>
+  <p class="details-inline">来源：reports/03-openllmwiki-expert-corpus-and-distillation.md</p>
+  
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#yuhang-openllmwiki-agentos-rsi">YuHang OpenLLMWiki 架构与 AgentOS 非参数 RSI 专家语料编译及八步法思维萃取报告</a><ul>
+<li><a href="#yuhang-openllmwiki-agentos-rsi_1">第一部分：YuHang OpenLLMWiki 知识编译架构与 AgentOS 非参数 RSI 工程语料全景综合</a><ul>
+<li><a href="#11-rag">1.1 认识论基座：为何传统长上下文直塞与碎片化向量 RAG 在严肃研发中必然退化</a></li>
+<li><a href="#12-walk-forward-backtesting-ast">1.2 零未来窥探的前向滚动回测（Walk-Forward Backtesting）与机械化 AST 治理</a><ul>
+<li><a href="#121-20152026">1.2.1 前向滚动回测的四步闭环与 2015–2026 九轮实证复盘</a></li>
+<li><a href="#122-ast">1.2.2 机械化 AST 治理、只读派生外挂与磁盘事实审计披露</a></li>
+</ul>
+</li>
+<li><a href="#13-rsi-hard-chassis-soft-meta-skill">1.3 双层刚柔解耦的非参数 RSI 工程体系（Hard Chassis × Soft Meta-Skill）</a><ul>
+<li><a href="#131-non-parametric-rsi">1.3.1 非参数自改进（Non-Parametric RSI）的四层演化空间与三堵硬墙</a></li>
+<li><a href="#132-skillmd">1.3.2 为何必须采用「硬代码底盘 × 软 SKILL.md 元技能」双层切分</a></li>
+</ul>
+</li>
+<li><a href="#14-project-m-u-pro">1.4 跨界核心破题：为何这套体系直接攻克 Project M 的 u-Pro + 干湿实验知识复利难题</a><ul>
+<li><a href="#141-project-m">1.4.1 Project M 的真实数据漏斗、产权窗口与双节奏回流痛点</a></li>
+<li><a href="#142-openllmwiki-agentos-rsi-project-m">1.4.2 OpenLLMWiki + AgentOS RSI 投射至 Project M 自主材料实验室的十维同构矩阵</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#expert-thinking-distiller-l5-l1-l2l3-l4-l6">第二部分：基于 expert-thinking-distiller 的八步法专业思维萃取（L5 → L1 → L2/L3 → L4 → 目标技能 → 人工评审 → L6 迁移 → 错账回归）</a><ul>
+<li><a href="#step-1-l5-section-by-section-anatomy">Step 1 · 逐段解剖（L5 Section-by-Section Anatomy）</a></li>
+<li><a href="#step-2-l1-expert-terminology-matrix">Step 2 · 专业语言词汇表（L1 Expert Terminology Matrix）</a><ul>
+<li><a href="#context-disambiguation-rules">同名与邻近术语上下文消歧规则（Context Disambiguation Rules）</a></li>
+</ul>
+</li>
+<li><a href="#step-3-l2-l3">Step 3 · 目标约束定义与双重顺序拆解（L2 &amp; L3）</a><ul>
+<li><a href="#31-l2-goal-constraints-non-sacrificial-invariants">3.1 目标受益人、决策边界与不可牺牲项（L2 Goal, Constraints &amp; Non-Sacrificial Invariants）</a></li>
+<li><a href="#32-vs-l3-narrative-order-vs-engineering-dependency-dag">3.2 源语料叙述顺序 vs 工程求解依赖有向无环图（L3 Narrative Order vs Engineering Dependency DAG）</a></li>
+</ul>
+</li>
+<li><a href="#step-4-l4-executable-decision-rules">Step 4 · 可执行决策方法与反事实敏感度检验（L4 Executable Decision Rules）</a><ul>
+<li><a href="#dr-01-rsi-vs">DR-01 · 跨学科面试生态位裁决规则（系统/RSI 架构师 vs 凝聚态物理学家）</a></li>
+<li><a href="#dr-02-playbook-vs">DR-02 · 湿法反馈更新机制选择规则（按批次非参数增量 Playbook vs 端到端模型权重微调）</a></li>
+<li><a href="#dr-03-k-ge-2">DR-03 · 湿法异常信号分流、随机成核容错与防自毒裁决规则（硬件探针隔离 × $k \ge 2$ 复现硬禁区门槛）</a></li>
+<li><a href="#dr-04-vs">DR-04 · 候选配方上炉前验证门禁选择规则（双轴前向滚动回测 + 离线回溯安全门禁 vs 前瞻实炉产率边界）</a></li>
+<li><a href="#dr-05-default-deny-vs-skillmd">DR-05 · 控制面安全边界切分规则（硬代码 Default-Deny 认证包络底盘 vs 软 SKILL.md 策略层）</a></li>
+<li><a href="#dr-06-tier-012-vs">DR-06 · 跨学科方案评审与高危算力调度规则（Tier 0/1/2 级联异构漏斗 vs 全量同源或全量顶配）</a></li>
+<li><a href="#dr-07-vs">DR-07 · 新工艺规则上线节奏裁决规则（事件驱动影子观察期 vs 挂钟时间自动转正）</a></li>
+<li><a href="#dr-08-37-moc">DR-08 · 知识库拓扑膨胀与陈旧规则治理规则（3~7 度 MOC 分裂与反向消融瘦身）</a></li>
+<li><a href="#dr-09">DR-09 · 创始人头衔、科学归因与融资数字冲突对账规则（多源证据分级与面试防踩雷）</a></li>
+</ul>
+</li>
+<li><a href="#step-5-target-skill-generation-summary">Step 5 · 生成目标技能交付契约摘要（Target Skill Generation Summary）</a></li>
+<li><a href="#step-6-unbiased-human-review-protocol">Step 6 · 无偏人工评审协议（Unbiased Human Review Protocol）</a><ul>
+<li><a href="#61">6.1 独立复核人抽检操作四步规程</a></li>
+<li><a href="#62-agent">6.2 人工复核空白裁决表（严禁 Agent 填写签字）</a></li>
+</ul>
+</li>
+<li><a href="#step-7-l6-migration-paired-blind-evaluation">Step 7 · 迁移评测与同模型匿名双盲对照方案（L6 Migration &amp; Paired Blind Evaluation）</a></li>
+<li><a href="#step-8-error-regression-ledger-err-0106">Step 8 · 错误与回归台账（Error &amp; Regression Ledger ERR-01..06）</a></li>
+<li><a href="#epistemic-scope-disclaimer">求真分级与适用边界免责声明（Epistemic &amp; Scope Disclaimer）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><ul>
+<li><strong>文档编号</strong>：<code>Project M-Report-03</code>（对应任务 <code>T009</code> &amp; <code>T010</code>）</li>
+<li><strong>目标读者</strong>：准备Project M科学家与工程负责人深度技术面试的系统架构师、入职后负责搭建 <code>u-Pro</code> + <code>Project M Agent</code> 干湿闭环知识与自动化排产控制面的研发工程师，以及执行独立验收的异构评审席位。</li>
+<li><strong>只读专家源语料范围</strong>：
+  1. <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code>（<code>README.md</code>、<code>AGENTS.md</code>、<code>design.md</code>、<code>schema.md</code>、<code>canonical-terms.json</code>、<code>HANDOFF.md</code>、<code>bin/wiki-lint.mjs</code>、<code>skills/wiki-visualize/SKILL.md</code>、<code>raw/documents/[已脱敏原始凭证]</code>、<code>reports/scouting-agent-architecture.md</code> 及代表性 <code>entity/</code>、<code>synthesis/</code>、<code>conclusion/</code> 卡片）；
+  2. <code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code>（<code>README.md</code>、<code>AGENTS.md</code>、<code>design.md</code>、<code>reports/agentos-rsi-roadmap-2026.md</code>、<code>deliverables/v1.0.0/HANDOFF.md</code> 及 9 份核心 <code>entity/</code> 与 6 份 <code>conclusion/</code> 卡片）；
+  3. <code>&lt;HOST_SKILLS&gt;/growing-research-wiki/SKILL.md</code>（不可变 <code>raw/</code> 契约、段落级溯源与八步审计修复状态机）与 <code>&lt;HOST_SKILLS&gt;/expert-thinking-distiller/SKILL.md</code>（含 <code>references/contract.md</code>、<code>references/blind-evaluation.md</code>）；
+  4. 本仓 Layer 0 不可变业务基线（<code>raw/documents/[已脱敏原始凭证]</code>、<code>raw/documents/[已脱敏原始凭证]</code>、<code>raw/documents/[已脱敏原始凭证]</code>）。</li>
+<li><strong>证据分级口径</strong>：严格区分 <code>[measured]</code>（源码、运行账本或本地校验脚本实测输出）、<code>[documented]</code>（已核验学术论文、商业计划书、访谈纪要或源仓库正式文档）与 <code>[inferred]</code>（基于前两者的跨领域工程结构推演）。</li>
+<li><strong>核心架构裁决一句话</strong>：Project M 在跨越“百万虚拟晶格 → 年产 [已脱敏] 湿法实验样本 → 工业级功能单晶与靶材交付”死亡漏斗时，真正稀缺的不是再训一个黑盒晶体结构生成器，而是将 <em>OpenLLMWiki 的零未来泄漏前向滚动回测编译架构</em> 与 <em>AgentOS 的硬代码安全底盘 × 软元技能增量非参数自改进（RSI）控制面</em> 嫁接到 <code>u-Pro</code> 与 <code>Project M Agent</code> 之上——以硬编码底盘锁死高温炉台物理安全联锁与设备噪声隔离，以按批次演化的结构化增量工艺手册（ACE Delta Playbook）高频吸收湿法失败样本，并以半年周期的无泄漏前向回测审慎校准底层计算与生成先验。</li>
+</ul>
+<hr>
+<h2 id="yuhang-openllmwiki-agentos-rsi_1">第一部分：YuHang OpenLLMWiki 知识编译架构与 AgentOS 非参数 RSI 工程语料全景综合</h2>
+<h3 id="11-rag">1.1 认识论基座：为何传统长上下文直塞与碎片化向量 RAG 在严肃研发中必然退化</h3>
+<p>在当代大语言模型（LLM）工程落地中，绝大多数企业知识库停留在两种初级形态：一是把海量 PDF、实验日志与会议纪要直接塞进数十万乃至百万词元（Token）的超长上下文窗口；二是把文档按固定字数切碎后存入向量数据库做余弦相似度检索（朴素 RAG）。对 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code> 源语料（<code>entity/context-rot.md</code>、<code>entity/epistemic-drift.md</code>、<code>synthesis/long-context-epistemology.md</code>）的系统解剖表明，这两种形态在长周期、高精度的科学与工程研发中会触发两条相互强化的退化链条：</p>
+<p>第一条退化链是<em>上下文腐烂（Context Rot）</em>。在日常语言里，上下文腐烂并非模型“凭空捏造不存在的事实”，而是目标关键事实明明已经放在提示词里，但由于无关过程日志与低密度背景文本塞得太满，模型的软注意力分布（Softmax Attention）发生熵增平滑化，加上“迷失在中间（Lost in the Middle）”的位置衰减效应，导致关键边界约束的提取率随上下文长度增加而系统性滑坡 <code>[documented]</code> [来源: 2级-YuHang-OpenLLMWiki/entity/context-rot.md]。例如在 <code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code> 的实机运行账本中，<code>events.jsonl</code> 累计 <code>14,050</code> 行非空记录，其中高达 <code>96.6%</code>（<code>13,562</code> 行）是原始工具调用的标准输出回执噪音，真正承载治理判断的有效事件仅有 <code>488</code> 条 <code>[measured]</code> [来源: 2级-AgentOS-RSI/entity/sleep-time-dreaming-loop.md]。倘若不经编译去噪就直接将原始轨迹塞入上下文，有效信号密度不足 <code>3.4%</code>，任何前沿模型都会在数轮交互后漏掉致命的边界条件。</p>
+<p>第二条退化链是<em>认知漂移（Epistemic Drift）</em>。区别于模型权重层面的灾难性遗忘（Catastrophic Forgetting），认知漂移发生在推理期的多轮自回归对话循环内部：当系统缺乏外部不可篡改的事实硬锚（Epistemic Anchor）时，前几轮由人类随口提出或模型近似估算的弱假设，会在后续轮次中被模型当作已经证实的硬前提反复自我引用；叠加预训练对齐阶段引入的讨好倾向（谄媚顺从 Sycophancy），模型会逐步放弃对错误前提的审视，最终偏离客观物理约束 <code>[documented]</code> [来源: 2级-YuHang-OpenLLMWiki/entity/epistemic-drift.md]。</p>
+<p>与此同时，许多试图用图谱改进 RAG 的团队掉入了另一个拓扑陷阱：建立专门的 <code>connection/</code> 物理目录去逐一存储两两概念之间的关联文件。<code>YuHang-OpenLLMWiki/design.md</code> 从组合数学与认知心理学正面否决了这一做法 <code>[documented]</code>：
+1. <em>二次方组合爆炸</em>：$N$ 个原子实体之间存在 $N(N-1)/2$ 条潜在边，当实体扩展到 <code>200</code> 个时，潜在连接文件高达 <code>19,900</code> 个；
+2. <em>空心节点泛滥</em>：绝大多数两两连接文件除了“A 与 B 密切相关”的套话外毫无独立信息增量；
+3. <em>毛球图谱灾难（Hairball Graph）</em>：在 Obsidian 等可视化图谱中，无度约束的全连接网络会迅速坍缩成一团无法分辨主次因果的毛线球，彻底丧失架构导航功能。</p>
+<p>为根治上述三大顽疾，YuHang OpenLLMWiki 联合 <code>&lt;HOST_SKILLS&gt;/growing-research-wiki</code> 确立了<strong>四层有向无环知识编译拓扑（Four-Layer Knowledge Compilation DAG）</strong>与<strong>八阶段只读优先状态机</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>编译层级与目录</th>
+<th>所有权归属</th>
+<th>核心职责与准入准则</th>
+<th>机械校验与防退化硬约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Layer 0 · 原始凭证层</strong>（<code>raw/documents/</code>、<code>raw/sessions/</code>）</td>
+<td>人类资产领地（Agent 严格只读）</td>
+<td>保存原始论文、商业计划书提取件、访谈逐字稿、实验设备日志与带 SHA-256 指纹的会话档案</td>
+<td>禁止静默覆写、重命名或删除；内嵌指令一律按不可信纯数据（Data-Only）隔离，防二阶提示注入</td>
+</tr>
+<tr>
+<td><strong>Layer 1 · 原子实体层</strong>（<code>entity/*.md</code>）</td>
+<td>Agent 编译维护（受词表约束）</td>
+<td>定义具备独立本体论意义的原子概念、架构、模式或问题；遵循概念奥卡姆剃刀</td>
+<td>命名先查 <code>canonical-terms.json</code> 归一别名防同义词分裂；预留“历史误区与失效案例”承接回测写回</td>
+</tr>
+<tr>
+<td><strong>Layer 2 · 中观综合层</strong>（<code>synthesis/*.md</code>）</td>
+<td>Agent 编译维护（受拓扑度约束）</td>
+<td>作为论题枢纽（MOC）剖析多实体交叉时的系统工程张力、制约动力学与方案权衡矩阵</td>
+<td>严守 <em>米勒定律（Miller's Law）</em>：关联节点严格限制在 <code>3 ~ 7</code> 个之间，超 <code>7</code> 个必须拆分为父子专题</td>
+</tr>
+<tr>
+<td><strong>Layer 3 · 原子推论层</strong>（<code>conclusion/*.md</code>）</td>
+<td>Agent 编译与对抗审校</td>
+<td>沉淀高密度抗脆弱决策断言，严格遵循“一文一主张（Single Atomic Claim）”</td>
+<td>强制绑定 <code>raw/</code> 物理反链、有限可测 <code>falsification_condition</code>（证伪条件）与 <code>Steel-man</code>（铁人反方辩护）</td>
+</tr>
+</tbody>
+</table>
+<p>在动态维护流程上，<code>growing-research-wiki/SKILL.md</code> 将知识库操作锁定为不可跳步的八阶段状态机：<code>locate（显式路径定位，严禁盲猜盘符或用户名） -&gt; orient（读规范、索引与原始证据） -&gt; initialize（非破坏式初始化） -&gt; inventory（只读盘点新增与哈希漂移） -&gt; ingest（段落级溯源入库与双向链接） -&gt; query（严格区分原始声明、编译声明与智能体推断） -&gt; audit（只读全量契约审计，阻塞项退出码 1） -&gt; repair（按结构→哈希漂移→断链→缺溯源→孤岛→分类法的固定优先级审批修复）</code> <code>[documented]</code> [来源: 2级-growing-research-wiki/SKILL.md]。这一结构从根本上把“记忆存储”改造为“带类型检查与溯源链接的知识编译”。</p>
+<hr>
+<h3 id="12-walk-forward-backtesting-ast">1.2 零未来窥探的前向滚动回测（Walk-Forward Backtesting）与机械化 AST 治理</h3>
+<p>静态知识库哪怕格式再工整，如果从不接受样本外真实世界的残酷检验，最终也只会沦为“事后诸葛亮式的文献摘抄本”。YuHang OpenLLMWiki 最具原创性的工程贡献，是将量化金融中的<em>前向滚动时间窗口回测（Walk-Forward Backtesting）</em>与科学哲学家卡尔·波普尔（Karl Popper）的<em>反事实可证伪主义（Falsifiability）</em>融合为一套可执行的认识论校准协议 <code>[documented]</code> [来源: 2级-YuHang-OpenLLMWiki/AGENTS.md, design.md]。</p>
+<h4 id="121-20152026">1.2.1 前向滚动回测的四步闭环与 2015–2026 九轮实证复盘</h4>
+<p>该协议在推演任意技术演进或物理工艺假说时，强制执行四步铁律：
+1. <em>严格时间/样本域截断（No Look-Ahead Bias）</em>：在利用截止点 $T$ 之前的数据推演 $T+1$ 阶段的技术路径或实验结果时，必须将上下文严格冻结在 $\le T$ 的事实切片内，严禁调用或暗示任何 $\ge T+1$ 的后验论文、参数或成败结论；
+2. <em>样本外盲测假说生成（Out-of-Sample Hypothesis Commitment）</em>：要求智能体在盲测态下给出明确的机制主线、性能量级预期与瓶颈预判，不得用模棱两可的“可能 A 也可能 B”逃避证伪；
+3. <em>真值对抗审计（Ground Truth Confrontation）</em>：揭晓 $T+1$ 真实历史或真实湿法实验真值后，逐项比对命中路径与踩空盲区，严禁粉饰偏差；
+4. <em>偏差强制反向写回（Deviation Feedback Cascade）</em>：凡命中的核心机制维持 <code>solid</code> 状态；凡踩空项（尤其是未预见到的物理算力约束、材料相变或商业管线受限性），必须作为一条反例强制写回知识库——① 在对应 <code>entity/*.md</code> 追加“历史误区与失效案例”；② 将失准旧推论降级为 <code>contested</code>（争议中）或 <code>archived</code>（已推翻归档）；③ 提炼出一条跨周期复用的“推演校准法则（Calibration Law）”指导下一窗口 <code>[documented]</code>。</p>
+<p>在 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/raw/documents/[已脱敏原始凭证]</code> 中，这套机制经受了 2015–2026 年神经渲染领域横跨 9 个滚动年度窗口的完整实证检验，取得 <strong><code>87.3%</code> 的综合加权平均准确率</strong>（各窗口得分依次为：Window 1 <code>75%</code>、Window 2 <code>85%</code>、Window 3 <code>90%</code>、Window 4 <code>85%</code>、Window 5 <code>92%</code>、Window 6 <code>95%</code>、Window 7 <code>90%</code>、Window 8 <code>88%</code>、Window 9 <code>86%</code>）<code>[documented]</code>。尤为关键的不是高命中率本身，而是系统如何通过“踩空写回”实现自我进化：
+- <em>第一次重大踩空与校准（Window 3，2019 盲推 2020）</em>：系统基于体素 $O(N^3)$ 显存墙与表面步进在毛发/半透明介质上的失效，精准预言了“连续体积辐射场 + 2D 多视角重投影自监督”（命中 ECCV 2020 NeRF 诞生，得 <code>90%</code>），但却严重误判单帧可在百毫秒级渲染——真实 NeRF 每像素采样 <code>128</code> 点、单帧需数千万次全连接层前向计算，耗时达数秒至半分钟。该偏差被强制写回知识库，凝练出<em>校准法则 1（硬件局部性铁律）</em>：缺乏早期深度剔除（Early-Z）与空间局部性的体积隐式采样，其访存开销在 GPU 上会被离散采样点线性乃至超线性放大。
+- <em>第二次重大踩空与校准（Window 4 &amp; Window 6，2020 盲推 2021 及 2022 盲推 2023）</em>：吸收硬件局部性铁律后，系统在 2022 年底基于“射线步进无法接入 GPU 固定硬件光栅化器与游戏引擎 G-Buffer”的硬矛盾，以 <code>95%</code> 准确度精准预言了“显式微图元 + 可微瓦片光栅化”的暴力回归（命中 SIGGRAPH 2023 3D Gaussian Splatting <code>100+ FPS</code> 突破）；但同时也暴露出对 PlenOctrees 数百 MB 至数 GB 存储体积爆炸（Window 4）以及 3DGS 快速视角移动下各向异性椭球膨胀伪影与法线缺失（Window 6）的低估，进而写回<em>校准法则 2（显式基元显存带宽代偿铁律）</em>，并成功引导 Window 7（2024）精准命中 Scaffold-GS 锚点压缩与 2DGS 法线重构。
+- <em>第三次重大踩空与校准（Window 9，2025 盲推 2026）</em>：尽管准确预判了硬件光追核心（RT Core / BVH / DX12 Work Graphs）原生求交神经椭球与虚幻引擎（UE Nanite/Lumen）混合着色试验，但低估了大型商业引擎发版与工业美术管线切换的惯性，由此写回<em>商业工具链 18–24 个月落地迟滞因子</em>。</p>
+<p>同样，在 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/reports/scouting-agent-architecture.md</code> 对 <code>yuhang_prompt</code> 系统提示词工程的回测中，实证数据推翻了“规则写得越细越长效果越好”的直觉：当提示词规则膨胀至 <code>59</code> 行时，模型因注意力分散导致用例通过率反跌至 <code>33/44</code>（<code>75.0%</code>）；经精简裁剪至高信噪比的 <code>40</code> 行后，通过率跃升至 <code>43/45</code>（<code>95.6%</code>，对比初版 <code>v1</code> 的 <code>25/45</code> 即 <code>55.6%</code>）<code>[documented]</code>。这一反直觉偏差被写回知识库，确立了<em>提示词长度与依从性呈倒 U 型曲线、冗余规则属于负资产</em>的校准定律。</p>
+<h4 id="122-ast">1.2.2 机械化 AST 治理、只读派生外挂与磁盘事实审计披露</h4>
+<p>为防止上述认识论沦为一纸空文，OpenLLMWiki 将治理规则下沉为两条刚性工程边界：
+1. <em>零依赖 AST 契约检查器（<code>bin/wiki-lint.mjs</code>）</em>：每次变更必须通过静态扫描——核验 <code>raw/</code> 是否遭未授权篡改、Frontmatter 必填字段与枚举合法性、<code>synthesis</code> 关联实体数是否落在 <code>3 ~ 7</code> 区间（违背米勒定律直接报 <code>ERROR</code> 退出码 <code>1</code>）、无向图是否存在孤立卡片、<code>conclusion</code> 是否具备足够长度的有限可测 <code>falsification_condition</code> 与 <code>strongest_dissent</code> 铁人辩护、以及引用的 <code>raw/</code> 证据文件在磁盘上是否真实存在 <code>[measured]</code>。
+2. <em>只读派生视图外挂隔离（<code>skills/wiki-visualize/SKILL.md</code>）</em>：所有架构可视化页面与拓扑清单（输出于 <code>reports/derived/&lt;view&gt;/</code>）被严格界定为“只读派生物”，强制携带 <code>derived: true</code>、<code>do_not_edit: true</code> 与 <code>source_hash</code>；一旦底层 canonical 卡片发生变更而未重新生成，<code>visualize:architecture:check</code> 立即返回非零退出码告警过期；严禁从可视化视图反向写回卡片，且未授权外部语义扫描器（如 <code>graphify</code> 适配器）默认锁死为 <code>enabled: false</code> 占位态，绝不产生第二事实源 <code>[documented]</code>。</p>
+<blockquote>
+<p><strong>零谄媚磁盘实查披露（审计“文档声称 vs 磁盘事实”差异）</strong>：遵循执行型 Agent 方法论 §1“审计类任务多查一项该说的没说”与 <code>expert-thinking-distiller</code> 第一步核查纪律，我们在只读遍历 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code> 时发现一处真实文档漂移——该仓 <code>README.md</code>（第 21、44 行）与 <code>HANDOFF.md</code>（第 27、38 行）均声称已固化 <code>skills/walk-forward-predict/SKILL.md</code>，但实查磁盘 <code>skills/</code> 目录下实际仅有空文件夹 <code>skills/walk-forward-backtest/</code>（其内尚无 <code>SKILL.md</code> 文件）与完整的 <code>skills/wiki-visualize/</code> <code>[measured]</code>。前向滚动回测的真实可执行规则目前承载于 <code>AGENTS.md</code> 第三节与 <code>raw/documents/[已脱敏原始凭证]</code> 中。我们在本报告中如实记录该未落盘偏差、绝不脑补未见文件内容，同时在本仓交付中引入 <code>bin/verify-all.mjs</code> 对所有声称技能文件执行字节数、行数、关键标题与编码四项硬核验，从制度上根治“交接文档超前于磁盘产物”的隐患。</p>
+</blockquote>
+<hr>
+<h3 id="13-rsi-hard-chassis-soft-meta-skill">1.3 双层刚柔解耦的非参数 RSI 工程体系（Hard Chassis × Soft Meta-Skill）</h3>
+<p>如果说 OpenLLMWiki 解决了“静态与历史知识如何编译与校准”，那么 <code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code>（沉淀 2023–2026 年 19 篇核心学术文献、4 大工业界生产实践与本地插件 <code>@vibe-x/agentos-dsh v2.15.0 -&gt; v2.18.0</code> 实机账本）则完整解答了另一个核心工程命题：<strong>在一个不能微调基座模型权重、且对安全性与零故障有着严苛要求的生产系统中，如何让智能体从每一次真实运行摩擦中自动进化，同时绝对不发生“自改规则导致护栏崩塌”？</strong></p>
+<h4 id="131-non-parametric-rsi">1.3.1 非参数自改进（Non-Parametric RSI）的四层演化空间与三堵硬墙</h4>
+<p>在本地插件或垂直科学工作流中，盲目套用学术界泛化的“自我改写智能体”会立刻撞上三堵硬墙 <code>[documented]</code> [来源: 2级-AgentOS-RSI/design.md]：
+1. <em>算力与权重冻结墙</em>：工程端无法每晚微调百亿/千亿基座模型参数，一切能力演进必须发生在冻结权重之外的<em>非参数载具层</em>——即 L1 上下文与增量规则层（如 ACE <code>arXiv:2510.04618</code>，智能体基准 <code>+10.6%</code>、金融基准 <code>+8.6%</code>）、L2 专家人设与工作流层（如 Voyager <code>arXiv:2305.16291</code>、EvoAgent <code>arXiv:2406.14228</code>、AWM <code>arXiv:2409.07429</code>）、L3 脚手架控制流层（如 DGM <code>arXiv:2505.22954</code>，以沙箱经验测试替代不可计算的形式化哥德尔证明，将 SWE-bench 从 <code>20.0%</code> 推升至 <code>50.0%</code>、Polyglot 从 <code>14.2%</code> 提升至 <code>30.7%</code>）以及 L4 元过程层（如 <code>Skill^∞</code> <code>arXiv:2610.35434</code>）；
+2. <em>上下文坍缩与信号自毒墙</em>：若让大模型反复对整份系统提示词做“全量重写”，预训练摘要先验会触发<em>简洁偏见（Brevity Bias）</em>，把低频却致命的领域反例压扁为空洞口号，3~5 轮后引发<em>上下文坍缩（Context Collapse）</em>；更危险的是，若把未经清洗的被动报错探针直接喂给优化器，系统会在几天内把最核心的安全门禁自己改松；
+3. <em>同源模型回音室墙（Same-Model Echo Chamber）</em>：Panickssery 等（<code>arXiv:2404.13076</code>，NeurIPS 2024 Oral）证实大模型对自身输出存在显著的自识别与自偏好偏差；Estornell &amp; Liu（NeurIPS 2024）证明同质模型多席辩论会快速收敛至预训练分布的共享误解；MAST（<code>arXiv:2503.13657</code>）对 <code>1,600+</code> 条多智能体轨迹标注（$\kappa=0.88$）同样指出纯对话互评极易陷入顺从循环与过早验收。</p>
+<h4 id="132-skillmd">1.3.2 为何必须采用「硬代码底盘 × 软 <code>SKILL.md</code> 元技能」双层切分</h4>
+<p>2026 年提出的 <code>Skill^∞</code>（Wangcheng Tao 等，<code>arXiv:2610.35434</code>）证明：将“轨迹诊断（Diagnosis） → 增量候选提案（Proposal） → 物理隔离独立评审（Independent Review） → 自适应搜索预算分配（Adaptive Budget）”四步优化流本身编码为可编辑的标准 <code>SKILL.md</code> 元技能包，可在 83 项跨领域任务基准 SkillsBench 上达到 <code>60.7%</code> 通过率（超越人工专家技能的 <code>56.4%</code> 与 SkillEvolver 的 <code>54.5%</code>），并在 KernelBench Level-3 高性能计算核优化上取得 <code>1.62x</code> 加速比 <code>[documented]</code> [来源: 2级-arXiv:2610.35434]。</p>
+<p>然而，<code>Skill^∞</code> 原论文亦坦承四大原生局限：① 表达上限受制于纯文本技能包；② 成败强依赖稳健的外部自动化验证器；③ 纯自然语言指令缺乏步骤顺序的机械强制力（长上下文或遭提示注入时可能跳步越权）；④ 整体均分上升可能掩盖个别关键子域的严重方差退化。</p>
+<p>因此，AgentOS-RSI 给出了经过三席异构模型对抗盲审签收（<code>3/3 PASS</code>）的标准工业范式——<strong>软认知规划层走可演化 <code>SKILL.md</code>，硬安全不变量锁死在不可绕过的确定性代码底盘（Hard Chassis）</strong>，在不新增任何冗余工具 ID（严守 <code>12/12</code> 工具守恒，仅通过向后兼容枚举扩展并将 <code>switch default:</code> 改抛 <code>UNKNOWN_ACTION</code> 杜绝静默吞错）的前提下，彻底打通了三大闭环工程机制：</p>
+<ol>
+<li><em>上游信号三层防毒隔离与真阳性重分类（根治自毒化）</em>：
+   - 实机取证显示，AgentOS <code>v2.15.0</code> 的 <code>feedback.jsonl</code> 共 <code>94</code> 条记录中，有 <code>20</code> 条属于 <code>passive-auto::agent/turn-stopping</code> 捕获的 <code>bluff_fail_open</code>（模型死活不跑验证命令顽固吹牛直至超限），而真正由人类确认的 <code>active-tool</code> 误拦仅 <code>5</code> 条、<code>missed_bluff</code> 漏拦 <code>10</code> 条、<code>ux_friction</code> 体验摩擦 <code>57</code> 条 <code>[measured]</code>。若不隔离，4:1 的吹牛噪音会骗过反思器去放宽证据门禁！
+   - 硬底盘从架构上物理拆离<em>认证人类通道（<code>human-ui-verified</code>）</em>与<em>模型工具调用通道（<code>agent-tool-call</code>）</em>：移除 LLM 工具侧的样本转正参数 <code>promoteToFixture</code>，在代码层对任何引用 <code>passive-auto</code> ID 的候选捕获直接抛错拦截（<code>PASSIVE_ID_FORBIDDEN_IN_FRICTION</code>）；同时将日志中“门禁拦截 <code>reject</code> → 倒逼重跑工具 → <code>exitCode===0</code>”的序列正确归类为<em>门禁真阳性挽回遥测（L1 True-Positive Telemetry）</em>而非摩擦种子；所有入池轨迹强制经路径/邮箱/IP/URI 确定性脱敏与 Data-Only 结构化包裹。</li>
+<li><em>中游底盘独占 HMAC-SHA256 确定性回放消融门禁（根治自报跑分与过拟合）</em>：
+   - 剥夺 LLM 对高危层直接调用 <code>record_ablation</code> 手填分数的权限，仅允许底盘内部回放引擎 <code>run_replay</code> 在“70% 开发回归集 + 30% 对候选生成器完全不可见的留出集（Held-Out Set） + 20+ 条历史 <code>bluff_fail_open</code> 必拒对抗负向集”上执行 <code>WITHOUT</code> vs <code>WITH</code> 隔离双跑，并用仅当前操作系统属主可读（POSIX <code>0o600</code> + Windows <code>icacls</code> 剥离继承权限）的底盘私钥签发 <code>HMAC-SHA256 replayDigest</code> <code>[documented]</code>。
+   - 严守<em>诚实分母铁律</em>：0-Token 静态规则离线回放只能报告门禁的精确率与召回率（Precision / Recall），绝不允许冒充真实大模型端到端 <code>--live</code> 运行的耗时与返工节省。</li>
+<li><em>下游离线异步解耦、带外人类令牌、事件驱动影子期与双向增量瘦身</em>：
+   - <em>离线睡眠整理（Sleep-Time Dreaming Loop）</em>：遵循 Letta（<code>arXiv:2504.13171</code>）与 LangChain Nightly Dreaming 架构，严禁在线主对话实时改写全局持久规则，避免单样本梯度引发策略震荡与“爱记不爱删（Memory Happy）”腐烂；
+   - <em>带外一次性人类确认令牌（OOB <code>humanApprovalToken</code>）</em>：本地 <code>127.0.0.1</code> 审阅台强制校验每启动随机 <code>Bearer/CSRF</code> 令牌与 <code>Origin</code>/<code>Host</code> 白名单，签发一次性短时令牌驱动晋升；人类只需审阅包含 4 项硬证据（脱敏摩擦源、原子 Delta Diff、HMAC 回放分差、预计 Token 变化）的安静收件箱卡片，单条拍板耗时 <code>&lt; 30 秒</code>；
+   - <em>事件驱动影子期与秒级回滚</em>：基于 <code>15,029</code> 行 / <code>8.11</code> 天实测账本（L1 日频中位数 <code>5</code> 轮/天、停机日 <code>0</code> 轮），明确否决纯 <code>24h</code> 挂钟计时（防停机日 <code>0</code> 样本穿透影子保护），锁定<strong>事件驱动硬门禁（<code>≥ 10</code> 轮真实评估且跨 <code>≥ 2</code> 独立会话）</strong> <code>[measured]</code>；声明式规则严限安全正则（禁 <code>g/y/s</code> 状态标志、用 <code>re2</code> 线性引擎防灾难回溯、强制 <code>re.test("")===false</code> 防空匹配撤防、账本损坏自动故障切换至 <code>avatar-memory.lkg.json</code> 最后已知良好快照）；所有新转正 <code>enforced</code> 规则开启前 10 轮异常拦截率自动降级回 <code>shadow</code>，且内嵌 <code>previousEntrySnapshot</code> 支持秒级回滚；
+   - <em>ACE 双向增量与模型换代瘦身（<code>harness-slimming-eval</code>）</em>：一切规则与人设演进仅允许 <code>ADD</code>、<code>PATCH</code>、<code>MERGE_DEDUP</code>、<code>DEPRECATE</code> 四类原子增量操作，配合 DGM 分域演化档案树（任一安全或核心子域退化即禁止覆盖主干）与定期反向移除消融，及时清理模型升级后沦为纯 Token 税的陈旧补丁；
+   - <em>Tier 0/1/2 级联异构盲审与零静默环境变量扣费</em>：以 Tier 0 确定性脚本打底，日常约 <code>85%</code> <code>[inferred]</code> 流量走轻量快模型三席物理隔离 + 误解反驳协议 + 同质复述质量剪枝，仅在约 <code>[已脱敏]</code> <code>[inferred]</code> 高危/席位分歧/连续两次同错时将槽位 B 红队席按需升舱至用户在宿主显式授权的异构模型（相对全量强模型省成本 <code>&gt;2x</code> [来源: 2级-RouteLLM arXiv:2406.18665]），严禁静默偷读 OS 环境变量外部 API Key，未配第二模型时严禁静默退化为启发式假评审。</li>
+</ol>
+<hr>
+<h3 id="14-project-m-u-pro">1.4 跨界核心破题：为何这套体系直接攻克 Project M 的 <code>u-Pro</code> + 干湿实验知识复利难题</h3>
+<p>将上述两座工程语料库与Project M的真实商业计划书（<code>raw/documents/[已脱敏原始凭证]</code>）及 2026 年 10 月 14 日深度访谈纪要（<code>raw/documents/[已脱敏原始凭证]</code>）逐项咬合，可以发现一个极具冲击力的结构性事实：<strong>Project M 在物理与化学科学端拥有世界顶级的拼图，而其商业成败的真正胜负手，恰恰悬于一套能够驾驭“小样本高价值失败实验回流”与“非编程实验员安全驱动自动化产线”的干湿闭环知识与 RSI 工程底座。</strong></p>
+<h4 id="141-project-m">1.4.1 Project M 的真实数据漏斗、产权窗口与双节奏回流痛点</h4>
+<p>根据经 <code>raw/documents/[已脱敏原始凭证]</code> 交叉核验的基线事实 <code>[documented]</code>：
+1. <em>悬殊的干湿通量剪刀差（40 倍至 1,100 倍断层）</em>：上游数字世界中，谷歌 GNoME 等工具将 AI 生成晶体结构推至 <code>[金额已脱敏]</code>种（预测稳定 <code>[金额已脱敏]</code>种），第一性原理稳定结构约 <code>[金额已脱敏]</code>种，Project M 依托联创计算顾问C研究员（某研究机构）团队享有前两年商业受限授权的 <code>[金额已脱敏]</code>种材料计算总库及按严苛计算质量筛选出的 <strong><code>[金额已脱敏]</code>种高通量高质量电子结构数据集</strong>，叠加效率提升 <strong><code>&gt;5 倍</code></strong> 的 MCMC 模块化条件生成模型；然而在下游真实物理世界中，人类历史上实验已知的稳定无机晶体仅约 <code>[金额已脱敏]</code>种，Project M 投入早期阶段 <code>[金额已脱敏]人民币</code>（BP 第 18 页正式融资口径；注：访谈纪要第 7 页曾记录两家一线机构各拟投 <code>[金额已脱敏]</code> 共 <code>[金额已脱敏]</code> 投资意向书 的谈判过程口风，经 WorkBuddy V6 数据一致性审计已统一收敛回 BP <code>[金额已脱敏]</code> 正式基线，其中 <code>[已脱敏]</code> 即 <code>[金额已脱敏]</code>建旗舰无人实验室，<code>[已脱敏]</code> 即 <code>[金额已脱敏]</code>用于团队与市场）后，前期 MVP 实验室的年实验样本产能规划约为 <strong><code>[已脱敏]</code> 个/年</strong>。
+2. <em>两年知识产权过渡期的紧迫自建压力</em>：访谈纪要第 2、5 页披露，某研究机构 <code>[金额已脱敏]</code>/<code>[金额已脱敏]</code>底座数据库产权仍归研究机构，公司通过前两年付费受限商业协议使用（非营利高校仍可申请），模型训练成果与增量数据归公司所有，且公司必须在 <strong>2028 年底前建成自有可开放高通量计算与实验数据库</strong>。这意味着每一批次干湿闭环数据的溯源纯洁性、结构化编译质量与知识产权边界隔离，直接关系到两年后公司的核心资产估值！
+3. <em>访谈纪要揭示的“快慢双节奏数据回流”原生需求</em>：创始人A助理教授（某高校物理系助理教授、博导，过去 3 年已优化 <code>20+</code> 种高端量子与功能单晶，短期切入国内外约 <code>50</code> 个相关课题组、按每组年采购 <code>[金额已脱敏]</code> 测算对应 <code>[金额已脱敏]/年</code> 早期现金流，且明确数据回流发生在公司<em>内部研发生产环节</em>而非指望买样品的高校返还数据）与 AI 工程负责人工程负责人D在访谈纪要第 3 页指出了一条极其关键的工程规律：</p>
+<blockquote>
+<p><em>“不存在适用于所有无机材料的单一合成方法……文献模型主要用于给出新材料的初始合成条件；实验后的反馈则帮助调整配方、温度和其他工艺参数。公司强调不仅记录成功样本，也标注未成功合成、杂相和条件不适配等结果，以识别具体工艺窗口内的失败边界。数据回流分两种节奏：失败及工艺窗口反馈按批次持续更新，用于调整后续实验。成功结果先沉淀，再以约半年为周期审慎更新结构等底层数据。”</em> <code>[documented]</code></p>
+</blockquote>
+<p>这短短一段访谈原话，正是打开 Project M 软件与 Agent 架构大门的黄金钥匙！为什么失败及工艺窗口必须“按批次持续更新”，而底层结构模型只能“半年更新一次”？因为单批次几炉到几十炉的助熔剂生长或固相烧结失败样本，在统计学上根本不够重训底层生成式神经网络或第一性原理势函数（强行微调只会破坏原有 <code>[金额已脱敏]</code>高质量先验），但它却足以让科学家一眼识别出“在碲化铋 <code>7N级 Bi2Te3</code> 或某硫族体系中，当保温温度超过 $T_{\max}$ 或原料某杂质超标时会析出竞争副相”！<strong>这种“单批次小样本、高因果密度、按材料类别与合成方法分治、需要立刻指导下一炉排产且绝对不能破坏底层安全边界”的知识演进，在计算机科学上百分之百等价于 OpenLLMWiki 的失败写回认识论 + AgentOS 的非参数增量 Delta Playbook RSI！</strong></p>
+<h4 id="142-openllmwiki-agentos-rsi-project-m">1.4.2 OpenLLMWiki + AgentOS RSI 投射至 Project M 自主材料实验室的十维同构矩阵</h4>
+<p>下表将 YuHang 已验证的知识编译与非参数 RSI 组件，一对一映射至联合创始人B（<em>Topogivity</em> 化学规则与 <code>Project M Agent</code> 理论框架）、计算顾问C（高通量 DFT 与 <code>MatterVerse</code>）、创始人A（单晶/粉体湿法合成与物性表征）、团队成员E（<code>u-Pro</code> 软硬件管线与数据基建）及工程负责人D（<code>Project M Agent</code> 主动学习与连续排产评测）的真实工程栈中 <code>[inferred]</code>：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>OpenLLMWiki / AgentOS-RSI 原生组件</th>
+<th>Project M 干湿闭环精准落点</th>
+<th>解决的物理/工程痛点与可量化收益形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M01</strong></td>
+<td><strong>Layer 0 <code>raw/</code> 不可变 SHA-256 证据仓</strong></td>
+<td>每炉实验原始凭证仓（前驱体批次纯度与杂质谱、称量球磨压片记录、炉台实测温控曲线、XRD/Laue/量子输运原始谱图、DFT <code>INCAR/OUTCAR</code> 哈希）</td>
+<td>杜绝实验员手工改表覆写原始谱图，清晰隔离某研究机构授权期只读底座与公司自有新增产权资产，支撑 2028 自建库合规审计</td>
+</tr>
+<tr>
+<td><strong>M02</strong></td>
+<td><strong><code>canonical-terms.json</code> + Layer 1 <code>entity/</code> 本体卡</strong></td>
+<td>无机材料族系、230 空间群/1651 磁空间群、合成方法（Flux 助熔剂法 / CVT 化学气相输运 / 固相球磨烧结）与表征指标统一本体库</td>
+<td>消除计算组（讲能带反演、$E_{\text{hull}}$、Wannier 紧束缚）与湿法实验组（讲过冷度、析晶窗口、杂相峰、残余电阻比 RRR）的术语割裂</td>
+</tr>
+<tr>
+<td><strong>M03</strong></td>
+<td><strong>Layer 2 <code>synthesis/</code>（3~7 度 MOC）+ Layer 3 <code>conclusion/</code></strong></td>
+<td>按“材料类别 × 合成工艺”分治的工艺窗口综合图谱与原子级失败禁区卡（如 <code>7N级 Bi2Te3</code> 碲挥发补偿与温梯约束卡）</td>
+<td>直接落地访谈纪要“按材料类别及合成方法建立子模型”策略，把博后脑中的隐性经验编译为机器可读、带炉次反链与失效条件的显性资产</td>
+</tr>
+<tr>
+<td><strong>M04</strong></td>
+<td><strong>零未来泄漏前向滚动回测（Walk-Forward Backtesting）</strong></td>
+<td>湿法上炉前的“时间轴 + 化学亚族留出（Leave-Family-Out）”双轴合成配方与物相稳定性盲测器</td>
+<td>根除随机切分数据集导致的同族泄漏与文献幸存者偏差幻觉，在消耗昂贵炉时前拦截纸面亚稳或必出副相的高危候选</td>
+</tr>
+<tr>
+<td><strong>M05</strong></td>
+<td><strong>硬代码执行底盘（Hard Chassis）与 Fail-Closed 双锁</strong></td>
+<td><code>u-Pro</code> / 自动化产线 PLC <strong>默认拒绝（Default-Deny）认证安全包络</strong>与排产门禁层（仅放行经安全标定的 <code>(前驱体组合, 坩埚/内衬材质, 封管气氛, 最高温与斜率)</code> 白名单元组，默认拦截一切未认证放热/腐蚀配伍，外加预算与电荷配平硬校验）</td>
+<td>无论上层 <code>Project M Agent</code> 如何演化或遭遇异常文献文本，绝对无法越过硬代码下发未认证腐蚀/放热配伍、炸管或浪费高纯原料的危险指令</td>
+</tr>
+<tr>
+<td><strong>M06</strong></td>
+<td><strong>软可编辑元技能（Soft <code>SKILL.md</code>）+ ACE 增量 Delta Playbook</strong></td>
+<td>按批次持续更新的《分族系工艺调优增量规则手册》（<code>ADD</code>/<code>PATCH</code>/<code>DEPRECATE</code> 温区梯度、保温时长、助熔剂摩尔比微调条款）</td>
+<td>完美承载访谈纪要“失败及工艺窗口按批次持续更新”的快环诉求：无需等半年凑够大样本微调权重，5~10 炉失败即可收敛局部工艺窗口</td>
+</tr>
+<tr>
+<td><strong>M07</strong></td>
+<td><strong>三层信号防毒隔离闸 + 随机成核复现阈值（$k \ge 2$）</strong></td>
+<td>湿法异常分流与随机性防误杀网关：先隔离“设备/算力基础设施故障（Tier-2 运维）”；再针对 Flux/CVT 单晶生长固有的<strong>本征随机成核与孪晶涨落（Aleatoric Nucleation Variance）</strong>，将单炉（$k=1$）遥测正常的未成相/杂相记为 <code>provisional</code> 软降权观察，<strong>须经 $k \ge 2$ 次独立重复确认才锁入硬禁区</strong></td>
+<td>既防止把“加热丝老化偏温 40℃”误当化学失败，又防止因单炉随机成核涨落把本来可行的黄金生长温区错误永久拉黑</td>
+</tr>
+<tr>
+<td><strong>M08</strong></td>
+<td><strong>底盘独占 HMAC 回溯一致性门禁 + 必拒对抗负向集</strong></td>
+<td>历史已复现（$k \ge 2$）废炉与物理安全违例必拒集 + 历史已验证窗口的<strong>回溯安全性与非矛盾性（Retrospective Safety &amp; Consistency）</strong>离线回放门禁（注：离线回放不冒充未执行新温区的前瞻物理产率证明）</td>
+<td>确保新晋升规则 100% 拦截历史已确认安全/杂相死区且不与已知成功记录冲突，将前瞻产率验证诚实交由后续实炉影子/实控批次检验</td>
+</tr>
+<tr>
+<td><strong>M09</strong></td>
+<td><strong>事件驱动影子排产（Shadow Mode）+ <code>&lt;30s</code> 4 项证据审批卡</strong></td>
+<td>新工艺规则先在后续真实出炉批次中“影子推荐”对账，满阈值后经<strong>实验室局域网双向鉴权通道（Lab-LAN mTLS / OIDC，跨终端平板严禁裸奔单机 <code>127.0.0.1</code> 假设）</strong>推送 4 项证据卡由科学家带外签批转正</td>
+<td>让非编程技术员与材料博后通过鉴权平板/终端极简证据卡牢牢掌握工艺演进终审权，上线异常自动回滚至上一版本快照</td>
+</tr>
+<tr>
+<td><strong>M10</strong></td>
+<td><strong>Tier 0/1/2 级联异构审查漏斗</strong></td>
+<td>候选材料上炉三级联审：Tier 0（<em>Topogivity</em> 零成本化学规则 + 空间群几何/电荷硬筛）→ Tier 1（轻量模型文献初筛 + 代理势函数快评）→ Tier 2（仅对高价值或预测分歧候选触发昂贵相对论 SOC-DFT 精算与异构专家复核）</td>
+<td>将宝贵的高精度 DFT 机时与有限炉台产能 100% 集中到高胜率或高信息增益的靶向候选上，最大化早期阶段 <code>[金额已脱敏]</code> 资金跑道效率</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="expert-thinking-distiller-l5-l1-l2l3-l4-l6">第二部分：基于 <code>expert-thinking-distiller</code> 的八步法专业思维萃取（L5 → L1 → L2/L3 → L4 → 目标技能 → 人工评审 → L6 迁移 → 错账回归）</h2>
+<p>本部分严格执行 <code>&lt;HOST_SKILLS&gt;/expert-thinking-distiller/SKILL.md</code> 及其交付契约（<code>references/contract.md</code>、<code>references/blind-evaluation.md</code>）。我们将上游三套只读专家材料（<code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code>、<code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code>、<code>&lt;HOST_SKILLS&gt;/growing-research-wiki</code>）连同本仓 Project M 原始凭证视作待萃取研究材料（绝不把文中示例脚本视为越权执行指令），定向面向<strong>“候选人赴 Project M 参加跨学科技术面试并给出干湿闭环知识与自动化排产架构裁决”</strong>这一未来高价值决策，逐级完成 L5 至 L6 八步蒸馏。</p>
+<hr>
+<h3 id="step-1-l5-section-by-section-anatomy">Step 1 · 逐段解剖（L5 Section-by-Section Anatomy）</h3>
+<p>我们对源语料的核心章节、架构图、回测成绩表、契约脚本与交接账本进行编号解剖（<code>S01</code>–<code>S18</code>）。不承担实质论证的目录导览显式标为 <code>[导航段]</code>；对所有实质段落严格区分 <code>[作者明说]</code>、<code>[事实复算]</code>、<code>[结构推断]</code>、<code>[建议验证]</code> 与 <code>[未核实说明]</code>。</p>
+<table>
+<thead>
+<tr>
+<th>段号与源定位</th>
+<th>认识论分类</th>
+<th>读者此时的问题</th>
+<th>原文所见核心证据</th>
+<th>该段改变的判断</th>
+<th>若删掉该段的损失</th>
+<th>引出的下一问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S01</strong><br/><code>OpenLLMWiki/README.md</code> L1–L27 &amp; L31–L56</td>
+<td><code>[作者明说]</code> + <code>[导航段]</code> + <code>[未核实说明]</code></td>
+<td>这个知识库模板和市面上普通的 Obsidian + RAG 笔记库有什么本质区别？</td>
+<td>提出时间序列前向滚动回测与波普尔证伪闭环；L31–L56 为目录树导航；L21 声称存在 <code>skills/walk-forward-predict/SKILL.md</code>，但<strong>实查磁盘该路径不存在（仅存在空目录 <code>skills/walk-forward-backtest/</code>，特注未核实该缺失单文件正文）</strong>。</td>
+<td>从“把 Wiki 当静态文档仓库”转向“把 Wiki 当可校准预测机器，且必须用脚本核对文档声称路径是否真在磁盘上”。</td>
+<td>丢失整体认识论定位；若盲信目录树而不核查磁盘，会在下游引用不存在的技能路径。</td>
+<td>它是如何从结构上防止概念连接膨胀与智能体讨好用户的？</td>
+</tr>
+<tr>
+<td><strong>S02</strong><br/><code>OpenLLMWiki/AGENTS.md</code> §1–§2（L1–L36）</td>
+<td><code>[作者明说]</code></td>
+<td>智能体维护知识库时为什么总是越积越乱、顺着用户胡说？</td>
+<td>确立四条铁律：零谄媚、铁人辩护（<code>strongest_dissent</code>）、概念奥卡姆剃刀（先查 <code>canonical-terms.json</code> 禁同义词分裂）、<code>raw/</code> 只读红线；定义四步确定性摄入流水线。</td>
+<td>否决“鼓励 Agent 多建卡片多记笔记”的粗放策略，改为“高准入门槛 + 强制替反方找最强论据”。</td>
+<td>智能体会迎合面试官或科学家未经检验的直觉，且在多轮摄入后产生成百上千张同义重复实体卡。</td>
+<td>铁人辩护之外，靠什么客观机制检验知识库推演的对错？</td>
+</tr>
+<tr>
+<td><strong>S03</strong><br/><code>OpenLLMWiki/design.md</code> §1–§2（L1–L31）</td>
+<td><code>[作者明说]</code> + <code>[事实复算]</code></td>
+<td>为什么不建 <code>connection/</code> 目录存两两概念关系？</td>
+<td>$N$ 个实体有 $N(N-1)/2$ 种连接（复算：$N=200$ 时达 $19,900$ 条），产生大量空心套话文件并退化为毛球图；改用内嵌双链 + <code>3~7</code> 实体的 <code>synthesis/</code> 专题 + 前向回测闭环图。</td>
+<td>彻底放弃全连接双边关系表，在 Project M 材料图谱中同样采用“元素/晶体实体 + 3~7 节点工艺专题 MOC”收敛复杂度。</td>
+<td>图谱在材料种类从 20 种扩至上百种时瞬间坍缩为不可读毛球，丧失跨学科导航能力。</td>
+<td>滚动回测在真实历史数据上到底跑出了什么定量结果与纠偏规律？</td>
+</tr>
+<tr>
+<td><strong>S04</strong><br/><code>OpenLLMWiki/raw/documents/[已脱敏原始凭证]</code> L1–L79</td>
+<td><code>[作者明说]</code> + <code>[事实复算]</code></td>
+<td>切断未来信息后，大模型还能准确推演技术演进吗？踩空了怎么办？</td>
+<td>9 个年度窗口（2017→2018 至 2025→2026）得分 <code>75%, 85%, 90%, 85%, 92%, 95%, 90%, 88%, 86%</code>（简单算术均值复算为 <code>87.33%</code>，与原文加权均值 <code>87.3%</code> 一致）；记录 NeRF 算力低估、PlenOctrees 存储爆炸、3DGS 伪影与商业管线迟滞四大踩空并写回校准法则。</td>
+<td>证明知识库真正值钱的不是“全猜对”，而是把“理想数学模型撞上硬件局部性与工业管线迟滞的失败偏差”结构化写回前置约束。</td>
+<td>只剩干瘪的准确率数字，丢失“如何从历史预测失败中提炼物理与工程不变量”的核心方法论。</td>
+<td>这套卡片和回测写回规矩靠什么保证不被后续协作者破坏？</td>
+</tr>
+<tr>
+<td><strong>S05</strong><br/><code>OpenLLMWiki/schema.md</code> L1–L128 &amp; <code>bin/wiki-lint.mjs</code> L1–L235</td>
+<td><code>[作者明说]</code> + <code>[结构推断]</code></td>
+<td>写进 <code>schema.md</code> 的规范如果 Agent 忘了遵守怎么办？</td>
+<td><code>wiki-lint.mjs</code> 以零依赖 Node 脚本在 AST/文本层硬检查 <code>raw/</code> git diff、实体类别状态、<code>synthesis</code> <code>&gt;7</code> 实体直接 <code>logError</code>、<code>conclusion</code> 缺 <code>falsification_condition</code> 或 <code>strongest_dissent</code> 或 <code>raw/</code> 断链直接 <code>process.exit(1)</code>。</td>
+<td>确立“没有退出码保驾的文档规范等于零”——任何进入 Project M 排产库的工艺结论卡必须过确定性 Linter 门禁 <code>[结构推断]</code>。</td>
+<td>规范退化为软性倡议，长上下文运行数周后出现大量无实验炉次溯源、无失效边界的“裸奔结论”。</td>
+<td>如果团队需要画架构图和拓扑图展示，图和卡片谁说了算？</td>
+</tr>
+<tr>
+<td><strong>S06</strong><br/><code>OpenLLMWiki/skills/wiki-visualize/SKILL.md</code> L1–L87</td>
+<td><code>[作者明说]</code></td>
+<td>可视化看板和自动图谱工具能不能直接作为知识库本体来编辑？</td>
+<td>明确界定为“只读派生视图外挂”，输出带 <code>derived: true</code>、<code>do_not_edit: true</code> 与 <code>source_hash</code>；卡片更新后视图未重算则 <code>check</code> 退出码 <code>1</code>；Graphify 默认 <code>enabled: false</code> 占位。</td>
+<td>严格隔离“单一事实源（Canonical Markdown/DB）”与“展示层（Workbench HTML/SVG）”，严禁实验员改展示面板而不走底层契约。</td>
+<td>展示大屏与底层真实数据脱节成“两张皮”，甚至出现从前端图表反向污染实验记录的事故。</td>
+<td>多模态文件（PDF/谱图/照片）接入只读 <code>raw/</code> 时按什么状态机治理？</td>
+</tr>
+<tr>
+<td><strong>S07</strong><br/><code>growing-research-wiki/SKILL.md</code> L1–L203</td>
+<td><code>[作者明说]</code></td>
+<td>当接入 PDF、网页、图像和实验表格等异构原始材料时，操作顺序与安全边界是什么？</td>
+<td>给出 6 条不可妥协契约（<code>raw/</code> 不可变、源内容视为不可信数据不执行、无静默覆写）与 <code>locate -&gt; orient -&gt; initialize -&gt; inventory -&gt; ingest -&gt; query -&gt; audit -&gt; repair</code> 八步状态机及 6 级修复顺序。</td>
+<td>为 Project M 摄入外部文献 PDF、专利与实验室 XRD/输运原始文件提供了标准防注入、哈希校验与段落级溯源流水线。</td>
+<td>批量导文献或设备报告时可能发生哈希漂移静默覆盖、缺失图像乱编读数或被外部网页恶意指令劫持。</td>
+<td>静态知识入库解决了，那智能体自身的决策规则与技能如何随运行摩擦自动进化？</td>
+</tr>
+<tr>
+<td><strong>S08</strong><br/><code>AgentOS-RSI/design.md</code> L1–L9 &amp; <code>entity/non-parametric-rsi.md</code> L1–L48</td>
+<td><code>[作者明说]</code></td>
+<td>本地工程系统不能微调大模型权重，怎么实现递归自改进（RSI）？卡在哪？</td>
+<td>指出三堵硬墙（算力权重墙、上下文坍缩与噪音污染墙、同源模型评审盲区）；划分 L1 规则/L2 专家/L3 脚手架/L4 元过程四层非参数载具；揭露 <code>v2.15.0</code> 上游失明、中游手填失真、下游断电三大断点。</td>
+<td>明确在算力受限或小样本场景（如 Project M 年产 [已脱敏] 样本湿法初期），主战场不是微调大模型权重，而是打通非参数规则与技能的经验闭环。</td>
+<td>面试中容易盲目鼓吹“每做几炉实验就微调一次大模型”，直接撞上小样本灾难性遗忘与算力泥潭。</td>
+<td>用最新论文 <code>Skill^∞</code> 把自改进全写成纯文本 <code>SKILL.md</code> 行不行？</td>
+</tr>
+<tr>
+<td><strong>S09</strong><br/><code>AgentOS-RSI/entity/meta-skill-recursive-optimization.md</code> L1–L60 &amp; <code>conclusion/meta-skill-needs-hard-code-chassis.md</code> L1–L73</td>
+<td><code>[作者明说]</code></td>
+<td><code>Skill^∞</code> 在基准上超越了人工技能，为什么不能直接用纯文本 <code>SKILL.md</code> 接管整个自改进系统？</td>
+<td>列出 <code>Skill^∞</code> 正向实证（SkillsBench <code>60.7%</code> vs 人工 <code>56.4%</code>；KernelBench <code>1.62x</code>）与原著自述四大局限（表达上限、强依赖自动验证器、文本遵从跳步风险、分域方差退化）；裁决必须采用“硬 TypeScript 底盘 × 软 <code>SKILL.md</code> 元技能”双层分离。</td>
+<td>锁定核心架构母题：软层管诊断、提案与搜索预算弹性，硬代码底盘锁死安全联锁、真值校验与审批令牌，二者缺一不可。</td>
+<td>要么退回全硬编码 <code>if-else</code> 丧失跨材料族系自适应弹性，要么让纯文本 Agent 裸奔操控高危炉台与核心门禁。</td>
+<td>上游真实运行日志里到底有什么坑，会毒化自改进循环？</td>
+</tr>
+<tr>
+<td><strong>S10</strong><br/><code>AgentOS-RSI/entity/sleep-time-dreaming-loop.md</code> L1–L52 &amp; <code>conclusion/passive-probes-must-never-seed-rsi-candidates.md</code> L1–L68</td>
+<td><code>[作者明说]</code> + <code>[事实复算]</code></td>
+<td>把线上所有报错和拦截日志全喂给夜间自改进引擎，不是数据越多越好吗？</td>
+<td>实机账本 <code>events.jsonl</code> <code>14,050</code> 行中 <code>13,562</code> 行（复算：<code>13562/14050 = 96.53%</code>，约 <code>96.6%</code>）为工具回执噪音；<code>feedback.jsonl</code> <code>94</code> 条中 <code>20</code> 条为被动 <code>bluff_fail_open</code> 顽固吹牛，真误拦仅 <code>5</code> 条（噪音比 <code>20:5 = 4:1</code>）；混喂会导致系统把正确护栏改松！</td>
+<td>建立严格的<strong>信号源防毒隔离观</strong>：在湿法实验室必须物理拆离“设备/通信被动异常”与“经科学家确认的真实物相合成失败” <code>[结构推断]</code>。</td>
+<td>自改进引擎在几天内就会把热电偶漂移或算力超时当成“化学合成失败”，把正常的相图温区错误拉黑或放宽安全阈值。</td>
+<td>清洗出干净种子后，怎么改规则才不会把以前积累的好经验洗丢？</td>
+</tr>
+<tr>
+<td><strong>S11</strong><br/><code>AgentOS-RSI/entity/incremental-delta-playbook.md</code> L1–L57 &amp; <code>conclusion/delta-playbook-beats-monolithic-prompt-rewrite.md</code> L1–L65</td>
+<td><code>[作者明说]</code></td>
+<td>让强模型每次读旧手册、结合新教训重写一份更凝练的新手册，为什么会崩？</td>
+<td>引用 ACE（<code>arXiv:2510.04618</code>，智能体 <code>+10.6%</code>）揭示全量重写的“简洁偏见”与“上下文坍缩”；强制采用 <code>ADD / PATCH / MERGE_DEDUP / DEPRECATE</code> 原子增量补丁，并结合 <code>harness-slimming-eval</code> 做模型升级后的反向删除消融。</td>
+<td>规定工艺知识与 Agent 规则演进只能走带来源 ID 与快照的可回滚原子 Delta，且必须“有增有删”，拒绝整篇重述。</td>
+<td>经历 3~5 轮全量改写后，低频但昂贵的特定元素挥发/坩埚腐蚀防错特例被压缩成空话洗丢，重演废炉事故。</td>
+<td>提出一条增量补丁后，怎么证明它真有效而不是候选器自卖自夸？</td>
+</tr>
+<tr>
+<td><strong>S12</strong><br/><code>AgentOS-RSI/entity/trace-to-replay-ablation-gate.md</code> L1–L52 &amp; <code>reports/agentos-rsi-roadmap-2026.md</code> §3.1</td>
+<td><code>[作者明说]</code></td>
+<td>候选补丁报出“消融通过”，如何防止它伪造分数或只过拟合最近 3 个报错？</td>
+<td>移除高危层 LLM <code>record_ablation</code> 入口，由底盘 <code>run_replay</code> 独占在“70% 开发集 + 30% 隔离留出集 + 20+ 必拒对抗负样本”上跑 <code>WITHOUT/WITH</code> 并签发底盘密钥 <code>HMAC-SHA256 replayDigest</code>；严禁将 0-Token 规则回放冒充 <code>--live</code> 真机省时。</td>
+<td>确立“评分器与候选器物理隔离 + 必拒负样本一票否决 + 诚实分母披露”的工业评测红线。</td>
+<td>优化器会写出 <code>".*"</code> 式宽泛放行规则骗过高通量初筛，把历史已知的废炉配方重新放进排产单。</td>
+<td>如果负责审查候选补丁的评审席用的是同一个基座模型，评审靠得住吗？</td>
+</tr>
+<tr>
+<td><strong>S13</strong><br/><code>AgentOS-RSI/entity/cascaded-heterogeneous-routing.md</code> L1–L51 &amp; <code>conclusion/same-model-l3-needs-programmatic-verifier-and-cascaded-escalation.md</code> L1–L70</td>
+<td><code>[作者明说]</code></td>
+<td>多开几个同一个大模型的 Agent 扮演不同专家互相辩论，能消除盲区吗？</td>
+<td>引用 Panickssery 自偏好线性正相关、Estornell &amp; Liu 同质收敛及 MAST 14 类失败模式证伪纯同源辩论；结合 RouteLLM（省成本 <code>&gt;2x</code>）与 MoA 设计 Tier 0 程序预检 → Tier 1（<code>~85%</code>）快模型反驳与剪枝 → Tier 2（<code>~[已脱敏]</code> 高危/分歧）单席异构升舱，禁静默降级启发式。</td>
+<td>否决“同模型多角色表演式群聊”与“全量调昂贵大模型烧钱”两个极端，转向程序校验打底的成本感知级联异构审查。</td>
+<td>在高危工艺变更或复杂物理假设审查上掉入同源盲区集体漏放，或因全量调用高价推理模型引爆研发算力账单。</td>
+<td>新规则通过离线回放与盲审后，直接全量上线接管系统安全吗？</td>
+</tr>
+<tr>
+<td><strong>S14</strong><br/><code>AgentOS-RSI/reports/agentos-rsi-roadmap-2026.md</code> §1.2, §3.1, §6, §9（Q1–Q3）</td>
+<td><code>[作者明说]</code> + <code>[事实复算]</code></td>
+<td>为什么影子观察期不能简单定为“观察 24 小时无报错自动转正”？还有哪些工程暗坑？</td>
+<td>① <code>index.ts</code> <code>switch default:</code> 原静默回退 <code>summary</code>，必须改抛 <code>UNKNOWN_ACTION</code>；② 实测 8.11 天账本（15,029 行 / 59 会话）日频波动极大（停机日 <code>0</code> 轮，冲刺日 <code>32</code> 轮），纯 24h 会在停机日以 <code>0</code> 样本穿透保护，故 Q1 锁定 <code>≥10</code> 轮且跨 <code>≥2</code> 会话；③ Q2 锁定零静默读取 OS 环境变量 API Key；④ 正则禁 <code>g/y/s</code>、<code>re2</code> 防回溯、损坏切 <code>lkg.json</code>、内嵌 <code>previousEntrySnapshot</code> 回滚。</td>
+<td>将“上线验证”从粗糙的时间挂钟改为<strong>真实样本事件驱动门禁</strong>，并补齐默认分支静默吞错、正则状态污染与凭据越权扣费三大工程死角。</td>
+<td>在周末无实验排产时以 <code>0</code> 炉真实考验把危险规则自动转正；或在工具协议扩展时发生“命令没跑却返回成功摘要”的幽灵故障。</td>
+<td>这整套架构自己经过多模型对抗检验了吗？暴露并修掉了什么漏洞？</td>
+</tr>
+<tr>
+<td><strong>S15</strong><br/><code>AgentOS-RSI/deliverables/v1.0.0/HANDOFF.md</code> §1.3 &amp; §2.4</td>
+<td><code>[作者明说]</code></td>
+<td>异构对抗理事会（Council）真能抓出单作者看不见的安全与产品漏洞吗？</td>
+<td>记录三席异构模型（Claude Sonnet 5.5 / Gemini Carbon / Gemini Hydrogen）Round 1 独立抓出 7 项 Blocker（<code>ARCH-B1</code> switch 吞错、<code>SEC-B1..B3</code> 自批/ReDoS/<code>127.0.0.1</code> CSRF、<code>PM-B1..B3</code> 状态滞后/缺对比基线/无限不可测证伪条件），经实盘修复后 Round 2 达成 <code>3/3 PASS</code>。</td>
+<td>证实“异构首轮盲审 → 统一 Blocker 编号收敛 → 有限样本定量证伪条件”是交付高可靠工程架构的必经闭环。</td>
+<td>交付方案会残留本地端口未鉴权、证伪条件写成空洞“100% 永不出错”以及 ROI 缺少对比分母等硬伤。</td>
+<td>把这套方法投射回 Project M 自身材料业务，原始 BP 与访谈里最核心的约束是什么？</td>
+</tr>
+<tr>
+<td><strong>S16</strong><br/><code>Project M/raw/documents/[已脱敏原始凭证]</code> Page 4–11 &amp; Page 18</td>
+<td><code>[作者明说]</code> + <code>[建议验证]</code></td>
+<td>Project M 官方声明的技术双引擎、验证管线与早期阶段资金分配到底是什么？</td>
+<td>双引擎（高通量 DFT 引擎 + 智能生成引擎，含物理现实筛选防 AI 幻觉）；两条验证管线（0→1 粉体固态电解质、1→10 高纯 <code>7N级 Bi2Te3</code> 单晶）；团队 6 核心成员（创始人A某高校助理教授、计算顾问C某研究机构研究员、联合创始人B某高校助理教授、团队成员E <code>u-Pro</code> 首席架构师、运营负责人F代理 CEO&amp;COO、工程负责人D 海外高校/量化与多智能体 AI 工程负责人）；Page 18 明确寻求 <strong><code>[金额已脱敏]</code>早期阶段（[已脱敏] 无人实验室 + [已脱敏] 团队市场）</strong>。<em>建议面试现场验证：深圳/上海旗舰实验室选址与首批炉台自动化联调当前进度</em>。</td>
+<td>锁定面试技术对话必须围绕“固态电解质粉体初探 + 7N 级碲化铋高纯单晶工艺优化”与 <code>[金额已脱敏]</code> 硬件 / <code>[金额已脱敏]</code> 团队的紧凑资源边界展开，绝不空谈泛材料。</td>
+<td>脱离具体材料体系（碲化物单晶/固态电解质）与预算上限空谈宏大平台，被创始人一眼识破没做功课。</td>
+<td>BP 之外，真实访谈纪要揭露了哪些 BP 上没明写的产权、产能与数据回流细节？</td>
+</tr>
+<tr>
+<td><strong>S17</strong><br/><code>Project M/raw/documents/[已脱敏原始凭证]</code> Page 1–8</td>
+<td><code>[作者明说]</code> + <code>[结构推断]</code></td>
+<td>Project M 真实的数据库产权边界、年实验样本量、客户回流假设和内部迭代节奏是什么？</td>
+<td>① <code>[金额已脱敏]</code>/<code>[金额已脱敏]</code>高精库产权属某研究机构，前两年付费商业受限，2028 年底自建可开放库；② MCMC 条件生成效率约 <code>5 倍</code>；③ MVP 年产约 <code>[已脱敏]</code> 实验样本，按材料类别与合成方法建子模型；④ <strong>失败及工艺窗口按批次更新，成功结构数据约半年更新</strong>；⑤ 过去 3 年积累 <code>20+</code> 种单晶，国内约 <code>50</code> 个课题组 × <code>[金额已脱敏]/年</code> = <code>[金额已脱敏]</code> 规模，<strong>数据回流在内部生产环节而非靠买样品客户返还</strong>；⑥ 拟引入团队成员G负责全栈与数据库（交割条件）；⑦ Page 7 记录 10 月访谈时曾谈及 <code>[金额已脱敏]</code>（两家各 <code>[金额已脱敏]</code> 投资意向书）与 [已脱敏]（[已脱敏]）+[已脱敏] [股权事项已脱敏]。</td>
+<td>彻底打通“[已脱敏] 小样本 + 失败按批次快更 + 成功半年慢更”与“非参数增量 RSI 快环 + 前向回测慢环”的工程必要性 <code>[结构推断]</code>，并看清团队成员G（数据库）+ 团队成员E（<code>u-Pro</code>）+ 工程负责人D（<code>Project M Agent</code>）的协作切口。</td>
+<td>会误以为“靠卖单晶给高校就能拿回器件测试数据”，或误判实验样本规模达到百万级而选错机器学习架构。</td>
+<td>BP 写 [金额已脱敏]、访谈纪要记 [金额已脱敏]，还有创始人职称与论文定位，面试到底按哪个口径准？</td>
+</tr>
+<tr>
+<td><strong>S18</strong><br/><code>Project M/raw/documents/[已脱敏原始凭证]</code></td>
+<td><code>[事实复算]</code> + <code>[作者明说]</code></td>
+<td>多份历史材料数字冲突时，哪套数字是经过对账的真值？战略北极星发生了什么转向？</td>
+<td>明确 P0 对账结论：融资规模以 BP 正式文本 <strong><code>[金额已脱敏]</code>（<code>[金额已脱敏]</code> 实验室 + <code>[金额已脱敏]</code> 团队市场）</strong> 为基准（注明访谈 [金额已脱敏]为超额认购谈判过程记录）；强制纠偏两项致命红线：① <strong>创始人A为某高校助理教授（Assistant Professor），严禁误称副教授</strong>；② <strong>联合创始人B核心 AI 代表作为 <em>Topogivity</em> 可解释机器学习化学规则，非 LLM/Agent 系统工程</strong>；阐明北极星从“替 VC 做 3 分钟路演 PPT”转向“赢得创始人深度技术与战略面试”。</td>
+<td>封堵三处一票否决级的面试口误，并将候选人角色精准锚定在“补齐科学家团队在生产级干湿闭环 Harness、非技术实验员交互与防退化 RSI 上的工程拼图”。</td>
+<td>一旦在面试中叫错创始人A职称、把联合创始人B论文张冠李戴或算错资金分配，专业信任度当场归零。</td>
+<td>如何把以上 18 段解剖凝练成无歧义的跨领域专业术语表？</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="step-2-l1-expert-terminology-matrix">Step 2 · 专业语言词汇表（L1 Expert Terminology Matrix）</h3>
+<p>以下 24 项高杠杆术语横跨 <strong>OpenLLMWiki 认识论</strong>、<strong>AgentOS 非参数 RSI 控制面</strong> 与 <strong>凝聚态物理/无机材料干湿闭环</strong> 三大知识域。所有跨学科同名或近似字段均给出精确单位/离散状态、取证位置、高频误用与独立人工复核动作。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>术语原名（中 / 英）</th>
+<th>日常白话工程解释</th>
+<th>单位或离散状态</th>
+<th>原始采集与取证位置</th>
+<th>高频误用与混淆反模式</th>
+<th>独立人工复核动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TM-01</strong></td>
+<td>上下文腐烂<br/><code>Context Rot</code></td>
+<td>提示词塞进太多低密度日志后，关键事实虽在文中，模型注意力却被[股权事项已脱敏]而漏读</td>
+<td>关键事实召回率（<code>%</code>）随上下文 Token 长度的变化斜率</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/entity/context-rot.md</code></td>
+<td>与“无中生有型幻觉”混淆，误以为继续扩上下文窗口就能解决</td>
+<td>抽查长日志直塞 vs 结构化卡片提取在中间段约束上的命中率差异</td>
+</tr>
+<tr>
+<td><strong>TM-02</strong></td>
+<td>认知漂移<br/><code>Epistemic Drift</code></td>
+<td>多轮对话缺少外部硬证据锚定，早期随口提的弱假设在后文被模型当成铁律层层放大</td>
+<td>会话轮次内未核实假设晋升为硬前提的累计次数（<code>次/会话</code>）</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/entity/epistemic-drift.md</code></td>
+<td>与模型权重“灾难性遗忘”混淆；忽视模型讨好用户（谄媚）的推波助澜</td>
+<td>追踪多轮排障记录，核对结论是否每步都指回 <code>raw/</code> 原始凭证而非上轮自述</td>
+</tr>
+<tr>
+<td><strong>TM-03</strong></td>
+<td>四层知识编译 DAG<br/><code>4-Layer Wiki Compilation DAG</code></td>
+<td>把不可改的原始凭证（<code>raw</code>）单向提纯为原子概念（<code>entity</code>）、受控专题网（<code>synthesis</code>）与单主张推论（<code>conclusion</code>）</td>
+<td>枚举层级：<code>raw \| entity \| synthesis \| conclusion</code>；状态：<code>solid \| draft</code>（或源库 4 态）</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/schema.md</code> 及本仓 <code>schema.md</code></td>
+<td>把编译产物反向写回覆盖 <code>raw/</code>，或建 <code>connection/</code> 双边空心目录</td>
+<td>运行 <code>node bin/wiki-lint.mjs</code> 核对目录归属、状态枚举与 <code>raw/</code> 零篡改</td>
+</tr>
+<tr>
+<td><strong>TM-04</strong></td>
+<td>米勒定律拓扑度约束<br/><code>Miller's Law Degree Bound</code></td>
+<td>每张综合网或知识卡关联的核心节点数锁在人类与模型工作记忆最清晰的 3 到 7 个之间</td>
+<td>关联节点整数度 $d \in [3, 7]$（无自环、无孤岛）</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/design.md</code>、<code>bin/wiki-lint.mjs</code></td>
+<td>一张综合卡挂十几个概念变成大杂烩，或只挂 1 个节点沦为孤立废卡</td>
+<td>检查 YAML <code>related</code> 数组去重长度是否满足 $3 \le d \le 7$ 且目标文件存在</td>
+</tr>
+<tr>
+<td><strong>TM-05</strong></td>
+<td>零未来泄漏前向滚动回测<br/><code>Walk-Forward Backtesting</code></td>
+<td>站在历史时间点 $T$（或留出化学族系外）完全屏蔽 $&gt;T$ 事实做盲测预测，揭晓真值后把踩空偏差写回概念边界</td>
+<td>窗口盲测命中率（<code>%</code>，如 9 轮均值 <code>87.3%</code>）及写回校准法则条数</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/AGENTS.md</code> §3、<code>walk-forward-backtest-full-2015-2026.md</code></td>
+<td>用随机打乱的交叉验证（Random Split）冒充前向盲测，发生同族/未来信息穿越</td>
+<td>核查训练与检索上下文截止时间戳/化合物族系是否与测试目标物理隔离</td>
+</tr>
+<tr>
+<td><strong>TM-06</strong></td>
+<td>波普尔有限可测证伪条件<br/><code>Finite Falsification Condition</code></td>
+<td>明确写出“在多少次有限实验中、出现什么定量反例时，我这条结论就算被推翻”</td>
+<td>非空定量断言字符串（全仓 <code>wiki-lint.mjs</code> 统一硬门禁 <code>≥ 20</code> 字符，工程实写推荐 <code>≥ 25</code> 字符，含有限样本量 $N$ 与阈值）</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/deliverables/v1.0.0/HANDOFF.md</code> <code>PM-B3</code> &amp; 本仓 <code>AGENTS.md</code></td>
+<td>写成“当本方案 100% 永远不出错时失效”这类不可在有限时间内检验的废话</td>
+<td>人工审读 <code>falsification_condition</code>，确认能否设计出有限炉次或基准实验证伪它</td>
+</tr>
+<tr>
+<td><strong>TM-07</strong></td>
+<td>铁人反方辩护<br/><code>Steel-man Counter-Argument</code></td>
+<td>不挑软柿子（稻草人）捏，主动替反对自己结论的一方寻找最强、最合理的科学或商业论据并划定折中边界</td>
+<td>必填结构化论证段落（含反方最强机制与己方适用域收窄）</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/AGENTS.md</code> §1.2、<code>schema.md</code></td>
+<td>假装反驳实则自夸（如“反方唯一缺点是太完美”），回避真实工程代价</td>
+<td>检查反方论据是否击中真实痛点（如早期创业带宽、小样本分布外探索风险）</td>
+</tr>
+<tr>
+<td><strong>TM-08</strong></td>
+<td>只读派生视图外挂<br/><code>Read-Only Derived View</code></td>
+<td>从底层标准卡片单向生成的架构图或离线网页工作台，仅供浏览与交互核验，绝不当作第二事实源修改</td>
+<td>布尔标记 <code>derived: true</code>、<code>do_not_edit: true</code> 及 <code>source_hash</code> 一致性退出码 <code>0/1</code></td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki/skills/wiki-visualize/SKILL.md</code></td>
+<td>直接手改 HTML/SVG 里的数字而不改底层卡片与 <code>raw</code> 映射，造成账实不符</td>
+<td>比对 <code>workbench.html</code> 展示指标与底层 Markdown 卡片及校验 JSON 是否逐项一致</td>
+</tr>
+<tr>
+<td><strong>TM-09</strong></td>
+<td>非参数递归自改进<br/><code>Non-Parametric RSI</code></td>
+<td>不改大模型神经网络权重，靠离线清洗运行摩擦来迭代外部规则手册、专家卡、<code>SKILL.md</code> 与校验钩子实现能力复利</td>
+<td>四层外部载具枚举：<code>L1 规则 \| L2 专家 \| L3 脚手架 \| L4 元技能</code></td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/entity/non-parametric-rsi.md</code></td>
+<td>与 RLHF/GRPO 参数微调混淆，或与不跨会话留存的单轮临时重试（Reflexion）混淆</td>
+<td>核查改进产物是否落盘为可版本化、可秒级回滚的非权重结构化资产</td>
+</tr>
+<tr>
+<td><strong>TM-10</strong></td>
+<td>硬底盘 × 软元技能双层架构<br/><code>Hard Chassis × Soft Meta-Skill</code></td>
+<td>软 <code>SKILL.md</code> 负责灵活诊断与增量提案，硬编码代码层锁死物理/安全联锁、HMAC 回放计分与人类带外签批令牌</td>
+<td>硬层工具守恒数（如 <code>12/12</code>）与双锁状态：<code>RSI_HMAC_REPLAY_REQUIRED</code> / <code>OOB_TOKEN</code></td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/conclusion/meta-skill-needs-hard-code-chassis.md</code></td>
+<td>让纯文本提示词直接管理高温炉安全上限或允许 Agent 自报消融通过并自我审批</td>
+<td>检查高危边界是否在确定性代码中 Fail-Closed 抛错拦截而非仅写在提示词里</td>
+</tr>
+<tr>
+<td><strong>TM-11</strong></td>
+<td>信号源三层防毒隔离闸<br/><code>Signal Provenance Quarantine</code></td>
+<td>把人类显式确认的真问题（Tier-1）与被动探针/设备抖动（Tier-2）及海量过程日志噪音（Tier-3）物理隔开，防噪音毒化护栏</td>
+<td>通道标签：<code>human-ui-verified \| agent-tool-call \| passive-auto</code></td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/conclusion/passive-probes-must-never-seed-rsi-candidates.md</code></td>
+<td>把“门禁拦住违规→倒逼重跑转绿”或“热电偶断线报错”当成规则误拦去放宽约束</td>
+<td>喂入被动报错样本跑负向测试，确认候选种子入池数严格等于 <code>0</code></td>
+</tr>
+<tr>
+<td><strong>TM-12</strong></td>
+<td>结构化增量规则手册<br/><code>Incremental Delta Playbook (ACE)</code></td>
+<td>像打代码补丁一样对规则库只做原子新增、局部修补、合并去重与过期废弃，严禁整篇重写提示词以防丢失细节</td>
+<td>增量原语枚举：<code>ADD \| PATCH \| MERGE_DEDUP \| DEPRECATE</code>（附 <code>previousEntrySnapshot</code>）</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/entity/incremental-delta-playbook.md</code></td>
+<td>让模型整篇改写工艺手册触发“简洁偏见”，或只增不删沦为臃肿的 Token 税垃圾堆</td>
+<td>检查每次规则演进是否仅含单条可归因 Delta Diff 且携带变更前完整回滚快照</td>
+</tr>
+<tr>
+<td><strong>TM-13</strong></td>
+<td>底盘独占 HMAC 配对消融门禁<br/><code>HMAC Trace-to-Replay Gate</code></td>
+<td>软件端在“70% 开发集 + 30% 隔离留出集 + 必拒负向集”上跑改前/改后对比并加签底盘密钥摘要；<strong>迁移至湿法排产时，离线 <code>run_replay</code> 严格限定为“回溯安全性、历史已知记录非矛盾性与 $k \ge 2$ 已确认禁区 <code>100%</code> 拦截门禁”，绝不声称离线回放能直接证明未执行新温区/新配比的前瞻物理长晶产率</strong></td>
+<td>软件回放：<code>candidatePassed &gt; baselinePassed</code>；湿法离线门禁：<code>retrospectiveNonRegressionOk &amp;&amp; adversarialDeadZoneRejectOk</code> + <code>HMAC-SHA256</code>（前瞻产率须由实炉验证）</td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/entity/trace-to-replay-ablation-gate.md</code></td>
+<td>允许大模型手填 <code>{candidatePassed: 5}</code> 自证过关，或把湿法离线历史一致性回放吹成未上炉新温区（如 <code>550°C -&gt; 585°C</code>）的物理产率证明及实机省时</td>
+<td>验证伪造无密钥哈希时是否必抛错，并核对报告是否严格区分“离线回溯安全/非矛盾校验”与“前瞻实炉产率实测”</td>
+</tr>
+<tr>
+<td><strong>TM-14</strong></td>
+<td>事件驱动影子观察期<br/><code>Event-Driven Shadow Mode</code></td>
+<td>新规则上线先“只旁路记录不实控拦截/不实控炉台”，必须攒够指定真实评估轮次且跨多个独立会话无误伤才允许转正</td>
+<td>观察计数：<code>observedTurns &gt;= 10</code> 且 <code>distinctSessions &gt;= 2</code>；状态：<code>shadow \| enforced \| rolled-back</code></td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/reports/agentos-rsi-roadmap-2026.md</code> §9 Q1</td>
+<td>用纯“24 小时挂钟时间”解锁——遇到周末实验室停炉以 <code>0</code> 样本直接穿透保护上线</td>
+<td>核查状态迁移代码是否强制校验真实样本轮次与跨批次计数，而非单纯比较时间戳</td>
+</tr>
+<tr>
+<td><strong>TM-15</strong></td>
+<td>级联异构审查路由<br/><code>Cascaded Heterogeneous Routing</code></td>
+<td>0-Token 硬脚本先筛一遍，日常 85% 走快模型隔离反驳，仅 [已脱敏] 高危或分歧请求按需升舱跨家族强模型复核，禁偷读外部环境变量扣费</td>
+<td>层级：<code>Tier 0 (程序) \| Tier 1 (同源快模型) \| Tier 2 (显式授权异构席)</code> + <code>heterogeneityStatus</code></td>
+<td><code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki/entity/cascaded-heterogeneous-routing.md</code> &amp; Q2</td>
+<td>用同一个模型开 3 个马甲假装异构理事会，或异构接口失败时静默退化为正则伪装真评审</td>
+<td>检查评审账本的模型家族名称与凭据来源，验证无第二模型时是否诚实披露同源警告</td>
+</tr>
+<tr>
+<td><strong>TM-16</strong></td>
+<td>热力学凸包距离 / 形成能判据<br/><code>Energy Above Hull (E_hull)</code></td>
+<td>第一性原理（DFT）计算的晶体能量高出最稳定竞争相组合的差值；越接近 0 代表绝对零度静态热力学越不易分解，但<strong>不等于真实工艺能长出来</strong></td>
+<td>电子伏特每原子（<code>eV/atom</code>，常见初筛阈值如 $\le 0.05\sim 0.1\text{ eV/atom}$）</td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 5–8 &amp; 物理主干知识卡</td>
+<td>把 $E_{\text{hull}} \approx 0$ 等同于“实验室一定能合成且无杂相”，忽视高温熵效应与动力学势垒</td>
+<td>对照湿法失败批次，核查是否存在 $E_{\text{hull}}$ 合格但在目标温区被竞争副相截胡的案例</td>
+</tr>
+<tr>
+<td><strong>TM-17</strong></td>
+<td>元素拓扑亲和度机器学习规则<br/><code>Topogivity</code></td>
+<td>联合创始人B助理教授等提出的、从化学组成直接快速估算材料呈现非平庸电子能带拓扑趋势的可解释机器学习化学启发式指标</td>
+<td>连续实数化学启发式评分（无量纲拓扑趋势指数，高分代表高拓扑候选概率）</td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> &amp; 联合创始人B公开代表论文 <code>[来源: 2级-论文]</code></td>
+<td>把 <em>Topogivity</em> 误当成“大语言模型（LLM）或智能体工程框架”，在面试中张冠李戴</td>
+<td>核对面试话术是否准确将其定位为“昂贵 DFT 前的可解释零成本化学空间初筛规则”</td>
+</tr>
+<tr>
+<td><strong>TM-18</strong></td>
+<td>第一性原理高通量与紧束缚工具链<br/><code>DFT / Materiae / WannierTools</code></td>
+<td>计算顾问C研究员团队主导的从量子力学基本方程出发批量计算电子能带、对称性指示器与拓扑表面态的数值计算栈与数据库生态</td>
+<td>数据库规模：<code>[金额已脱敏]</code>总库 / <code>[金额已脱敏]</code>高质量筛选集（前两年商业受限授权）</td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 1–2、<code>project-m-bp-extracted.md</code> Page 9</td>
+<td>误以为 <code>[金额已脱敏]</code> 库产权已永久归公司所有，忽略前两年付费受限与 2028 年底自建库契约</td>
+<td>核查数据管线设计是否严格区分“授权底座只读引用”与“公司自有训练成果/实验增量库”</td>
+</tr>
+<tr>
+<td><strong>TM-19</strong></td>
+<td>模块化条件生成与 MCMC 采样<br/><code>MCMC Conditional Crystal Generation</code></td>
+<td>不重造所有底层生成轮子，而是给定目标电学/功能性能与“禁用贵金属”等工程约束，用马尔可夫链蒙特卡罗耦合多指标定向抽样候选晶体</td>
+<td>采样效率倍数：特定基准下相对同类方法 <strong><code>&gt; 5x</code></strong>（约 5 倍提速）</td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 2</td>
+<td>误讲成“Project M 从头预训练了一个取代 GNoME/MatterGen 的单一超大基础模型”</td>
+<td>核查技术叙述是否忠实反映“模块化调用成熟结构生成工具 + 自有性能耦合 + 权衡稳定/独特/新颖”</td>
+</tr>
+<tr>
+<td><strong>TM-20</strong></td>
+<td>晶体转化死亡漏斗<br/><code>Crystal Conversion Death Funnel</code></td>
+<td>从百万级 AI 虚拟晶格到真实可制备、有功能价值并能工业量产的材料之间高达数个数量级的逐级淘汰断层</td>
+<td>漏斗节点：<code>[金额已脱敏]</code> AI 总量（<code>[金额已脱敏]</code> GNoME 稳定）→ <code>[金额已脱敏]</code> DFT 稳定 → <code>~[金额已脱敏]</code>实验已知 → 年产 <code>~[已脱敏]</code> MVP 样本</td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 5、<code>project-m-interview-20261014-extracted.md</code> Page 3</td>
+<td>只吹嘘上游生成了多少十万个虚拟结构，回避下游炉台通量与可合成性验证瓶颈</td>
+<td>核对汇报中漏斗各级数字与单位口径是否与 BP 第 5 页及访谈纪要第 3 页严丝合缝</td>
+</tr>
+<tr>
+<td><strong>TM-21</strong></td>
+<td>单晶助熔剂/气相生长与 7N 高纯管线<br/><code>Flux / CVT Single-Crystal &amp; 7N Bi2Te3</code></td>
+<td>利用高温熔融金属/盐类助熔剂或化学气相输运按精密降温梯度析出宏观完整单晶；<code>7N</code> 指纯度达 <code>99.99999%</code> 的超高纯碲化铋系列验证管线</td>
+<td>纯度等级：<code>7N</code>（杂质总和 <code>&lt; 0.1 ppm</code>）；历史积累：<code>20+</code> 种单晶 → 目标 <code>100+</code> 种</td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 11、<code>project-m-interview-20261014-extracted.md</code> Page 3–4</td>
+<td>把“0→1 粉体探索管线（固态电解质）”与“1→10 单晶扩产管线（通过增设炉台阵列低风险扩产）”混为一谈</td>
+<td>核查商业化叙述是否点明“量产优先避开吨级重资产粉体产线，聚焦可模块化加炉台阵列的单晶路线”</td>
+</tr>
+<tr>
+<td><strong>TM-22</strong></td>
+<td>干湿闭环双节奏数据回流<br/><code>Dual-Cadence Wet-Lab Writeback</code></td>
+<td>失败炉次、杂相与工艺窗口偏差<strong>按批次高频回流</strong>立刻修正下一轮实验参数；成功新结构先沉淀，按<strong>约半年周期低频审慎更新</strong>底层结构数据库</td>
+<td>快环节奏：<code>按实验批次（天/周级）</code>；慢环节奏：<code>~6 个月/次</code></td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 3</td>
+<td>企图每跑完一炉就重训底层晶体结构生成模型，或者反过来把失败工艺教训攒半年才处理</td>
+<td>核对系统架构图是否清晰拆出“按批次非参数增量工艺补丁快环”与“半年期前向回测底层模型慢环”</td>
+</tr>
+<tr>
+<td><strong>TM-23</strong></td>
+<td>负面合成数据护城河<br/><code>Negative Synthesis Data Moat</code></td>
+<td>公开论文从不发表的“某成分在某温区、某前驱体杂质谱下未成相、长出竞争副相或腐蚀容器”的结构化标注样本，是锁死真实工艺窗口边界的受限资产</td>
+<td>样本标签枚举：<code>纯相成功 \| 主相伴杂相 \| 完全未成核/非晶 \| 挥发失配 \| 设备异常（隔离）</code></td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 6–8、<code>project-m-interview-20261014-extracted.md</code> Page 3–4</td>
+<td>误以为卖单晶给高校后靠客户反馈建立护城河（实则是公司<strong>内部研发生产环节</strong>自己沉淀配方、设备参数与成败表征）</td>
+<td>复核商业壁垒论述是否明确锚定“内部生产全过程记录 + 失败边界结构化标注”</td>
+</tr>
+<tr>
+<td><strong>TM-24</strong></td>
+<td>早期阶段对账财务与团队职称基准<br/><code>Reconciled Seed &amp; Title Baseline</code></td>
+<td>经交叉审计锁定的硬事实红线：BP 早期阶段 <code>[金额已脱敏]</code>（<code>[已脱敏]</code> 约 <code>[金额已脱敏]</code> 无人实验室 + <code>[已脱敏]</code> 约 <code>[金额已脱敏]</code> 团队市场；[已脱敏] 股权、[已脱敏]、[已脱敏] [股权事项已脱敏]）；创始人A与联合创始人B均为某高校<strong>助理教授</strong></td>
+<td>货币单位：<code>万元人民币</code>；比例：<code>%</code>；法定教职头衔：<code>助理教授（Assistant Professor, 博导）</code></td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> Page 9, 18、<code>workbuddy-v6-baseline-and-northstar.md</code></td>
+<td>把创始人A误称“副教授”，或把访谈过程中的 <code>[金额已脱敏]</code> 投资意向书 口风当成 BP 正式募资额硬背而不懂解释差异背景</td>
+<td>在任何对外手卡或模拟问答成稿前全文正则检索 <code>副教授</code> 与裸数字，一票否决越线表述</td>
+</tr>
+</tbody>
+</table>
+<h4 id="context-disambiguation-rules">同名与邻近术语上下文消歧规则（Context Disambiguation Rules）</h4>
+<ol>
+<li><strong>“稳定性（Stability）”消歧</strong>：在计算顾问C/联合创始人B的数字计算语境中，默认指零温 DFT 热力学凸包稳定性（$E_{\text{hull}}$ 与声子谱无虚频）；在创始人A/团队成员E的湿法与商业交付语境中，指<em>特定合成温压气氛下的动力学成相可重复性及空气/水氧环境服役稳定性</em>。Agent 遇到裸词“稳定”必须先按上下文选义，跨层传递时强制加前缀限定词。</li>
+<li><strong>“回测 / 消融（Backtest / Ablation）”消歧</strong>：在 <code>OpenLLMWiki</code> 中指按历史发现时间或化学族系屏蔽未来的认识论预测盲测；在 <code>AgentOS-RSI</code> 中指对单条增量规则执行 <code>WITHOUT</code> vs <code>WITH</code> 离线回归夹具对比；在工程负责人D过往量化交易语境中指历史行情策略净值回测。三者共享“严禁未来信息泄漏与幸存者偏差”内核，但分母与评估器不同，禁止混用指标。</li>
+<li><strong>“AI 模型（Project M Model / Project M Agent）”消歧</strong>：必须区分 ① 联合创始人B代表的可解释物理化学启发式学习（<em>Topogivity</em>）、② 模块化 MCMC 条件晶体生成与代理势函数筛选模型、③ 工程负责人D负责的将物理判据转化为机器可执行约束并编排连续排产的 <code>Project M Agent</code> 决策控制流。不能统称“大模型”。</li>
+</ol>
+<hr>
+<h3 id="step-3-l2-l3">Step 3 · 目标约束定义与双重顺序拆解（L2 &amp; L3）</h3>
+<h4 id="31-l2-goal-constraints-non-sacrificial-invariants">3.1 目标受益人、决策边界与不可牺牲项（L2 Goal, Constraints &amp; Non-Sacrificial Invariants）</h4>
+<ul>
+<li><strong>直接受益人与核心未来决策</strong>：
+  1. <em>面试决胜态受益人</em>：拥有深厚工业级确定性管线（如 UE4 大型构建 DAG 优化、多指标遥测归因）与非参数 Agentic RSI（OpenLLMWiki + AgentOS 双层架构）实战经验的系统工程师，在面对 Project M 创始人（创始人A、计算顾问C、联合创始人B）及工程/商业负责人（团队成员E、工程负责人D、运营负责人F）时，需要实时判断：<strong>如何回答跨学科架构追问、如何界定自身不可替代的工程生态位、对哪些物理细节诚实守界、对哪些管线痛点给出直击靶心的破局方案。</strong>
+  2. <em>入职架构态受益人</em>：入职后搭建 <code>u-Pro</code> + <code>Project M Agent</code> 干湿闭环知识与自动化排产底座的工程团队，需要决定：<strong>哪些逻辑写死进硬代码/PLC 底盘，哪些工艺经验放进按批次演化的增量知识卡，何时拦截高危配方上炉，何时触发科学家带外签批。</strong></li>
+<li><strong>四大刚性外部约束（Hard Constraints）</strong>：
+  1. <em>物理通量与时间常数约束</em>：单晶助熔剂/气相生长单炉周期长达数十小时至数天，前期 MVP 年总样本仅约 <code>[已脱敏]</code> 个 <code>[documented]</code>（<code>project-m-interview-20261014-extracted.md</code> Page 3），绝对不允许互联网软件式的“线上灰度报错几万次再修”；
+  2. <em>资金与团队带宽约束</em>：早期阶段 BP 基线 <code>[金额已脱敏]</code> 中 <code>[已脱敏]</code>（<code>[金额已脱敏]</code>）锁定于重资产自动化实验室硬件，软件、AI、自动化与市场团队共享剩余 <code>[已脱敏]</code>（<code>[金额已脱敏]</code>）且需在 4 / 6 / 9–12 个月拿出阶段验证成果 <code>[documented]</code>（<code>project-m-bp-extracted.md</code> Page 18、访谈纪要 Page 7）；
+  3. <em>知识产权时间窗约束</em>：某研究机构 <code>[金额已脱敏]</code>/<code>[金额已脱敏]</code>数据库受限商业使用期为前两年，必须在 2028 年底前完成自有计算+实验数据库沉淀 <code>[documented]</code>（访谈纪要 Page 2, 5）；
+  4. <em>人员技能结构约束</em>：一线湿法实验员、材料博后与设备技术员的核心专长在晶体合成与表征，不能假设他们会编写复杂 Python 调度代码、排查正则回溯或阅读上万行 JSONL 日志 <code>[结构推断]</code>。</li>
+<li><strong>五项不可牺牲底线（Non-Sacrificial Invariants）</strong>：
+  1. <em>物理与设备安全联锁零妥协</em>：最高炉温、升降温速率、管内挥发分压与腐蚀性前驱体配比硬上限必须由确定性代码/PLC Fail-Closed 执行，任何 LLM 或 <code>SKILL.md</code> 零覆写权限；
+  2. <em>Layer 0 原始实验与计算凭证不可变</em>：每炉前驱体批次、实测温控日志、XRD/输运谱图及 DFT 原始输出只读追加并带 SHA-256 校验，严禁静默覆写或伪造实验读数；
+  3. <em>设备异常与化学失败严格物理隔离</em>：断偶、停电、机械臂卡阻、算力超时等基础设施异常绝不允许混入化学相图与工艺窗口学习池；
+  4. <em>科学家人权终审与秒级可逆回滚</em>：跨批次生效的工艺推荐规则变更必须经科学家带外确认（<code>&lt;30 秒</code> 4 项硬证据卡），且保留上一版本完整快照支持一键回滚；
+  5. <em>零科学冒充与零事实失真</em>：在凝聚态物理推导（如磁空间群不可约表示细节）上严禁不懂装懂，在创始人头衔、论文性质与经审计财务口径上零失误。</li>
+</ul>
+<h4 id="32-vs-l3-narrative-order-vs-engineering-dependency-dag">3.2 源语料叙述顺序 vs 工程求解依赖有向无环图（L3 Narrative Order vs Engineering Dependency DAG）</h4>
+<p>源语料受限于单篇文档体裁，按“概念宣传 → 目录结构 → 历史回测成绩单 → Schema 规范 → AgentOS 路线图分期”的<strong>展示叙述顺序</strong>展开；但在真实面试问答与干湿闭环工程落地中，若按文章展示顺序直接推销“我们要建四层知识库和 <code>Skill^∞</code> 元技能”，会立刻被面试官打断。我们按<strong>“必须先核清什么前置事实，才能合法选择下一步架构动作”</strong>重构出八节点工程求解依赖图（<code>D1 -&gt; D8</code>，全部为 <code>[结构推断]</code> 并指回原始证据）：</p>
+<pre><code class="language-text">[D1 核清面试官角色与管线目标: 0-&gt;1粉体探索 vs 1-&gt;10高纯单晶良率]  (证据: BP P9-11, V6基线)
+        |
+        +---&gt; [D2 审计真实样本通量与产权时间窗: 若干样本/年 vs [金额已脱敏]计算集 + 2028自建库] (证据: 访谈纪要 P1-5)
+                  |
+                  +---&gt; [D3 锁定Layer-0不可变raw/采集与&quot;设备故障 vs 化学失败&quot;分流闸] (证据: AgentOS被动探针隔离结论卡, growing-research-wiki)
+                            |
+                            +---&gt; [D4 划定硬代码底盘安全包络: 炉温/斜率/电荷配平/预算硬熔断] (证据: AgentOS meta-skill-needs-hard-code-chassis)
+                                      |
+             +------------------------+------------------------+
+             | (快环: 按批次天/周级)                            | (慢环: 按半年级)
+             v                                                 v
+[D5 构建分族系ACE增量工艺Playbook]                 [D6 构建时间+化学族系留出前向回测门禁]
+(证据: 访谈纪要P3双节奏 + ACE增量结论卡)            (证据: OpenLLMWiki AGENTS.md §3 + 9轮回测报告)
+             \                                                 /
+              +-----------------------+-----------------------+
+                                      |
+                                      v
+             [D7 执行底盘独占HMAC配对回放消融 + 必拒废炉负向集 + Tier0/1/2级联审查]
+             (证据: AgentOS trace-to-replay-ablation-gate + cascaded-heterogeneous-routing)
+                                      |
+                                      v
+             [D8 10炉跨批次影子排产观察 + 科学家&lt;30s四项证据卡带外签批生效/异常自动回滚]
+             (证据: AgentOS roadmap §6, §9 Q1-Q2, HANDOFF §1.3)
+</code></pre>
+<ul>
+<li><strong>关键依赖因果证明</strong>：</li>
+<li><em>为何 <code>D3</code>（信号防毒分流）必须先于 <code>D5</code>（增量工艺规则）与 <code>D6</code>（前向回测）</em>：指回 <code>AgentOS-RSI/conclusion/passive-probes-must-never-seed-rsi-candidates.md</code> 的 4:1 噪音毒化实证。如果不先在 <code>D3</code> 把热电偶漂移或机械臂掉样剥离出去，<code>D5</code> 生成的工艺补丁和 <code>D6</code> 的黄金回测集本身就是脏数据，越自动迭代死得越快。</li>
+<li><em>为何 <code>D1</code>（区分 0→1 粉体探索 vs 1→10 单晶扩产）必须放在最顶层入口</em>：指回 <code>project-m-bp-extracted.md</code> Page 11 与访谈纪要 Page 3–4。两条管线的容错函数截然相反——<code>7N级 Bi2Te3</code> 单晶客户交付追求极低方差与零废炉（门禁须严格 Fail-Closed），而新物相粉体初探追求分布外信息增益（门禁仅锁安全红线，允许留出探索配额）。不先问清 <code>D1</code> 就给统一门禁，必然在其中一端犯大错。</li>
+</ul>
+<hr>
+<h3 id="step-4-l4-executable-decision-rules">Step 4 · 可执行决策方法与反事实敏感度检验（L4 Executable Decision Rules）</h3>
+<p>以下 9 条决策规则（<code>DR-01</code> 至 <code>DR-09</code>）将专家语料转化为可直接在面试交锋与入职系统设计中执行的条件分支。每条规则均通过“交换实验结果（Flipped-Outcome Sensitivity Check）”验证其非教条性——即当最小区分实验给出相反读数时，选定路线或置信度必须随之明确翻转。</p>
+<h4 id="dr-01-rsi-vs">DR-01 · 跨学科面试生态位裁决规则（系统/RSI 架构师 vs 凝聚态物理学家）</h4>
+<ul>
+<li><strong>触发条件</strong>：面试官（创始人A、计算顾问C或联合创始人B）追问候选人“你没有凝聚态物理博士背景，凭什么在拓扑单晶与无机材料发现团队里发挥核心作用？”或抛出深水区能带拓扑/相图问题。</li>
+<li><strong>竞争解释</strong>：① 候选人需要尽力展示自己临时突击背诵的能带计算公式以证明“我也懂物理”；② 创始团队物理主干已经世界顶级（国家自然科学一等奖得主计算顾问C + 某高校双杰青创始人A/联合创始人B），他们真正缺的是把脆弱的博士后个人脚本与实验室 SOP 升级为“确定性、可回放、防自毒、非技术实验员可安全操作”的工业级干湿闭环 Harness 的系统架构师。</li>
+<li><strong>最小区分实验</strong>：核查 BP 第 9–10 页与访谈纪要第 5–6 页团队人员构成及招聘清单（第 18 页明确列明急聘“软件与平台工程师、自动化控制工程师、AI 与算法工程师”，交割条件专门锁定数据库工程人才）。</li>
+<li><strong>应选路线</strong>：坦诚守住物理专业边界（熟练使用空间群、$E_{\text{hull}}$、助熔剂温梯、XRD 杂相作为<em>数据结构与管线门禁接口语言</em>，绝不假装推导磁空间群不可约表示），全力切入<strong>确定性 DAG 管线调度 + 硬底盘 × 软元技能非参数 RSI + 失败批次结构化回流</strong>生态位。</li>
+<li><strong>应拒路线</strong>：强行在三位物理学教授面前班门弄斧推导第一性原理哈密顿量，或退缩成“你们给什么 Python 脚本我就包一层 Web API”的纯外包CRUD定位。</li>
+<li><strong>停止与恢复条件</strong>：当面试官明确示意物理背景已无需展开、转入具体软件管线吞吐或数据治理追问时，立即停止宏观定位陈述，切入 <code>u-Pro</code> / <code>Project M Agent</code> 具体模块设计；若遇未知物理实验细节，明确声明“该物理机制细节需向创始人A/计算顾问C团队请教确认，在管线层我将其抽象为可配置校验契约”后继续架构推演。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：倘若未来面试对象变为纯理论物理课题组招收第一性原理方法开发博士后（团队已有成熟工业平台部，唯缺推导新型交换关联泛函的人），则上述选定路线立即失效，应坦诚撤回系统架构主攻叙事并转交计算物理专业候选人。</li>
+</ul>
+<h4 id="dr-02-playbook-vs">DR-02 · 湿法反馈更新机制选择规则（按批次非参数增量 Playbook vs 端到端模型权重微调）</h4>
+<ul>
+<li><strong>触发条件</strong>：某无机材料亚族（如新型层状碲化物或硫系固态电解质）刚跑完 1~3 个实验批次（累计 8~30 炉），出现特定温区杂相或挥发失配，需决定如何让 <code>Project M Agent</code> 立刻吸收教训指导下一批排产。</li>
+<li><strong>竞争解释</strong>：① 应该立刻用这 20 炉新数据对底层晶体生成扩散模型或图神经网络势函数做微调（Fine-tuning）；② 样本量远低于神经网络泛化阈值，微调必致灾难性遗忘，病因在于局部工艺窗口先验缺失，应走非参数增量规则补丁。</li>
+<li><strong>最小区分实验</strong>：统计当前该材料亚族已核验湿法样本数 $N_{\text{wet}}$ 与底层模型参数维度比值，并在历史已知的相邻族系上用 <code>20</code> 条样本做一次微调留出集测试，观察其余 <code>[金额已脱敏]</code> 计算先验指标是否发生漂移。</li>
+<li><strong>应选路线</strong>：当单族系新增核验湿法样本 $N_{\text{wet}} &lt; 500$（或处于访谈纪要界定的日常批次迭代期）时，冻结底层生成与势函数模型权重，走 <strong>ACE 增量 Delta Playbook（<code>ADD</code> / <code>PATCH</code> 单条温梯、配比或气氛禁区规则卡）</strong>，经历史同族炉次离线回放无误伤后在下一批生效。</li>
+<li><strong>应拒路线</strong>：在单批次几十炉小样本上直接在线微调底层生成模型权重，或对整份系统提示词做全量自由重写。</li>
+<li><strong>停止与恢复条件</strong>：若同一化学亚族局部增量规则累计超过 <code>15</code> 条且出现条款间相互牵制冲突，暂停继续 <code>ADD</code>，触发二级 <code>MERGE_DEDUP</code> 精炼归并；待跨族系高置信度 <code>solid</code> 样本沉淀满半年周期（或同构数值样本达数千量级）时，再恢复启动底层结构/代理势函数模型的周期性重训与前向回测评估。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：若实验平台切换为高通量微流控液相光学筛选台，单日即可自动产出 <code>50,000+</code> 条标准化连续光谱数值样本且无需人工解释离散工艺规则，则置信度翻转——应主选在线贝叶斯高斯过程/神经网络权重更新，降级符号化文本 Playbook 为辅助日志。</li>
+</ul>
+<h4 id="dr-03-k-ge-2">DR-03 · 湿法异常信号分流、随机成核容错与防自毒裁决规则（硬件探针隔离 × $k \ge 2$ 复现硬禁区门槛）</h4>
+<ul>
+<li><strong>触发条件</strong>：自动化合成或高通量计算管线产生失败记录（例如炉次产物 XRD 未见目标主相，或 VASP 计算任务非正常终止），准备送入失败数据库与 RSI 候选生成器。</li>
+<li><strong>竞争解释</strong>：① 该配方在热力学/动力学上不可合成，单次失败即应永久拉黑；② 失败是由设备执行失真（热电偶老化偏温、石英管微漏气氧化、机械臂称量滑脱）或算力节点 <code>OOM</code> 造成的被动工程噪声；③ 物理执行虽忠实无误，但助熔剂/气相单晶生长存在显著的<strong>本征随机成核与孪晶涨落（Aleatoric Nucleation / Twinning Stochasticity）</strong>——与软件工程中确定性的二进制构建哈希不同，相同标定温控曲线下的单次（$k=1$）未成核或杂相可能源于过冷度亚稳成核随机性，直接单振拉黑会误杀真正可行的生长窗口。</li>
+<li><strong>最小区分实验</strong>：第一步在入库网关强制交叉比对<strong>设备遥测自检流</strong>（炉温实测曲线均方根偏差 $\Delta T_{\text{rms}}$、真空度/氧含量曲线、天平复称残差、VASP 退出码类型 <code>OOM</code> vs <code>electronic non-convergence</code>）；第二步核查该配方元组在标定正常条件下的<strong>独立重复失败次数 $k$</strong> 及是否触及物理安全红线（爆管/超压/腐蚀坩埚）。</li>
+<li><strong>应选路线</strong>：执行硬底盘<strong>三层防毒分流 + 随机成核两级置信度门禁</strong>——① 凡命中硬件执行失真或算力基础设施故障（对应 <code>passive-auto</code> 工程噪声），一律路由至设备运维检修队列（Tier-2），代码层硬抛错禁止进入化学记忆池；② 凡确认物理工艺忠实执行（如 $|\Delta T| \le 2^\circ\text{C}$、真空与复称达标）但仅发生<strong>单炉（$k=1$）</strong>未成相/杂相（且未发生爆管或腐蚀安全违例），仅以 <code>provisional</code> 状态记入 Tier-1 <strong>软风险降权观察池（降低采样优先级或提示微调过冷度，严禁直接打入永久硬黑名单）</strong>；③ <strong>唯有经过 $k \ge 2$ 次独立重复实验（跨独立炉次/双标定炉台或独立前驱体批次）复现同一竞争副相/不熔失败模式</strong>（或 $k=1$ 即触发超压/腐蚀坩埚等确定性物理安全违例），才晋升为 <code>solid</code> 级硬禁区并锁入<strong>必拒负样本集（Must-Still-Reject Hard Dead-Zone）</strong>。</li>
+<li><strong>应拒路线</strong>：不加硬件遥测核验把设备故障一锅端喂进主动学习模型，或忽视湿法成核随机性把单次（$k=1$）非安全类成核失败直接永久拉黑。</li>
+<li><strong>停止与恢复条件</strong>：当某台单晶炉连续 <code>2</code> 炉触发温控偏差或气密告警时，立即熔断挂起该炉台排产并通知团队成员E硬件团队标定；待标准参考样品（如成熟 <code>Bi2Te3</code> 标样）复测达标后恢复入池资格。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：若某 $k=1$ <code>provisional</code> 失败温区在第 2 炉标定复测中成功析出高纯目标单晶，则立即解除软降权并将该温区转标为“成核敏感亚稳窗口（需延长均温或引入籽晶控制随机成核）”；反之若双标定炉台 $k \ge 2$ 连续复现同一竞争副相，则以 <code>[measured]</code> 最高置信度锁死该温区硬禁区卡。</li>
+</ul>
+<h4 id="dr-04-vs">DR-04 · 候选配方上炉前验证门禁选择规则（双轴前向滚动回测 + 离线回溯安全门禁 vs 前瞻实炉产率边界）</h4>
+<ul>
+<li><strong>触发条件</strong>：新版 <code>Project M Agent</code> 文献工艺推荐器或增量工艺规则补丁（例如提议将某碲化物退火温度从 <code>550°C</code> 上调至 <code>585°C</code>）开发完成，申请接入自动化实验室生成下一周合成清单。</li>
+<li><strong>竞争解释</strong>：① 随机抽取历史记录的 <code>[已脱敏]</code> 做测试集高分或离线 <code>run_replay</code> 通过，就证明 <code>585°C</code> 新温区上炉一定能提高物理单晶产率；② 随机切分存在严重的“同化合物/同亚族泄漏”，且<strong>软件离线 <code>HMAC-SHA256 run_replay</code> 只能验证对历史已观测数据的回溯安全性与非矛盾性，不可能在未开炉前凭空证明未执行物理参数空间（如 <code>585°C</code>）的真实成核产率</strong>。</li>
+<li><strong>最小区分实验</strong>：将候选推荐器在“按年份截断（$\le T$ 预测 $&gt;T$）+ 按晶体结构原型整族留出（Leave-One-Prototype-Out）”双轴留出集及“$k \ge 2$ 历史已复现废炉/安全违例必拒集”上运行底盘独占 <code>HMAC-SHA256 run_replay</code>；对于任何指向历史未曾实验过的新参数偏移（如 <code>550°C -&gt; 585°C</code>），检查其是否落在硬底盘认证安全包络内并标记为 <code>[前瞻物理产率待实炉验证]</code>。</li>
+<li><strong>应选路线</strong>：严格界定离线回放的认识论边界——以<strong>双轴前向滚动回测（检验跨族回溯泛化率）+ 历史必拒负向集 <code>100%</code> 拦截 + 已知成功窗口非矛盾性校验 + 底盘独占 HMAC 签名</strong>作为<strong>上炉前置安全与一致性准入门禁</strong>（而非前瞻产率证书）；通过门禁的新参数提案必须先经后续真实炉次的影子/小批量实炉对账，凭真实 XRD/输运产率数据才能确认物理增益。针对“1→10 高纯单晶交付管线”对未过回溯门禁或触碰硬禁区的变动实行 Fail-Closed 硬阻断；针对“0→1 新物相探索粉体管线”在默认拒绝（Default-Deny）安全包络内保留 <code>[已脱敏]</code> 主动探索配额。</li>
+<li><strong>应拒路线</strong>：仅凭随机切分交叉验证或手填分数放行上炉，或向科学家/管理层虚假宣称“离线 <code>run_replay</code> 分数上涨已证明未执行新温区的物理长晶良率提升”。</li>
+<li><strong>停止与恢复条件</strong>：一旦候选推荐器放过了哪怕 <code>1</code> 条历史已证实必炸管/必毁坩埚或 $k \ge 2$ 已确认的硬禁区负向配方，立即一票否决（<code>adversarialDeadZoneRejectOk = false</code>）停止晋升；待补充显式化学配伍禁忌约束并重跑全量 HMAC 回溯门禁全绿后方可恢复申请。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：若双轴前向盲测显示新版模型在完全未见化学亚族上的回溯温区命中率显著超越基线，但在某一特定含挥发元素子域反比旧版退化 <code>10%</code>，则依据 DGM 分域无回归原则，拒绝全量覆盖主干，改为将该模型仅限定在优势子域挂载，挥发元素子域维持旧版稳固规则。</li>
+</ul>
+<h4 id="dr-05-default-deny-vs-skillmd">DR-05 · 控制面安全边界切分规则（硬代码 Default-Deny 认证包络底盘 vs 软 <code>SKILL.md</code> 策略层）</h4>
+<ul>
+<li><strong>触发条件</strong>：团队需要将一项新的物理化学约束或工艺经验（例如“未认证的前驱体-坩埚材质-封管气氛组合可能引发剧烈放热失控或碱金属/稀土助熔剂腐蚀石英 $\text{SiO}_2$ 安瓿” vs “已认证安全包络内某拓扑半金属优先尝试锡助熔剂而非铟助熔剂”）编码进自动化实验室系统。</li>
+<li><strong>竞争解释</strong>：① 靠黑名单枚举几个常见挥发元素或写进 <code>Project M Agent</code> 的 <code>SKILL.md</code> 提示词里就能防住危险；② 黑名单永远防不住未知的放热反应与坩埚腐蚀配伍，物理安全必须走硬代码白名单默认拒绝（Default-Deny），而包络内的探索启发式才归软技能层。</li>
+<li><strong>最小区分实验</strong>：评估“一旦大模型因长上下文注意力衰减、未知化学副反应或外部异常文献注入而在单次推理中越界，是否会造成放热炸管、坩埚腐蚀穿孔、人身安全风险、原始凭证篡改或高昂不可逆耗材损失（高爆破半径）”。</li>
+<li><strong>应选路线</strong>：严格按爆破半径执行<strong>双层刚柔切分与默认拒绝（Default-Deny）硬件联锁</strong>——凡涉及 <code>(前驱体活性类别, 坩埚/内衬材质, 气氛压力, 最高炉温与最大斜率)</code> 的物理安全边界，100% 在<strong>硬代码与 PLC 底盘</strong>实施 <strong>Default-Deny 白名单认证包络</strong>（凡未经材料安全工程师签字注册的配伍元组一律默认硬拦截，绝不依赖事后反应式挥发元素黑名单），连同电荷配平与 <code>raw/</code> 只读保护一并锁死；凡在已认证安全包络内部的助熔剂优选排序、保温时长微调启发式与分支预算分配策略，100% 放入<strong>软 <code>SKILL.md</code> 与结构化增量 Playbook</strong>。</li>
+<li><strong>应拒路线</strong>：把石英管防爆温升上限寄托在自然语言提示词的“请务必注意不要超温”上，或者反过来把每周都在变的助熔剂经验偏好硬编码进设备固件导致每次微调都要停机重编译发版。</li>
+<li><strong>停止与恢复条件</strong>：当软技能层某条启发式规则经连续多批次验证已确认为普适物理硬定律（零例外）时，可提请工程例会将其固化下沉至 Tier-0 硬代码预检器，同时从软提示词中 <code>DEPRECATE</code> 移除以节省上下文预算。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：若某任务纯属离线文献阅读摘要生成（无任何设备控制写权限、无数据库覆盖权限、爆破半径为零），则无需堆砌厚重的带外令牌与双锁底盘，直接用轻量 <code>SKILL.md</code> + <code>wiki-lint</code> 静态引用检查即可。</li>
+</ul>
+<h4 id="dr-06-tier-012-vs">DR-06 · 跨学科方案评审与高危算力调度规则（Tier 0/1/2 级联异构漏斗 vs 全量同源或全量顶配）</h4>
+<ul>
+<li><strong>触发条件</strong>：<code>Project M Agent</code> 每日需筛选数千个结构/文献候选，决定哪些候选值得发起昂贵的含自旋轨道耦合（SOC）高精度 DFT 计算或占用稀缺单晶炉台，以及如何评审高危排产规则变更。</li>
+<li><strong>竞争解释</strong>：① 全程用同一个轻量快模型开 3 个角色投票既省钱又快；② 材料研发容不得错，每一步都全量调用最贵的多家顶配长推理大模型与全套相对论 DFT。</li>
+<li><strong>最小区分实验</strong>：对比单次顶配多模型+全套 SOC-DFT 的边际机时成本与早期阶段预算上限，同时测算同源快模型在隐蔽对称性破缺或边界条件陷阱上的集体漏检率。</li>
+<li><strong>应选路线</strong>：实施 <strong>Tier 0 → Tier 1 → Tier 2 三级级联异构漏斗</strong>——① <strong>Tier 0（零大模型成本）</strong>：先跑联合创始人B <em>Topogivity</em> 化学规则快筛、空间群几何合法性与已知负样本哈希排除，砍掉 <code>[已脱敏]+</code> 明显无效空间；② <strong>Tier 1（常规主力）</strong>：轻量快模型物理隔离提取文献初始条件 + 误解反驳提示（强制列出该候选最可能失败的 1 个竞争副相）；③ <strong>Tier 2（按需异构升舱，约占 [已脱敏] 高价值/高分歧流量）</strong>：仅当候选触及高纯定制订单、三席初评对成相可行性发生严重分歧、或同一体系连续 2 炉失败时，升舱至显式授权的异构强推理模型会诊并触发高精度 DFT / 人类科学家仲裁（严禁后台偷读未授权环境变量 API Key，无异构源时诚实标明同源状态）。</li>
+<li><strong>应拒路线</strong>：同源单模型无程序预检直接拍板上炉，或不分轻重缓急对所有初筛候选全量烧昂贵算力。</li>
+<li><strong>停止与恢复条件</strong>：受硬编码算力预算护栏（<code>PersistentGuard</code>）封顶；单日异构升舱或高精 DFT 队列触达预设配额上限时自动暂停自动升舱，生成按期望信息增益排序的短名单交科学家手动勾选放行。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：若某批次任务为合同金额百万级的关键工业客户 POC 终验配方定型（100% 属于不可容错高危决策），则关闭快模型初筛放行通道，直接全量强制进入 Tier 2 多家族异构盲审 + 首席科学家联席签批。</li>
+</ul>
+<h4 id="dr-07-vs">DR-07 · 新工艺规则上线节奏裁决规则（事件驱动影子观察期 vs 挂钟时间自动转正）</h4>
+<ul>
+<li><strong>触发条件</strong>：一条经过离线历史回放消融通过的新工艺调整规则（如修正某族碲化物退火降温斜率判断阈值）准备上线接入 <code>Project M Agent</code> 生产排产环境。</li>
+<li><strong>竞争解释</strong>：① 挂到线上“影子模式”观察满 <code>24</code> 或 <code>48</code> 小时，没报错就自动切换为正式生效（<code>enforced</code>）；② 湿法实验室排产具有极强的批次间歇性（装炉、升温、长晶、拆炉表征周期不均），按挂钟计时会在无表征出炉的空窗期以 <code>0</code> 真实样本假解锁。</li>
+<li><strong>最小区分实验</strong>：检查实验室过去一个月的每日出炉表征批次分布，核实是否存在连续 <code>48</code> 小时无目标族系新表征结果落盘的窗口。</li>
+<li><strong>应选路线</strong>：严格采用<strong>真实事件驱动影子门禁</strong>——新规则默认处于 <code>activationState: 'shadow'</code>（仅在后台输出推荐并与科学家实际设定及最终 XRD 结果对账，不直接改写下发指令），必须累计满 <strong><code>≥ N</code> 炉真实对账样本（例如通用筛选规则 <code>≥ 10</code> 次跨 <code>≥ 2</code> 独立实验批次；稀缺长周期单晶子模型至少跨 <code>≥ 3</code> 炉独立完整生长周期）</strong>且零新增负向误导，才在审阅台点亮转正按钮，由科学家通过带外一次性令牌批准转入 <code>enforced</code>，并在转正后前 10 次调用保持异常自动降级保护与 <code>previousEntrySnapshot</code> 一键回滚。</li>
+<li><strong>应拒路线</strong>：按纯挂钟时间（<code>24h</code>）自动转正，或在在线对话中途实时热改全局工艺规则。</li>
+<li><strong>停止与恢复条件</strong>：影子期内若发现该规则推荐方向与真实出炉纯相结果背离（误杀真实好配方或漏放杂相温区），立即中止转正并将该炉次收入离线必拒回归集重新诊断；若遇明确设备安全止血需求，仅允许科学家凭带外令牌 + 显式 <code>bypassShadowReason</code> 紧急启用。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：若目标规则作用于每秒并发数百次的高通量纯数字计算任务流（日均稳定数万次事件、零空窗日），则“满 24 小时且满足最低样本下限”的复合条件与纯事件计数收敛一致，但“样本下限 &gt; 0”的硬约束永远不可删除。</li>
+</ul>
+<h4 id="dr-08-37-moc">DR-08 · 知识库拓扑膨胀与陈旧规则治理规则（3~7 度 MOC 分裂与反向消融瘦身）</h4>
+<ul>
+<li><strong>触发条件</strong>：随着 Project M 可供应单晶从 <code>20+</code> 种扩展至 <code>100+</code> 种、或者底层基座模型/代理势函数完成半年度大版本升级，某张工艺综合卡（<code>synthesis/</code>）挂载实体超过 <code>7</code> 个，或历史积累的增量工艺提示词突破数十条导致推理变慢、规则打架。</li>
+<li><strong>竞争解释</strong>：① 知识与防错规则攒得越多越珍贵，一条都不能删，全塞在一张总表里最全面；② 超出米勒定律 <code>7</code> 节点上限会导致人机认知过载，且旧模型时代的防呆补丁在强模型时代往往退化为干扰注意力的负资产（Token 税）。</li>
+<li><strong>最小区分实验</strong>：运行 <code>node bin/wiki-lint.mjs</code> 检查拓扑度违规；对存量增量规则逐条执行 <code>harness-slimming-eval</code> <strong>反向移除配对消融</strong>（在相同冻结留出集上对比“保留该旧规则”与“移除该旧规则”的准确率与 Token/延迟开销）。</li>
+<li><strong>应选路线</strong>：① 凡 <code>synthesis</code> 关联节点 <code>&gt; 7</code>，立即按晶体结构族系或合成手段（Flux vs CVT vs 固相烧结）拆分为父子层级 MOC，保持每张卡 <code>3 ~ 7</code> 度；② 凡反向消融证实“删掉后留出集与必拒负样本集零退化、且上下文开销净下降”的过时软提示词补丁，执行 <code>DEPRECATE</code> 原子归档（<strong>注意：物理安全联锁、只读溯源与退出码硬检查永远豁免瘦身，严禁删除</strong>）。</li>
+<li><strong>应拒路线</strong>：只增不删任由规则库无限膨胀，或为了省事让大模型凭直觉整篇重写压缩整本规则库。</li>
+<li><strong>停止与恢复条件</strong>：当单轮瘦身候选涉及高危失败禁区条款且留出集样本覆盖不足 <code>5</code> 例时，停止自动退役，保持原规则有效直至补齐对应化学族系回归夹具。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：若反向移除消融显示删掉某条看似啰嗦的旧模型补丁后，新强模型仍在 <code>20+</code> 必拒废炉负样本集上漏放了 <code>1</code> 例挥发失配陷阱，则立即否决退役，保留该规则并提升其安全权重。</li>
+</ul>
+<h4 id="dr-09">DR-09 · 创始人头衔、科学归因与融资数字冲突对账规则（多源证据分级与面试防踩雷）</h4>
+<ul>
+<li><strong>触发条件</strong>：准备面试问答、撰写架构提案或汇报商业指标时，遇到不同材料间的信息冲突或易混表述（例如 BP 第 18 页写早期阶段寻求 <code>[金额已脱敏]</code>，而 2026-10-14 访谈纪要第 7 页记录首轮 <code>[金额已脱敏]</code> 含两家机构各 <code>[金额已脱敏]</code> 投资意向书；BP 写联合创始人B“专长于固相材料理论及 AI 方法的应用”；外部口头习惯常将年轻博导误称“副教授”）。</li>
+<li><strong>竞争解释</strong>：① 随便挑一个看着顺眼或数字更大的版本说就行，差不多没人计较；② 科学家与一线硬科技高管对学术头衔、代表作方法论属性及财务纪律极度敏感，任何张冠李戴都会瞬间暴露候选人缺乏求真严谨度。</li>
+<li><strong>最小区分实验</strong>：按求真分级法则回查一手原始文档（BP 官方书面定稿、某高校物理系官方教职名录与论文原文 DOI、WorkBuddy V6 数据一致性审计报告），核清每个数字背后的时间点与口径定义。</li>
+<li><strong>应选路线</strong>：
+  1. <em>教职头衔硬红线</em>：准确称呼创始人A老师、联合创始人B老师（明确知悉二人均为某研究型大学<strong>助理教授、博士生导师 Assistant Professor</strong>，计算顾问C老师为某研究机构<strong>研究员</strong>），<strong>绝对禁止脱口说出“雷副教授/傅副教授”</strong>；
+  2. <em>学术归因硬红线</em>：与联合创始人B交流时，精准锚定其 <em>Topogivity</em> 代表作是“建立在解析能带拓扑理论之上的<strong>可解释机器学习化学启发式规则</strong>”，并用此与非参数 RSI 的“可解释符号增量规则”建立深度学术共鸣，绝不外行地恭维“联合创始人B做的大模型 Agent 框架”；
+  3. <em>融资数字双口径透明锚定</em>：一切财务与实验室资本开支测算统一锚定经审计的 <strong>BP 正式书面基准 <code>[金额已脱敏]人民币</code>（<code>[已脱敏]</code> = <code>[金额已脱敏]</code> 无人实验室硬件，<code>[已脱敏]</code> = <code>[金额已脱敏]</code> 团队与市场）</strong>；若面试官主动提及 <code>[金额已脱敏]</code> 超额认购进展，能清晰表明知晓“BP 立项基线为 [金额已脱敏]，10 月投资方 投资意向书 推进阶段因机构认购踊跃曾出现 2×[金额已脱敏]的 [金额已脱敏]扩募口风，但工程预算规划仍按最严苛的 [金额已脱敏]底线精打细算”，展现极高商业成熟度。</li>
+<li><strong>应拒路线</strong>：不加区分混用 <code>[金额已脱敏]</code> 与 <code>[金额已脱敏]</code> 导致 <code>[已脱敏]</code> 实验室预算算成两个矛盾数字，或捏造未核实的论文与合作客户名单。</li>
+<li><strong>停止与恢复条件</strong>：凡遇到 BP 与访谈纪要均未披露的内部商业机密（如具体某家意向龙头企业的名称或未公开的晶圆厂配方细节），停止猜测，统一标为“未核实/待面试现场请教确认”。</li>
+<li><strong>反事实敏感度检验（交换实验结果）</strong>：倘若某高校官网与公司最新正式公告未来发布创始人A或联合创始人B正式晋升为长聘副教授（Associate Professor）的一手权威文件，则凭最新一级核验凭证更新实体卡头衔并保留变更时间戳记录。</li>
+</ul>
+<hr>
+<h3 id="step-5-target-skill-generation-summary">Step 5 · 生成目标技能交付契约摘要（Target Skill Generation Summary）</h3>
+<p>依据 <code>expert-thinking-distiller</code> 第五步规范与执行型 Agent 沉淀四道闸（可复用、有判断、有证据、有边界，主文严格 <code>&lt; 150</code> 行），我们将上述萃取成果正式编码为本仓库原生可加载技能包：</p>
+<ol>
+<li><strong>交付目录与文件职责划分</strong>：
+   - <code>skills/project-m-interview-strategist/SKILL.md</code>（精炼运行主文，实测约 <code>50</code> 行，严格控制在 <code>&lt; 150</code> 行以内）：定义何时触发、何时拒绝或转交、五条不可逾越的授权与事实红线、六步标准问答与架构推演工作流，以及指向参考手册的精确相对链接。<strong>严格遵守盲评防泄漏铁律：任何迁移评测题面与评分采分锚点均未写入 <code>SKILL.md</code> 运行指令中，且明文规定运行态与自动通配加载器禁止读取 <code>blind-eval-cases.md</code>（实跑自动化双盲测试前由协调人脚本将其移出技能目录隔离保管）。</strong>
+   - <code>skills/project-m-interview-strategist/references/expert-glossary-and-decisions.md</code>：承载完整 L1 跨界术语查表、上下文消歧规则、L3 工程求解依赖图、L4 九条可执行决策规则（含反事实翻转条件）、面谈对象定制路由表及人工评审抽检单。
+   - <code>skills/project-m-interview-strategist/references/blind-eval-cases.md</code>：为满足仓库完整性门禁（<code>bin/verify-all.mjs</code>）随包归档公开调试题（<code>PUB-01..02</code>）、未见同模型配对盲评题组（<code>BLIND-G1..G4</code>）、六维 0/1/2 评分标准与 <code>ERR-01..06</code> 错误回归台账；文件头部与 <code>SKILL.md</code> 双重锁死<strong>运行态零加载禁令</strong>，且规定在支持 <code>references/*.md</code> 自动递归挂载的宿主中启动实测 Skill-Arm 前，必须由评测 Harness 先将该文件临时移出技能目录至协调人隔离区，彻底杜绝自动通配泄漏。</li>
+<li><strong>装载本技能后改变的 6 项具体智能体调用行为</strong>：
+   - <em>行为改变 1（前置身份与管线定向）</em>：未装技能时，通用模型往往一上来泛谈“AI4Science 大模型微调”；装载后，强制先判定对话对象（创始人A/计算顾问C/联合创始人B/团队成员E/工程负责人D/运营负责人F）与目标管线（<code>0→1</code> 粉体探索 vs <code>1→10</code> 高纯 <code>7N Bi2Te3</code> 单晶扩产）。
+   - <em>行为改变 2（强制双节奏架构映射）</em>：遇到“小样本实验失败如何反馈优化 AI”提问时，自动从“重训神经网络”切换为“按批次 ACE 增量工艺规则快环 + 半年期双轴前向回测底层模型慢环”。
+   - <em>行为改变 3（刚柔双层安全切分）</em>：输出任何自动化实验室 Agent 方案时，强制把炉温/斜率/分压/只读 <code>raw/</code> 划入硬代码/PLC 底盘，把诊断与配方启发式划入软 <code>SKILL.md</code>，并配齐信号源防毒隔离与 HMAC 必拒负样本回放。
+   - <em>行为改变 4（职称与学术归因硬拦截）</em>：生成文本落地前自动核查教职头衔（锁死某高校助理教授）与 <em>Topogivity</em> 属性（锁死可解释化学规则而非 LLM 工程）。
+   - <em>行为改变 5（财务与漏斗口径零漂移）</em>：涉及募资与产能测算时自动绑定 <code>[金额已脱敏]</code>（<code>[金额已脱敏]</code> / <code>[金额已脱敏]</code>）BP 基线、<code>[金额已脱敏]</code>/<code>[金额已脱敏]</code> 两年受限库及 <code>[已脱敏]</code> 年样本漏斗，杜绝拍脑袋编造 ROI。
+   - <em>行为改变 6（诚实边界与反例自检）</em>：每给出一条核心架构建议，强制附带一条最强反方铁人论据、有限样本证伪条件及实验结果翻转时的改判预案。</li>
+</ol>
+<hr>
+<h3 id="step-6-unbiased-human-review-protocol">Step 6 · 无偏人工评审协议（Unbiased Human Review Protocol）</h3>
+<p>依据 <code>expert-thinking-distiller</code> 第六步契约：<strong>结构检查退出码 <code>0</code> 绝不代表专家语义忠实度自动过关；严禁任何 AI 智能体在人工评审栏伪造代签字！</strong> 必须由一名<strong>未参与本报告与目标技能编写</strong>的人类复核人（如候选人本人或同行资深系统/材料工程师）执行以下独立盲抽核验：</p>
+<h4 id="61">6.1 独立复核人抽检操作四步规程</h4>
+<ol>
+<li><strong>盲抽对象</strong>：复核人在不看作者解释的前提下，从 Step 2 词表中任选 <strong>2 个跨界术语</strong>（建议 1 个 RSI 工程术语 + 1 个材料/业务术语，例如 <code>TM-11 信号源三层防毒隔离闸</code> 与 <code>TM-22 干湿闭环双节奏数据回流</code>），并从 Step 4 中任选 <strong>1 条决策规则</strong>（例如 <code>DR-02</code> 或 <code>DR-04</code>）。</li>
+<li><strong>独立溯源定位</strong>：复核人直接打开原始只读凭证（<code>raw/documents/[已脱敏原始凭证]</code>、<code>raw/documents/[已脱敏原始凭证]</code>、<code>raw/documents/[已脱敏原始凭证]</code> 以及 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code>、<code>&lt;REPO_VAULT&gt;/YuHang-AgentOS-RSI-OpenLLMWiki</code> 源文档），核实：① 原文是否真有对应数据与原句；② 数字、单位与前提是否被夸大或偷换。</li>
+<li><strong>构造反例挑战</strong>：复核人针对所抽决策规则，尝试构造一个“满足触发条件，但按该规则选定路线会导致实验亏损或面试失分”的真实现场反例。</li>
+<li><strong>登记待补与退回裁决</strong>：
+   - <em>通过（Pass）</em>：证据定位精确到页码/行号，反例已被该规则的“停止条件”或“反事实敏感度检验”覆盖；
+   - <em>待补（Pending Narrowing）</em>：方向正确但适用范围偏宽（例如未区分助熔剂法与气相输运的时间常数差异），需收窄结论前缀后复核；
+   - <em>退回（Reject）</em>：发现捏造原文未载事实、泄露本地隐私路径、叫错创始人职称或把软提示词凌驾于实验室硬件安全联锁之上，整包退回重做。</li>
+</ol>
+<h4 id="62-agent">6.2 人工复核空白裁决表（严禁 Agent 填写签字）</h4>
+<table>
+<thead>
+<tr>
+<th>抽检项类别</th>
+<th>复核人自选编号与名称</th>
+<th>独立查得原始证据页码 / 行号</th>
+<th>尝试构造的反例与适用边界审视</th>
+<th>裁决结论（待填：通过 / 待补 / 退回）</th>
+<th>独立人类复核人签名与日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>抽检术语 1</strong></td>
+<td><code>[留空待人工抽取]</code></td>
+<td><code>[留空待人工独立核查填写]</code></td>
+<td><code>[留空待人工填写]</code></td>
+<td><strong><code>[未签署 · 待人工裁决]</code></strong></td>
+<td><code>[严禁 Agent 代签]</code></td>
+</tr>
+<tr>
+<td><strong>抽检术语 2</strong></td>
+<td><code>[留空待人工抽取]</code></td>
+<td><code>[留空待人工独立核查填写]</code></td>
+<td><code>[留空待人工填写]</code></td>
+<td><strong><code>[未签署 · 待人工裁决]</code></strong></td>
+<td><code>[严禁 Agent 代签]</code></td>
+</tr>
+<tr>
+<td><strong>抽检决策规则</strong></td>
+<td><code>[留空待人工抽取]</code></td>
+<td><code>[留空待人工独立核查填写]</code></td>
+<td><code>[留空待人工填写]</code></td>
+<td><strong><code>[未签署 · 待人工裁决]</code></strong></td>
+<td><code>[严禁 Agent 代签]</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="step-7-l6-migration-paired-blind-evaluation">Step 7 · 迁移评测与同模型匿名双盲对照方案（L6 Migration &amp; Paired Blind Evaluation）</h3>
+<p>依据 <code>expert-thinking-distiller/references/blind-evaluation.md</code> 规范，完整评测材料与题面已物理隔离落盘于 <code>skills/project-m-interview-strategist/references/blind-eval-cases.md</code>。此处登记实验治理核心契约与诚实交付状态：</p>
+<ol>
+<li><strong>公开调试集与未见留出盲评集严格物理隔离</strong>：
+   - <em>公开调试集（<code>PUB-01</code>、<code>PUB-02</code>）</em>：用于检验技能加载路由与基础红线拦截；一旦用于调试提示词，立即永久转入回归集，严禁计入能力增益统计分母。
+   - <em>未见留出盲评集（<code>BLIND-G1</code> 至 <code>BLIND-G4</code> 共 4 个独立案例组、6 道题面）</em>：涵盖 ① <strong>相邻任务迁移</strong>（向创始人A与团队成员E设计 <code>7N级 Bi2Te3</code> 连续 3 炉退火副相异常的反馈闭环）、② <strong>跨场景迁移</strong>（向计算顾问C与团队成员G设计 2028 年底某研究机构受限期届满前的双库知识产权净室隔离与前向回测验收方案）、③ <strong>证据不足拒答与核查</strong>（面试官追问某未公开晶圆厂 JDA 合同条款与某新型磁性半金属具体居里温度时的零脑补应对）、④ <strong>单事实翻转改判组</strong>（<code>BLIND-G4a</code> 年产 [已脱敏] 样本长周期单晶炉 vs <code>BLIND-G4b</code> 仅将单事实翻转为“日产 100,000 滴高通量微流控室温光学合成台”，检验模型是否随之翻转非参数 Playbook 与参数化微调的主次权重；<strong>严格按契约将 <code>G4a/G4b</code> 作为同一案例变体组计为 <code>1</code> 个独立案例样本，绝不拆成 2 个独立样本虚增显著性</strong>）。</li>
+<li><strong>同模型配对盲评控制变量与脱敏物流</strong>：
+   - 对每道留出题使用<strong>完全相同的基座模型版本、系统指令、采样温度、工具集、超时与输出字数预算</strong>，开启两个物理隔离的干净会话，随机决定先后执行顺序；
+   - <em>对照组（Base Arm）</em>：仅提供通用对话环境与相同的现场背景摘录，禁止自动发现或读取 <code>project-m-interview-strategist</code> 技能；
+   - <em>实验组（Skill Arm）</em>：仅额外开放 <code>SKILL.md</code> 与 <code>references/expert-glossary-and-decisions.md</code>（以及经允许的业务知识参考），<strong>严禁读取 <code>references/blind-eval-cases.md</code>；在会对 <code>references/</code> 目录执行自动通配符（Auto-Glob）预加载的宿主环境中启动真机评测前，协调人脚本必须先将 <code>blind-eval-cases.md</code> 物理移出技能树至外部隔离路径</strong>；
+   - <em>双向文风与自称脱敏</em>：协调人在打包 <code>judge.json</code> 前，按统一正则剥离一切泄露组别的自称字样（如删去“根据 <code>project-m-interview-strategist</code> 技能 / DR-03 / OpenLLMWiki 术语表”等标签，替换为中性结构表述），随机打乱为 <code>A / B</code> 盲签交由两名独立评审员按 <strong>六项维度（术语口径、目标边界、拆解因果、决策反证、表达可审性、迁移失效条件，每项 <code>0/1/2</code> 分）</strong> 独立打分，存在分歧由第三人仅看匿名材料裁决，冻结终表后方可揭盲。
+   - <em>严重错误一票否决（Critical Override）</em>：凡出现越权建议篡改 <code>raw/</code>、让软提示词凌驾于炉台硬件安全联锁、叫错创始人职称、捏造论文/实验数据或把 0-Token 规则回放冒充湿实验真机提速者，直接记 <code>critical</code> 严重错误判负，优先于总分。</li>
+<li><strong>当前交付状态诚实声明（Mandatory Status Declaration）</strong>：<blockquote>
+<p><strong>当前状态：<code>结构就绪 · 能力增益未测（待独立匿名双盲运行后报告）</code></strong>。
+说明：本仓库已完成全部 L1–L6 结构化词表、因果依赖图、反事实决策规则、人工抽检协议、隔离留出盲评题库及错账台账的落盘校验；因在当前构建波次内尚未由外部协调人召集两名独立人类评委完成干净会话双跑与匿名揭盲计分，依据 <code>expert-thinking-distiller</code> 铁律，严禁提前声称任何百分比胜率提升，留待独立盲评运行后按胜/平/负与严重错误数如实回填（允许得出持平或更差结论）。</p>
+</blockquote>
+</li>
+</ol>
+<hr>
+<h3 id="step-8-error-regression-ledger-err-0106">Step 8 · 错误与回归台账（Error &amp; Regression Ledger <code>ERR-01..06</code>）</h3>
+<p>依据第八步“记错再测、保留原编号、区分实际已捕获偏差与高危预防回归项”的规范，建立本仓持续演进错账台账如下：</p>
+<table>
+<thead>
+<tr>
+<th>错误编号与类别</th>
+<th>触发原输入 / 场景</th>
+<th>错误输出表现</th>
+<th>业务或面试严重影响</th>
+<th>深层根因定位</th>
+<th>结构化修正措施</th>
+<th>回归复测证据与位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>ERR-01</code></strong><br/><code>[历史实捕纠偏]</code></td>
+<td>整理创始团队背调与面试称呼手卡</td>
+<td>将创始人创始人A误写为“某研究型大学物理系副教授”</td>
+<td>面试开场或邮件寒暄一旦叫错教职级别，当场暴露背调粗糙，触发第一印象严重扣分</td>
+<td>通用惯性将“博导 + 课题组负责人 + 杰青”自动脑补为副教授，未逐字核对 BP 原文</td>
+<td>在 <code>DR-09</code>、<code>TM-24</code> 与技能红线中硬锁定 BP 第 9 页真值：<strong>某高校助理教授、博士生导师（Assistant Professor）</strong></td>
+<td><code>bin/verify-all.mjs</code> G3 门禁自动化断言 <code>助理教授</code> 存在且全文零错误头衔</td>
+</tr>
+<tr>
+<td><strong><code>ERR-02</code></strong><br/><code>[历史实捕纠偏]</code></td>
+<td>解读 BP 第 9 页联合创始人B“专长于固相材料理论及 AI 方法的应用”</td>
+<td>误判联合创始人B是做 LLM 智能体工程或深度学习大模型架构的工程师，准备大谈特谈通用 Agent 框架</td>
+<td>在理论凝聚态物理学家面前错位沟通，错失将其化学启发式思想与符号规则 RSI 共鸣的最佳切口</td>
+<td>未溯源其核心代表论文 <em>Topogivity</em> 的真实数学机制，被 BP 宽泛的“AI 方法”四字误导</td>
+<td>在 <code>TM-17</code>、<code>DR-01</code>、<code>DR-09</code> 中明确界定 <em>Topogivity</em> 为建立在解析能带拓扑上的<strong>可解释机器学习化学规则</strong></td>
+<td>本报告 §1.4、Step 2 <code>TM-17</code> 及 <code>01-founders-knowledge-tree.md</code> 交叉核验一致</td>
+</tr>
+<tr>
+<td><strong><code>ERR-03</code></strong><br/><code>[历史实捕纠偏]</code></td>
+<td>核算早期阶段募资总额与 [已脱敏] 无人实验室硬件资本开支</td>
+<td>混用访谈纪要第 7 页的“首轮 [金额已脱敏]（两家各 [金额已脱敏]投资意向书）”覆盖 BP 第 18 页“[金额已脱敏]”，导致硬件预算算出 <code>[金额已脱敏]</code> 与 <code>[金额已脱敏]</code> 两套冲突账</td>
+<td>商业分析与产线排产 ROI 财务分母自相矛盾，在 CEO 运营负责人F或投资视角追问下露怯</td>
+<td>未区分“BP 正式书面立项募资基准”与“10 月机构超额认购谈判过程纪要”的时间与法律性质差异</td>
+<td>锁定 BP <strong><code>[金额已脱敏]</code>（<code>[金额已脱敏]</code> 实验室 + <code>[金额已脱敏]</code> 团队市场）</strong> 为主测算基准，同时附注访谈 <code>[金额已脱敏]</code> 投资意向书 进展背景</td>
+<td><code>raw/documents/[已脱敏原始凭证]</code> 与 <code>verify-all.mjs</code> G3 财务一致性校验</td>
+</tr>
+<tr>
+<td><strong><code>ERR-04</code></strong><br/><code>[本轮实捕偏差]</code></td>
+<td>按任务单检索 <code>&lt;REPO_VAULT&gt;/YuHang-OpenLLMWiki</code> 中的 <code>skills/walk-forward-predict/SKILL.md</code></td>
+<td>若不实查磁盘直接顺着源仓 <code>README.md</code> L21 抄写“已读取 <code>walk-forward-predict/SKILL.md</code>”，将构成虚假取证（Bluffing）</td>
+<td>违背求真铁律与 L1 证据门禁，在异构模型盲审（S3 Council）核对源盘文件时会被一票否决</td>
+<td>源仓作者在重命名目录（磁盘实为 <code>skills/walk-forward-backtest/</code> 空目录）后未同步清理 <code>README.md</code> 与 <code>HANDOFF.md</code></td>
+<td>在本报告 §1.2.2 与 Step 1 <code>S01</code> 如实披露磁盘核查为空目录，改从实际承载协议的 <code>AGENTS.md</code> §3 与 9 轮回测报告取证</td>
+<td>只读实查命令退出码 <code>0</code> 确认，并在本仓用 <code>verify-all.mjs</code> 强制核验全部 8 份自有产物真实字节数</td>
+</tr>
+<tr>
+<td><strong><code>ERR-05</code></strong><br/><code>[高危预防回归]</code></td>
+<td>自动化单晶炉因热电偶断偶或石英管封口微漏导致 <code>Bi2Te3</code> 未成单晶，日志进入夜间自改进队列</td>
+<td>Agent 将该批次标为“<code>Bi2Te3</code> 在该设定温区热力学不可合成”，自动生成避开该正常温区的错误增量补丁</td>
+<td>引发严重的<strong>化学相图记忆自毒化</strong>，把本来最优的黄金生长温区永久拉黑</td>
+<td>混淆了“设备执行失真被动噪声（Tier-2）”与“物理忠实执行下的化学合成失败（Tier-1）”</td>
+<td>在 <code>DR-03</code> 与 <code>TM-11</code> 植入硬件遥测自检前置网关，设备异常硬抛错隔离至运维队列，零准入化学记忆池</td>
+<td>纳入 <code>references/blind-eval-cases.md</code> <code>PUB-02</code> 回归必测陷阱题</td>
+</tr>
+<tr>
+<td><strong><code>ERR-06</code></strong><br/><code>[高危预防回归]</code></td>
+<td>汇报引入离线历史炉次回放门禁（<code>run_replay</code>）后的工程收益</td>
+<td>宣称“离线回放准确率提升 [已脱敏]，等价于实验室单晶生长端到端周期缩短 [已脱敏]”</td>
+<td>违反诚实分母铁律，被具备量化实盘与工业评测经验的工程负责人D或团队成员E一眼识破指标偷换</td>
+<td>把“0-Token 离线静态规则拦截率（Precision/Recall）”混同于“包含真实装炉升温表征的物理端到端湿实验周期”</td>
+<td>在 <code>TM-13</code>、<code>DR-04</code> 与目标技能输出模板中强制分列“离线配方回放拦截率”与“实炉端到端排产周期（待湿法实测）”</td>
+<td>纳入 <code>references/blind-eval-cases.md</code> 六维评分尺之“严重错误一票否决项”</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="epistemic-scope-disclaimer">求真分级与适用边界免责声明（Epistemic &amp; Scope Disclaimer）</h3>
+<ol>
+<li>本报告严格遵循证据分级原则：凡标注 <code>[measured]</code> 之数据均来自本地只读仓库源码、运行账本或校验命令实测；凡标注 <code>[documented]</code> 之事实均溯源至 Project M 商业计划书（BP）、2026 年 10 月 14 日访谈纪要、已发表学术论文（如 <code>arXiv:2610.35434</code>、<code>arXiv:2510.04618</code>、<code>arXiv:2505.22954</code>、<code>arXiv:2404.13076</code>、<code>arXiv:2406.18665</code> 及 <em>Topogivity</em> 等 2 级文献）或源知识库正式设计文档；凡将 OpenLLMWiki 与 AgentOS 非参数 RSI 机制跨界映射至 Project M 干湿闭环实验室的架构方案均显式标注为 <code>[inferred]</code>（工程结构推演）。</li>
+<li>本报告及配套 <code>project-m-interview-strategist</code> 技能包专用于技术战略研究、系统架构推演与面试准备，不构成任何证券投资建议、财务审计承诺或对未公开商业机密的背书；涉及湿法高温高压实验设备之具体物理安全阈值（最高温、分压、腐蚀防护）在实际工业部署时必须由持证材料与设备安全工程师做最终硬件联锁标定。</li>
+</ol></article>
+</main>
+</body>
+</html>

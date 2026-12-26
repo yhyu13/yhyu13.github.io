@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>UE4 确定性出包有向无环图与增量门禁治理 (UE4 Deterministic Packaging DAG &amp; Incremental Gate Governance) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Entity 卡</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>UE4 确定性出包有向无环图与增量门禁治理 (UE4 Deterministic Packaging DAG &amp; Incremental Gate Governance)</h1>
+  <p class="details-inline">来源：entity/ue4-packaging-deterministic-dag.md</p>
+  <div class="meta-box"><div><strong>title</strong>：UE4 确定性出包有向无环图与增量门禁治理 (UE4 Deterministic Packaging DAG &amp; Incremental Gate Governance)</div><div><strong>confidence</strong>：[measured]</div><div><strong>layer</strong>：entity</div><div><strong>category</strong>：engineering</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：ue4-packaging-deterministic-dag</div><div><strong>sources (2)</strong>：2 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#ue4">UE4 确定性出包有向无环图与增量门禁治理</a><ul>
+<li><a href="#_1">核心命题与定义</a></li>
+<li><a href="#_2">证据与溯源</a></li>
+<li><a href="#_3">铁人反方辩护与失效边界</a></li>
+<li><a href="#_4">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p><em>UE4 确定性出包有向无环图（Deterministic Packaging DAG）</em>，是指将原本长达数小时、横跨多台构建机与异构编译器的商业级虚幻引擎（Unreal Engine 4）资产构建与打包流水线，从脆弱的线性批处理脚本改造为<em>节点输入可哈希、无变更分支可短路跳过、缓存失效可归因、产物字节可对账</em>的有向无环图编排系统。</p>
+<p>在大型跨平台游戏工业管线中，一次完整出包必须依次跨越头文件反射代码生成（UHT）、C++ 引擎与项目模块编译（Build）、多平台资产烘焙（Cook，即将编辑器原始资产转化为目标硬件平台专用的二进制序列化包）、分布式着色器编译（Shader Compile）、纹素块压缩（如移动端 ASTC 贴图压缩）、加密归档封包（UnrealPak）以及清单完整性核验（PakVerify）。这一结构在工程拓扑上与 Project M 的干湿闭环材料发现管线——从化学式快速初筛、高通量第一性原理密度泛函计算（DFT）、相场或热力学配方推演，直到多温区单晶炉合成与物相输运表征——具有严格的一阶同构关系 [来源: 1级-raw/documents/[已脱敏原始凭证]]。两者的核心矛盾都不是「单点算法能不能跑通」，而是当单次全链路运行横跨数十分钟至数十小时、中间缓存状态重达数百吉字节（GiB）时，如何用确定性门禁阻止上游微小配置漂移引发下游雪崩式重算，并在局部节点挂死或过滤失真时保持<em>失败即阻断（Fail-Closed）</em>的可审计性。</p>
+<table>
+<thead>
+<tr>
+<th>管线治理维度</th>
+<th>传统脆弱脚本管线表现</th>
+<th>确定性 DAG 与门禁治理契约</th>
+<th>关键可观测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拓扑调度与启动开销</td>
+<td>多个无界面批处理子命令（cmdlet）反复冷启动引擎进程</td>
+<td>同生命周期批处理合并（<code>7 -&gt; 1</code> 启动融合）</td>
+<td>引擎重复初始化次数与净省墙钟分钟数</td>
+</tr>
+<tr>
+<td>变更传播与跳步判定</td>
+<td>不分改动性质一律跑全量编译，或凭空列表盲目跳步</td>
+<td>基于变更集（CL）文件血缘与阶段证据的短路门禁</td>
+<td>合法跳过率与漏烘假绿数（目标为 <code>0 次</code>）</td>
+</tr>
+<tr>
+<td>增量缓存（<code>-iterate</code>）确定性</td>
+<td>宿主机无关线程参数改动静默触发全量清库重烘</td>
+<td>外层调度与内层烘焙双层 INI 白名单及注册表版本对账</td>
+<td>增量缓存命中率与非预期清库次数</td>
+</tr>
+<tr>
+<td>分布式长耗时任务探活</td>
+<td>高并发下进程静默挂死数小时无报错、不进失败统计</td>
+<td>冻结时长（<code>FrozenSec</code>）结合在途并发与远端回传双轴熔断</td>
+<td>有效卡死识别延迟与误杀正常编译率</td>
+</tr>
+<tr>
+<td>终端产物完整性核验</td>
+<td>仅凭子进程退出码 <code>0</code> 或日志尾部完成字样即宣告成功</td>
+<td>分离块写入序哈希（<code>CookedHash</code>）与字节偏移间隙守恒对账</td>
+<td>字节级复现一致性与漏边检出率</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">证据与溯源</h2>
+<p>以下工程实测数据全部提炼自商业级跨平台项目 <code>&lt;UE4_PACK_PIPELINE&gt;</code> 的生产出包日志、自动化门禁回放与源码级取证（均隐去内部服务器路径与账号信息，保留真实测量口径）：</p>
+<ol>
+<li><em><code>179 条</code> 出包遥测分步诊断与 <code>60 分钟</code> SLA 削峰（<code>[measured]</code> -&gt; <code>[inferred]</code>）</em>：拉取连续 <code>179 条</code> 真实打包记录，将「仅改 Lua 脚本或配表」与「含美术资产变更」两条业务路径按子步骤拆解耗时基线。实测定位含美术资产出包的平均墙钟耗时达 <code>62 分钟</code>（<code>[measured]</code>），突破团队设定的 <code>60 分钟</code> 交付红线；同时识别出老旧构建节点硬件配置差异会单独拖慢 <code>15 分钟</code>（<code>[measured]</code>）。基于遥测分布锁定 5 项高收益改造点，测算组合落地后可将平均墙钟耗时压降至约 <code>45 分钟</code>（<code>[inferred]</code>）。</li>
+<li><em><code>7 -&gt; 1</code> 引擎批处理子命令（cmdlet）合并（<code>[measured]</code>）</em>：热更出包原先需要连续启动 <code>7 次</code> 引擎无界面批处理进程，每次仅加载核心模块与反射注册表就要空耗 <code>20 余秒</code>（<code>[measured]</code>）。通过重构合并为单次引擎生命周期内顺序执行全部子任务，直接消除 <code>6 次</code> 冗余冷启动，单次出包稳定节省约 <code>3 分钟</code>（<code>[measured]</code>）。</li>
+<li><em>基于变更集（CL）差异的 <code>5 分钟</code> 构建跳过与防假绿准入（<code>[measured]</code>）</em>：建立变更路径分类器，当提交仅涉及无需烘焙的 Lua 脚本或数据配表时，确定性跳过耗时约 <code>5 分钟</code> 的引擎构建步骤（<code>[measured]</code>）。更关键的是在受控回放中发现了「写入器过滤与消费者判据错位」陷阱：<code>200 条</code> 原始变更路径经上游发布写入器过滤非编辑器路径后剩 <code>181 条</code>，其中 <code>5 个</code> 测试区间输出合法空数组 <code>files=[]</code> 且标记 <code>is_data_valid=true</code>（<code>[measured]</code>）。门禁明确立法：<em>非空变更区间的过滤后空列表绝不等于无变更证明</em>，必须区分「缺计数、错误计数与全量无变更证明」，防止移动 UI 映射表等边界改动被误跳过。</li>
+<li><em><code>K1–K10</code> 十项重烘指标、<code>8 倍</code> 着色器去重核验与卡死双轴归因（<code>[measured]</code>）</em>：建立 <code>K1–K10</code> 共 <code>10 个</code> 增量重烘（Recook）量化指标。针对着色器（Shader）编译慢的直觉怀疑，实测核验底层去重率已达 <code>8 倍</code>（<code>[measured]</code>），证明低层哈希去重已相当干净，真正高收益方向是削减上游材质变体组合数与拆解贴图压缩耗时。在分布式着色器卡死排查中，通过三组同源日志横向对照——Windows 节点（<code>127.91 GB</code> 内存，峰值 <code>291,281 个</code> 任务，最长冻结 <code>2,495.6 秒</code> 后恢复成功）、Android 异常节点（<code>63.92 GB</code> 内存，峰值 <code>653,868 个</code> 任务、<code>56,521 个</code> 在途任务，冻结 <code>13,638 秒</code> 后被迫中止）与 Android 中间对照点（峰值 <code>87,518 个</code> 任务，最长冻结 <code>660.2 秒</code> 后成功跑完）——推翻了「任务积压高就会死」的粗糙猜测，钉死<em>高着色器积压叠加远端分布式加速节点不回传结果</em>才是致命组合，并确立 <code>FrozenSec &gt; 900 秒</code> 为可干预卡死阈值（<code>&lt; 300 秒</code> 归为正常编译停顿）。</li>
+<li><em><code>-iterate</code> 增量确定性、INI 双层白名单与传递依赖对账（<code>[measured]</code>）</em>：
+   - <em>无关配置污染阻断</em>：在 Android 增量烘焙回放中，实测宿主机仅将着色器空闲工作线程参数 <code>NumUnusedShaderCompilingThreads</code> 从 <code>16</code> 调为 <code>17</code>，即在第 <code>7,187 行</code> 与 <code>7,194 行</code> 日志触发 <code>invalidating cook</code> 与 <code>clearing all cooked content</code>，导致增量缓存全量作废但进程仍返回退出码 <code>0</code>（<code>[measured]</code>）；同时查实外层自动化工具（UAT）与内层烘焙进程分别读取不同命名的白名单开关，单查外层命令行字符串会产生严重漏检。
+   - <em>传递硬引用与字节级守恒核验</em>：在三层蓝图硬引用链（<code>A &lt;- B &lt;- C</code>，仅 <code>A</code> 直接导入新增反射属性的 C++ 类）实验中，证明仅按直接导入匹配会漏烘中间包 <code>B</code>，丢失两个各 <code>29 字节</code> 的浮点属性字段（<code>[measured]</code>）；在分离烘焙哈希核验中，证实必须严格按引擎落盘顺序（<code>.ubulk</code> 批量数据先于 <code>.umap</code> 包头与 <code>.uexp</code> 导出表）拼接计算 MD5 才能对齐注册表 <code>CookedHash</code>；在封包体积对账中，通过逐条累加 <code>275 条</code> 清单偏移间距（<code>63,179 字节</code>）与末条尾距（<code>39,924 字节</code>），精确闭合了清单合计（<code>244,203,524 字节</code>）与物理包大小（<code>244,306,627 字节</code>）之间 <code>103,103 字节</code> 的口径差；并在 iOS 着色器剥离门禁中用集合守恒式 <code>14,472 = 2,200 + 12,272</code>（交集为 <code>0</code>）钉死门禁误读增量目录（仅 <code>89 条</code>）导致的 <code>14,383 条</code> 假红误报（<code>[measured]</code>）。</li>
+</ol>
+<h2 id="_3">铁人反方辩护与失效边界</h2>
+<p><em>最强反方辩护（Steelman）</em>：游戏引擎出包处理的是高度确定性的数字文件（C++ 源码、纹理像素、网格顶点），只要锁定编译器版本、随机种子与 INI 配置，理论上可以逼近比特级确定性复现；然而 Project M 面对的无机单晶生长与高温固相合成属于连续非线性热力学与动力学过程 [来源: 1级-raw/documents/[已脱敏原始凭证]]，石英安瓿内微克级挥发分损耗、高纯原料批次间百万分之一（ppm）级杂质谱波动、炉膛热电偶老化漂移都会导致同配方长出杂相（副相），因此数字编译管线的确定性 DAG 经验无法直接消除湿法物理世界的随机性。</p>
+<p><em>失效边界与辩证回应</em>：
+1. <em>物理偶然成核随机性（Aleatoric Variance）不可消除，但数字与控制侧的人为漂移必须先清零</em>：必须严正划清数字编译与湿法长晶的物理边界——即便所有输入血缘哈希与温控回读曲线 100% 一致，助熔剂法（Flux）或化学气相输运（CVT）中的自发成核涨落、局部过饱和度微扰与孪晶连生仍具有不可约化的偶然随机性（Aleatoric Nucleation Variance），因此湿法血缘哈希锁定的是<em>条件概率分布的输入前态</em> $P(\text{物相与单晶品质} \mid \text{ProvenanceHash})$，而非像 UE4 <code>CookedHash</code> 那样承诺单次产物的确定性恒等。但恰恰因为存在天然成核方差，如果上游 DFT 赝势参数、炉温下发指令与前驱体批次没有先锁定唯一血缘摘要，科学家便永远无法区分「真实的随机成核/相边界」与「人为改错脚本或配错原料」。同时，正因单次失败可能源于偶然成核坏运气，任何工艺窗口在被划入硬性死区黑名单前，必须经过至少 $k \ge 2$ 次独立炉次或平行安瓿复现确认。
+2. <em>适用边界</em>：当实验室仍处于每年仅手工尝试十余个样品的纯作坊探索期，重型 DAG 门禁的维护成本可能高于人工口头核对；一旦进入 Project M 规划的年产 <code>[已脱敏] 个</code> 湿法实验样本与 <code>20 万种</code> 高精计算库联动阶段 [来源: 1级-raw/documents/[已脱敏原始凭证]]，缺乏确定性 DAG 门禁将直接引发算力空转与实验台账失真。</p>
+<h2 id="_4">面试与决策挂钩</h2>
+<ul>
+<li><em>对接团队成员E博士（硬件工程与管线负责人，前相场模拟软件 <code>μ-PRO</code> 首席架构师）与工程负责人D（AI 工程负责人）</em>：直接展示「退出码为 <code>0</code> 不代表产物有效」的五态验证分类法（<code>pass / fail / invalid / unsupported / not_run</code>），说明如何把 UE4 中治理「宿主机参数微调静默清空缓存」和「<code>103,103 字节</code> 物理对账」的契约式工程纪律，平移到自动化炉台控制指令校验与表征数据入库守卫中 <a href="ue4-rsi-to-self-driving-crystal-lab-moc.html">详见综合卡</a>。</li>
+<li><em>对接计算顾问C研究员（数字世界总设计师）</em>：将 UE4 的「CL 差异前置跳步 + 传递依赖图传播 + <code>8 倍</code> 着色器去重」映射到高通量计算管线——在昂贵的含自旋轨道耦合（SOC）第一性原理计算前设置对称性与化学式前置门禁，并对上游赝势或紧束缚投影参数更新执行严格的下游传递失效重算 <a href="non-technical-operator-rsi-bridges-wetlab-automation.html">详见推论卡</a>。</li>
+</ul></article>
+</main>
+</body>
+</html>

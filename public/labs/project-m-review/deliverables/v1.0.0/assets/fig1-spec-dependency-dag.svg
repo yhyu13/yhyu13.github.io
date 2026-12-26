@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="62%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="50%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="critGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <pattern id="engGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.75"/>
+      <circle cx="0" cy="0" r="1.1" fill="#cbd5e1"/>
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="critShadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#d97706" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9.2 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <clipPath id="outerClip">
+      <rect x="14" y="14" width="1572" height="932" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect x="0" y="0" width="1600" height="960" fill="#eef2f6"/>
+  <g clip-path="url(#outerClip)">
+    <rect x="14" y="14" width="1572" height="932" fill="#f8fafc"/>
+    <rect x="14" y="98" width="1572" height="812" fill="url(#engGrid)"/>
+
+    <!-- Top Header Banner -->
+    <rect x="14" y="14" width="1572" height="84" fill="url(#headerGrad)"/>
+    <rect x="14" y="95" width="1572" height="3" fill="#0284c7"/>
+
+    <!-- Header Badge -->
+    <rect x="36" y="28" width="176" height="24" rx="12" fill="#0284c7" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1"/>
+    <text x="124" y="44" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#7dd3fc">FIG 01 · SPEC DAG</text>
+
+    <!-- Header Title & Subtitle -->
+    <text x="226" y="48" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Project M 规范与任务有向无环依赖图 (Spec Dependency DAG: T001 → T018)</text>
+    <text x="36" y="79" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" fill="#cbd5e1">1:1 严格对齐 specs/001-project-m-interview-wiki/tasks.md 与 bin/verify-all.mjs · 琥珀色高亮标注最长关键路径 (Critical Path)</text>
+
+    <!-- Right Canonical Tag -->
+    <rect x="1290" y="28" width="274" height="28" rx="6" fill="#0f172a" fill-opacity="0.55" stroke="#475569" stroke-width="1"/>
+    <text x="1427" y="46" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="600" fill="#e2e8f0">S0 → S1 → S2 → S3 → S4 | 18 Tasks</text>
+
+    <!-- Footer Bar -->
+    <rect x="14" y="910" width="1572" height="36" fill="#f1f5f9"/>
+    <line x1="14" y1="910" x2="1586" y2="910" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="36" y="932" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11.5" fill="#475569">图例:  ■ 深海蓝 #1e3a8a 规范/底座   ■ 科学青 #0284c7 研究/卡片/报告   ■ 翡翠绿 #059669 自动化验证门禁   ■ 琥珀金 #d97706 关键路径与异构盲审收敛</text>
+    <text x="1564" y="932" text-anchor="end" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11" fill="#64748b">Project M v1.0.0 · T013 · 1600x960 Vector DAG</text>
+  </g>
+  <rect x="14" y="14" width="1572" height="932" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <g>
+    <rect x="34" y="112" width="198" height="726" rx="10" fill="#f8fafc" fill-opacity="0.65" stroke="#0f172a" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="34" y="112" width="198" height="46" rx="10" fill="#0f172a"/>
+    <rect x="34" y="148" width="198" height="10" fill="#0f172a"/>
+    <rect x="44" y="121" width="36" height="26" rx="5" fill="#ffffff" fill-opacity="0.18"/>
+    <text x="62" y="139" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="13" font-weight="700" fill="#ffffff">S0</text>
+    <text x="87" y="134" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">立项与契约</text>
+    <text x="87" y="150" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" fill="#e2e8f0">Prompt-Pro &amp; Swarm Plan</text>
+  </g>
+  <g>
+    <rect x="268" y="112" width="544" height="726" rx="10" fill="#f0f9ff" fill-opacity="0.65" stroke="#0284c7" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="268" y="112" width="544" height="46" rx="10" fill="#0284c7"/>
+    <rect x="268" y="148" width="544" height="10" fill="#0284c7"/>
+    <rect x="278" y="121" width="36" height="26" rx="5" fill="#ffffff" fill-opacity="0.18"/>
+    <text x="296" y="139" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="13" font-weight="700" fill="#ffffff">S1</text>
+    <text x="321" y="134" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">8-Worker 并行研究 / 底座 / 语料 / 质检 / 图谱 (12 Tasks: T002..T013)</text>
+    <text x="321" y="150" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" fill="#e2e8f0">Zero-Write-Conflict Parallel Execution Wave</text>
+  </g>
+  <g>
+    <rect x="848" y="112" width="240" height="726" rx="10" fill="#f0fdf4" fill-opacity="0.65" stroke="#059669" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="848" y="112" width="240" height="46" rx="10" fill="#059669"/>
+    <rect x="848" y="148" width="240" height="10" fill="#059669"/>
+    <rect x="858" y="121" width="36" height="26" rx="5" fill="#ffffff" fill-opacity="0.18"/>
+    <text x="876" y="139" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="13" font-weight="700" fill="#ffffff">S2</text>
+    <text x="901" y="134" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">工作台与门禁</text>
+    <text x="901" y="150" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" fill="#e2e8f0">Workbench + Manuals + Gates</text>
+  </g>
+  <g>
+    <rect x="1122" y="112" width="210" height="726" rx="10" fill="#eff6ff" fill-opacity="0.65" stroke="#1e3a8a" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="1122" y="112" width="210" height="46" rx="10" fill="#1e3a8a"/>
+    <rect x="1122" y="148" width="210" height="10" fill="#1e3a8a"/>
+    <rect x="1132" y="121" width="36" height="26" rx="5" fill="#ffffff" fill-opacity="0.18"/>
+    <text x="1150" y="139" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="13" font-weight="700" fill="#ffffff">S3</text>
+    <text x="1175" y="134" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">三模型对抗盲审</text>
+    <text x="1175" y="150" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" fill="#e2e8f0">3-Model Blind Council</text>
+  </g>
+  <g>
+    <rect x="1368" y="112" width="198" height="726" rx="10" fill="#fffbeb" fill-opacity="0.65" stroke="#d97706" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="1368" y="112" width="198" height="46" rx="10" fill="#d97706"/>
+    <rect x="1368" y="148" width="198" height="10" fill="#d97706"/>
+    <rect x="1378" y="121" width="36" height="26" rx="5" fill="#ffffff" fill-opacity="0.18"/>
+    <text x="1396" y="139" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="13" font-weight="700" fill="#ffffff">S4</text>
+    <text x="1421" y="134" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">收敛与封板</text>
+    <text x="1421" y="150" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" fill="#e2e8f0">Convergence &amp; Seal</text>
+  </g>
+  <!-- DAG Dependency Edges -->
+  <g fill="none">    <path d="M 220 488 L 250 488" stroke="#0f172a" stroke-width="2.2"/>    <path d="M 250 218 L 250 758" stroke="#1e3a8a" stroke-width="2"/>    <path d="M 250 218 L 282 218" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrowNavy)"/>    <path d="M 250 326 L 282 326" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrowNavy)"/>    <path d="M 250 434 L 282 434" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrowNavy)"/>    <path d="M 250 542 L 282 542" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrowNavy)"/>    <path d="M 250 758 L 282 758" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrowNavy)"/>    <path d="M 220 488 L 250 488 L 250 650 L 282 650" stroke="#d97706" stroke-width="3" marker-end="url(#arrowAmber)"/>    <path d="M 520 218 L 554 218" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowCyan)"/>    <path d="M 674 262 L 674 280" stroke="#059669" stroke-width="2" marker-end="url(#arrowEmerald)"/>    <path d="M 520 326 L 554 326" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>    <path d="M 520 434 L 554 434" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowCyan)"/>    <path d="M 520 542 L 554 542" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowCyan)"/>    <path d="M 520 650 L 554 650" stroke="#d97706" stroke-width="3" marker-end="url(#arrowAmber)"/>    <path d="M 520 758 L 554 758" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrowCyan)"/>    <path d="M 824 218 L 824 758" stroke="#1e3a8a" stroke-width="2.2"/>    <path d="M 792 218 L 824 218" stroke="#1e3a8a" stroke-width="1.8"/>    <path d="M 792 326 L 824 326" stroke="#059669" stroke-width="1.8"/>    <path d="M 792 434 L 824 434" stroke="#1e3a8a" stroke-width="1.8"/>    <path d="M 792 542 L 824 542" stroke="#1e3a8a" stroke-width="1.8"/>    <path d="M 792 758 L 824 758" stroke="#1e3a8a" stroke-width="1.8"/>    <path d="M 824 470 L 858 470" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrowNavy)"/>    <path d="M 824 688 L 858 688" stroke="#059669" stroke-width="2" marker-end="url(#arrowEmerald)"/>    <path d="M 792 650 L 832 650 L 832 270 L 858 270" stroke="#d97706" stroke-width="3" marker-end="url(#arrowAmber)"/>    <path d="M 936 340 L 936 398" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowNavy)"/>    <path d="M 936 540 L 936 608" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>    <path d="M 1058 270 L 1078 270 L 1078 652 L 1060 652" stroke="#d97706" stroke-width="2.6" marker-end="url(#arrowAmber)"/>    <path d="M 1058 712 L 1104 712 L 1104 488 L 1130 488" stroke="#d97706" stroke-width="3.2" marker-end="url(#arrowAmber)"/>    <path d="M 1320 488 L 1378 488" stroke="#d97706" stroke-width="3.2" marker-end="url(#arrowAmber)"/>  </g>
+  <g filter="url(#critShadow)">
+    <rect x="46" y="382" width="174" height="212" rx="9" fill="url(#critGrad)" stroke="#d97706" stroke-width="2.5"/>
+    <rect x="46" y="382" width="7" height="212" rx="3.5" fill="#d97706"/>
+    <rect x="61" y="396" width="50" height="22" rx="5" fill="#d97706"/>
+    <text x="86" y="411" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">T001</text>
+    <rect x="118" y="397" width="88" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="162" y="411" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="700" fill="#b45309">S0 · CRIT</text>
+    <text x="61" y="442" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">S0 Prompt-Pro</text>
+    <text x="61" y="462" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">需求重构与编排立项</text>
+    <line x1="61" y1="474" x2="206" y2="474" stroke="#fcd34d" stroke-width="1"/>
+    <text x="61" y="494" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">• 5+1 槽位规格化契约</text>
+    <text x="61" y="513" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">• §17 前提与北极星审计</text>
+    <text x="61" y="532" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">• 5槽任务包 + 失败预案</text>
+    <text x="61" y="551" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">• 8-Worker 写权限隔离</text>
+    <text x="61" y="576" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" fill="#64748b">PROMPT_PRO_BRIEF.md</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="284" y="174" width="236" height="88" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <rect x="284" y="174" width="6" height="88" rx="3" fill="#1e3a8a"/>
+    <rect x="297" y="181" width="46" height="19" rx="4" fill="#1e3a8a"/>
+    <text x="320" y="194.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T002</text>
+    <text x="349" y="194" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@raw-harvester</text>
+    <text x="298" y="215" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Raw Extract &amp; North Star</text>
+    <text x="298" y="233" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">BP 19页 + 访谈纪要全量提取</text>
+    <text x="298" y="249" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">SHA-256 锁 + WorkBuddy V6 对账</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="556" y="174" width="236" height="88" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <rect x="556" y="174" width="6" height="88" rx="3" fill="#1e3a8a"/>
+    <rect x="569" y="181" width="46" height="19" rx="4" fill="#1e3a8a"/>
+    <text x="592" y="194.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T003</text>
+    <text x="621" y="194" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@spec-chassis</text>
+    <text x="570" y="215" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">OpenLLMWiki Chassis &amp; wiki-lint</text>
+    <text x="570" y="233" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">Schema/20卡片注册表/AGENTS</text>
+    <text x="570" y="249" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">零依赖 AST Linter (Miller 3..7)</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="284" y="282" width="236" height="88" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <rect x="284" y="282" width="6" height="88" rx="3" fill="#1e3a8a"/>
+    <rect x="297" y="289" width="46" height="19" rx="4" fill="#1e3a8a"/>
+    <text x="320" y="302.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T004</text>
+    <text x="349" y="302" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@spec-chassis</text>
+    <text x="298" y="323" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Spec-Kit Suite</text>
+    <text x="298" y="341" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">constitution / spec / plan</text>
+    <text x="298" y="357" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">tasks.md (T001..T018 映射)</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="556" y="282" width="236" height="88" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+    <rect x="556" y="282" width="6" height="88" rx="3" fill="#059669"/>
+    <rect x="569" y="289" width="46" height="19" rx="4" fill="#059669"/>
+    <text x="592" y="302.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T012</text>
+    <text x="621" y="302" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@qa-harness</text>
+    <text x="570" y="323" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Verification &amp; Negative-Lint</text>
+    <text x="570" y="341" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">verify-all + test-negative-lint</text>
+    <text x="570" y="357" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">Playwright 离线浏览器验收脚本</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="284" y="390" width="236" height="88" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <rect x="284" y="390" width="6" height="88" rx="3" fill="#0284c7"/>
+    <rect x="297" y="397" width="46" height="19" rx="4" fill="#0284c7"/>
+    <text x="320" y="410.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T005</text>
+    <text x="349" y="410" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@founders-phys</text>
+    <text x="298" y="431" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Founders/Physics Wiki Cards</text>
+    <text x="298" y="449" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">7 张物理主干与团队分支卡片</text>
+    <text x="298" y="465" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">对称性/DFT/单晶 + 2项红线更正</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="556" y="390" width="236" height="88" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <rect x="556" y="390" width="6" height="88" rx="3" fill="#0284c7"/>
+    <rect x="569" y="397" width="46" height="19" rx="4" fill="#0284c7"/>
+    <text x="592" y="410.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T006</text>
+    <text x="621" y="410" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@founders-phys</text>
+    <text x="570" y="431" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Founders Trunk-Branch-Leaf</text>
+    <text x="570" y="449" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">reports/01 主干-分支-叶片报告</text>
+    <text x="570" y="465" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">某高校助理教授 &amp; Topogivity 辨析</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="284" y="498" width="236" height="88" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <rect x="284" y="498" width="6" height="88" rx="3" fill="#0284c7"/>
+    <rect x="297" y="505" width="46" height="19" rx="4" fill="#0284c7"/>
+    <text x="320" y="518.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T007</text>
+    <text x="349" y="518" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@biz-4p-analyst</text>
+    <text x="298" y="539" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">4P &amp; Funnel Wiki Cards</text>
+    <text x="298" y="557" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">6 张商业 4P 与死亡漏斗卡片</text>
+    <text x="298" y="573" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">三级火箭 + 负样本护城河论证</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="556" y="498" width="236" height="88" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <rect x="556" y="498" width="6" height="88" rx="3" fill="#0284c7"/>
+    <rect x="569" y="505" width="46" height="19" rx="4" fill="#0284c7"/>
+    <text x="592" y="518.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T008</text>
+    <text x="621" y="518" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@biz-4p-analyst</text>
+    <text x="570" y="539" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">4P &amp; [金额已脱敏]Metrics Report</text>
+    <text x="570" y="557" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">reports/02 单元经济与风险审计</text>
+    <text x="570" y="573" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">[金额已脱敏]([已脱敏]/[已脱敏]) +若干组营收模型</text>
+  </g>
+  <g filter="url(#critShadow)">
+    <rect x="284" y="606" width="236" height="88" rx="8" fill="url(#critGrad)" stroke="#d97706" stroke-width="2.4"/>
+    <rect x="284" y="606" width="6" height="88" rx="3" fill="#d97706"/>
+    <rect x="297" y="613" width="46" height="19" rx="4" fill="#d97706"/>
+    <text x="320" y="626.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T009</text>
+    <text x="349" y="626" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@wiki-distiller</text>
+      <rect x="466" y="613" width="46" height="17" rx="8.5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+      <text x="489" y="625" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="9.5" font-weight="700" fill="#b45309">CRIT</text>
+    <text x="298" y="647" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">&gt;=10k OpenLLMWiki Corpus</text>
+    <text x="298" y="665" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">reports/03 (&gt;=10,000纯中文字)</text>
+    <text x="298" y="681" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">Walk-Forward 认识论 + 4张卡片</text>
+  </g>
+  <g filter="url(#critShadow)">
+    <rect x="556" y="606" width="236" height="88" rx="8" fill="url(#critGrad)" stroke="#d97706" stroke-width="2.4"/>
+    <rect x="556" y="606" width="6" height="88" rx="3" fill="#d97706"/>
+    <rect x="569" y="613" width="46" height="19" rx="4" fill="#d97706"/>
+    <text x="592" y="626.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T010</text>
+    <text x="621" y="626" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@wiki-distiller</text>
+      <rect x="738" y="613" width="46" height="17" rx="8.5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+      <text x="761" y="625" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="9.5" font-weight="700" fill="#b45309">CRIT</text>
+    <text x="570" y="647" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Expert-Distiller Skill L1-L6</text>
+    <text x="570" y="665" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">8步专家思维萃取 (L5→L1..L6)</text>
+    <text x="570" y="681" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">project-m-interview-strategist</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="284" y="714" width="236" height="88" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <rect x="284" y="714" width="6" height="88" rx="3" fill="#0284c7"/>
+    <rect x="297" y="721" width="46" height="19" rx="4" fill="#0284c7"/>
+    <text x="320" y="734.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T011</text>
+    <text x="349" y="734" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@ue4-rsi-coach</text>
+    <text x="298" y="755" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">UE4-RSI Interview Playbook</text>
+    <text x="298" y="773" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">reports/04 面试战情室 + 3张卡片</text>
+    <text x="298" y="789" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">8项工程同构矩阵 + 12题对答脚本</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="556" y="714" width="236" height="88" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <rect x="556" y="714" width="6" height="88" rx="3" fill="#1e3a8a"/>
+    <rect x="569" y="721" width="46" height="19" rx="4" fill="#1e3a8a"/>
+    <text x="592" y="734.5" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T013</text>
+    <text x="621" y="734" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#64748b">@diagram-artist</text>
+    <text x="570" y="755" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">SVG/PNG Diagrams</text>
+    <text x="570" y="773" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">Fig1..Fig4 架构与知识树双格式</text>
+    <text x="570" y="789" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#64748b">1600x960 渲染 + 肉眼读图核验</text>
+  </g>
+  <g filter="url(#critShadow)">
+    <rect x="860" y="200" width="198" height="140" rx="8" fill="url(#critGrad)" stroke="#d97706" stroke-width="2.4"/>
+    <rect x="860" y="200" width="6" height="140" rx="3" fill="#d97706"/>
+    <rect x="874" y="210" width="48" height="20" rx="4" fill="#d97706"/>
+    <text x="898" y="224" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T014</text>
+    <text x="928" y="224" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10.5" font-weight="600" fill="#64748b">S2 · Assembly</text>
+    <text x="874" y="252" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Single-File workbench.html</text>
+    <text x="874" y="276" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11.2" fill="#334155">单文件离线交互战情室总装</text>
+    <text x="874" y="297" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#64748b">内嵌20卡片/4报告/4图谱/问答</text>
+    <text x="874" y="322" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#d97706">★ Critical Path Gate</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="860" y="400" width="198" height="140" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <rect x="860" y="400" width="6" height="140" rx="3" fill="#1e3a8a"/>
+    <rect x="874" y="410" width="48" height="20" rx="4" fill="#1e3a8a"/>
+    <text x="898" y="424" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T015</text>
+    <text x="928" y="424" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10.5" font-weight="600" fill="#64748b">S2 · Manuals</text>
+    <text x="874" y="452" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Product + Tech HANDOFF</text>
+    <text x="874" y="476" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11.2" fill="#334155">HANDOFF.md 总纲交付信</text>
+    <text x="874" y="497" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#64748b">PRODUCT &amp; TECHNICAL 双手册</text>
+    <text x="874" y="522" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#1e3a8a">● Parallel Manual Doc</text>
+  </g>
+  <g filter="url(#critShadow)">
+    <rect x="860" y="610" width="198" height="156" rx="8" fill="url(#critGrad)" stroke="#d97706" stroke-width="2.4"/>
+    <rect x="860" y="610" width="6" height="156" rx="3" fill="#059669"/>
+    <rect x="874" y="620" width="48" height="20" rx="4" fill="#059669"/>
+    <text x="898" y="634" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">T016</text>
+    <text x="928" y="634" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10.5" font-weight="600" fill="#64748b">S2 · Gatekeeper</text>
+    <text x="874" y="662" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Automated Gates G1-G5</text>
+    <text x="874" y="686" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11.2" fill="#334155">wiki-lint + NEG-01 + verify-all</text>
+    <text x="874" y="707" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#64748b">Playwright 5-Tab 交互截图门禁</text>
+    <text x="874" y="732" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="600" fill="#d97706">★ Critical Path Gate</text>
+  </g>
+  <g filter="url(#critShadow)">
+    <rect x="1132" y="346" width="188" height="284" rx="9" fill="url(#critGrad)" stroke="#d97706" stroke-width="2.5"/>
+    <rect x="1132" y="346" width="7" height="284" rx="3.5" fill="#1e3a8a"/>
+    <rect x="1146" y="360" width="50" height="22" rx="5" fill="#1e3a8a"/>
+    <text x="1171" y="375" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">T017</text>
+    <rect x="1204" y="361" width="104" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="1256" y="375" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="700" fill="#b45309">S3 · COUNCIL</text>
+    <text x="1146" y="405" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">3-Model Council</text>
+    <text x="1146" y="424" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">Blind Critique (R1)</text>
+    <text x="1146" y="445" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.8" fill="#334155">Rule §13 第一轮互不可见:</text>
+    <rect x="1146" y="458" width="162" height="32" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="1227" y="478" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10.8" font-weight="700" fill="#0f172a">Claude Sonnet 5.5</text>
+    <rect x="1146" y="498" width="162" height="32" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="1227" y="518" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10.8" font-weight="700" fill="#1e3a8a">Gemini Hydrogen</text>
+    <rect x="1146" y="538" width="162" height="32" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="1227" y="558" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10.8" font-weight="700" fill="#0284c7">Gemini Neon</text>
+    <text x="1146" y="594" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#334155">输出统一编号 Blocker 账本</text>
+    <text x="1146" y="612" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="9.8" fill="#64748b">council-round1.json</text>
+  </g>
+  <g filter="url(#critShadow)">
+    <rect x="1380" y="346" width="174" height="284" rx="9" fill="url(#critGrad)" stroke="#d97706" stroke-width="2.6"/>
+    <rect x="1380" y="346" width="7" height="284" rx="3.5" fill="#d97706"/>
+    <rect x="1394" y="360" width="50" height="22" rx="5" fill="#d97706"/>
+    <text x="1419" y="375" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">T018</text>
+    <rect x="1450" y="361" width="92" height="20" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="1"/>
+    <text x="1496" y="375" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="10" font-weight="700" fill="#047857">S4 · SEAL</text>
+    <text x="1394" y="405" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Round 2 Blocker</text>
+    <text x="1394" y="424" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#b45309">Convergence &amp; Seal</text>
+    <line x1="1394" y1="438" x2="1540" y2="438" stroke="#fcd34d" stroke-width="1"/>
+    <text x="1394" y="460" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">• 同一批 Blocker 逐条</text>
+    <text x="1394" y="478" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">  核销 (已解决/拒附理由)</text>
+    <text x="1394" y="502" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">• 反例优先于 2:1 投票</text>
+    <text x="1394" y="526" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">• G1–G6 全门禁二次</text>
+    <text x="1394" y="544" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#334155">  回归验证 (Exit 0)</text>
+    <rect x="1394" y="566" width="146" height="44" rx="6" fill="#059669"/>
+    <text x="1467" y="585" text-anchor="middle" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="11" font-weight="700" fill="#ffffff">v1.0.0 RELEASE</text>
+    <text x="1467" y="601" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#d1fae5">全交付件封板就绪</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="34" y="850" width="1532" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+    <rect x="34" y="850" width="156" height="48" rx="8" fill="#d97706"/>
+    <text x="112" y="879" text-anchor="middle" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">★ 关键路径契约</text>
+    <text x="206" y="871" font-family="'Consolas', 'Cascadia Mono', 'Segoe UI Mono', monospace" font-size="12" font-weight="700" fill="#0f172a">T001 (S0) → T009 (>=10k Corpus) → T010 (L1-L6 Skill) → T014 (workbench.html) → T016 (G1-G5 Gates) → T017 (3-Model R1) → T018 (R2 Seal)</text>
+    <text x="206" y="889" font-family="'Microsoft YaHei', 'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#64748b">拓扑不变量: V = 18 Tasks (T001..T018), W = 5 Sessions (S0..S4), Cycle Count = 0 (Strict DAG) · S1 阶段 12 项子任务由 8 名独立写集合 Worker 并发完成</text>
+  </g></svg>

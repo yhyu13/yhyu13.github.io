@@ -1,0 +1,130 @@
+{
+  "task_id": "T013",
+  "session_id": "S1",
+  "version": "v1.0.0",
+  "generated_at": "2026-12-25T16:28:37Z",
+  "canvas": {
+    "width": 1600,
+    "height": 960,
+    "palette": [
+      "#0f172a",
+      "#1e3a8a",
+      "#0284c7",
+      "#059669",
+      "#d97706"
+    ]
+  },
+  "canonical_sessions": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "canonical_tasks": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T017",
+    "T018"
+  ],
+  "files": [
+    {
+      "id": "fig1-spec-dependency-dag",
+      "format": "svg",
+      "path": "deliverables/v1.0.0/assets/fig1-spec-dependency-dag.svg",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 39045,
+      "line_count": 340,
+      "sha256": "ae059bfdca2658d5e199ee1614200384a7ac605cbd457436e948b7095d33e215",
+      "description": "Spec Dependency DAG (T001 -> T018 across S0..S4)"
+    },
+    {
+      "id": "fig1-spec-dependency-dag",
+      "format": "png",
+      "path": "deliverables/v1.0.0/assets/fig1-spec-dependency-dag.png",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 437656,
+      "sha256": "3871aa64926855ca0c8aee7552d80b8e16e83e4875269a0066139237f584a3eb",
+      "description": "Spec Dependency DAG (T001 -> T018 across S0..S4)"
+    },
+    {
+      "id": "fig2-session-parallel-plan",
+      "format": "svg",
+      "path": "deliverables/v1.0.0/assets/fig2-session-parallel-plan.svg",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 40465,
+      "line_count": 397,
+      "sha256": "d005aef3d6690496395e2ae76f64b837fe8c9e315345d3a210050a10cf7dade7",
+      "description": "Session Parallel Swimlane Plan (S0..S4, 8 S1 Workers, 3 S3 Models)"
+    },
+    {
+      "id": "fig2-session-parallel-plan",
+      "format": "png",
+      "path": "deliverables/v1.0.0/assets/fig2-session-parallel-plan.png",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 336271,
+      "sha256": "abbeb94944da92b9c82416cef11fa32de0a1e23815d80adecb17ec6fd570912a",
+      "description": "Session Parallel Swimlane Plan (S0..S4, 8 S1 Workers, 3 S3 Models)"
+    },
+    {
+      "id": "fig3-data-verification-flow",
+      "format": "svg",
+      "path": "deliverables/v1.0.0/assets/fig3-data-verification-flow.svg",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 40046,
+      "line_count": 340,
+      "sha256": "a88893e68dc24361f6272ece3e8357b1fb0509abcaa7ad3d50060664caaa984d",
+      "description": "Data Compilation & Deterministic Gate Verification Pipeline"
+    },
+    {
+      "id": "fig3-data-verification-flow",
+      "format": "png",
+      "path": "deliverables/v1.0.0/assets/fig3-data-verification-flow.png",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 451137,
+      "sha256": "720af9da259a7de38e5e6ffc4125562033ccd4521797521a59cec8b470e4f38f",
+      "description": "Data Compilation & Deterministic Gate Verification Pipeline"
+    },
+    {
+      "id": "fig4-founder-knowledge-tree",
+      "format": "svg",
+      "path": "deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.svg",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 32193,
+      "line_count": 313,
+      "sha256": "cb3708782ffe926f408fc21fc0f614af029a67311d35307de18f10226b9f510a",
+      "description": "Project M Physics Trunk, 4 Team Branches, Leaves & UE4-RSI Entry Point"
+    },
+    {
+      "id": "fig4-founder-knowledge-tree",
+      "format": "png",
+      "path": "deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.png",
+      "width": 1600,
+      "height": 960,
+      "byte_size": 396606,
+      "sha256": "8ac4ebaa5be422ae2fa631b29a4057991f7e5b7cecbb73a8228f7ca7bcc62b28",
+      "description": "Project M Physics Trunk, 4 Team Branches, Leaves & UE4-RSI Entry Point"
+    }
+  ]
+}

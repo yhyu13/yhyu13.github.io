@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project M OpenLLMWiki · v1.0.0 统一交付交接总览手册（产品战略精要 + 工程技术精要 + 全仓可点击资产清点） · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">手册 / 交付文档</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>Project M OpenLLMWiki · v1.0.0 统一交付交接总览手册（产品战略精要 + 工程技术精要 + 全仓可点击资产清点）</h1>
+  <p class="details-inline">来源：deliverables/v1.0.0/HANDOFF.md</p>
+  
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#project-m-openllmwiki-v100">Project M OpenLLMWiki · v1.0.0 统一交付交接总览手册（产品战略精要 + 工程技术精要 + 全仓可点击资产清点）</a><ul>
+<li><a href="#4p-sdl-executive-product-summary">第一部分 · 产品、商业 4P、全球 SDL 对标与面试战略精要（Executive Product Summary）</a><ul>
+<li><a href="#11">1.1 北极星演进与三大面试生死线校准</a></li>
+<li><a href="#12-4p-matteragent-sdl">1.2 商业 4P、死亡漏斗、工程负责人D Project M Agent 与全球五大 SDL 对标速览</a></li>
+</ul>
+</li>
+<li><a href="#openllmwiki-ue4-to-sdl-rsi-executive-technical-summary">第二部分 · 四层 OpenLLMWiki 架构、UE4-to-SDL 受控 RSI 与可视化图谱（Executive Technical Summary）</a><ul>
+<li><a href="#21-ue4-rsi">2.1 四层编译知识引擎与八维 UE4-RSI 生产控制面同构（含湿法随机性边界）</a></li>
+<li><a href="#22-1600960">2.2 四组高清架构与知识树可视化图表（1600×960 落盘实图嵌入）</a><ul>
+<li><a href="#1-spec-kit-fig1-spec-dependency-dag-1600960-437656-b">图 1 · Spec-Kit 基线任务依赖有向无环图（fig1-spec-dependency-dag · 1600×960 · 437,656 B）</a></li>
+<li><a href="#2-fig2-session-parallel-plan-1600960-336271-b">图 2 · 会话并行泳道编排计划（fig2-session-parallel-plan · 1600×960 · 336,271 B）</a></li>
+<li><a href="#3-fig3-data-verification-flow-1600960-451137-b">图 3 · 四层数据编译与确定性门禁验证流（fig3-data-verification-flow · 1600×960 · 451,137 B）</a></li>
+<li><a href="#4-project-m-ue4-rsi-fig4-founder-knowledge-tree-1600960-396606-b">图 4 · Project M 凝聚态物理主干、四大团队分支与 UE4-RSI 切入知识树（fig4-founder-knowledge-tree · 1600×960 · 396,606 B）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#rule-14-16">第三部分 · 会话执行拓扑、双口径进度对齐与四象限看板（Rule §14 &amp; §16）</a><ul>
+<li><a href="#31-s0s4-19-t001t019">3.1 S0..S4 全量 19 任务实际执行依赖有向无环图（T001..T019）</a></li>
+<li><a href="#32-previous-vs-current-delivered-vs-verified">3.2 双口径进度前后对比表（Previous vs Current · Delivered vs Verified）</a></li>
+<li><a href="#33-rule-13-16">3.3 目标—当前证据—差距对齐表与三异构模型终审收敛摘要（Rule §13 &amp; §16）</a></li>
+<li><a href="#34-done-next-sprint-v110-blocking-open-questions">3.4 执行四象限看板：Done / Next Sprint (v1.1.0) / Blocking / Open Questions</a></li>
+</ul>
+</li>
+<li><a href="#complete-clickable-file-inventory">第四部分 · 全仓可点击交付物清点与实测四维指标总表（Complete Clickable File Inventory）</a><ul>
+<li><a href="#41-v100-sealed-86">4.1 分层规模汇总表（v1.0.0 Sealed 86 文件实测基线）</a></li>
+<li><a href="#42">4.2 全仓逐文件可点击链接与实测四维明细表</a></li>
+</ul>
+</li>
+<li><a href="#prompt-pro-roi-rule-9-6">第五部分 · 长期目标与短期行动矩阵、Prompt-Pro ROI 对照表及免责声明（Rule §9 &amp; §6）</a><ul>
+<li><a href="#51">5.1 长期目标与短期行动双表</a></li>
+<li><a href="#52-prompt-pro-roi-1-2-1-2">5.2 Prompt-Pro 路线取舍与 ROI 四列对照表（固定标签：我1 / 我2 / 你1 / 你2）</a></li>
+</ul>
+</li>
+<li><a href="#_1">第六部分 · 来源分级免责声明与核心交付总结</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><ul>
+<li><em>交付版本</em>：<code>v1.0.0</code>（对应 Spec-Kit 特性 <code>001-project-m-interview-wiki</code>；封版后目录锁定只读，下一轮迭代路由至 <code>deliverables/v1.1.0/</code>）</li>
+<li><em>单文件离线交互工作台</em>：<a href="../deliverables/v1.0.0/workbench.html">workbench.html</a>（<code>278,874 B</code> · <code>4,062</code> 行 · <code>28,808</code> 纯中文字 · 零外部 CDN 依赖，经无头 Playwright <code>5/5 PASS</code> 验证桌面 <code>1440×900</code> 与移动 <code>390×844</code> 零溢出）</li>
+<li><em>分册深度手册、终审与提案</em>：<a href="product_manual.html">PRODUCT_MANUAL.md</a>（可读性优先产品、4P、全球 SDL 与面试决策手册） · <a href="technical_manual.html">TECHNICAL_MANUAL.md</a>（OpenLLMWiki 架构、UE4-to-SDL 受控 RSI 与复现验机手册） · <a href="council_review.html">COUNCIL_REVIEW.md</a>（三席异构模型两轮对抗盲审 <code>3/3 PASS</code> 终审收敛账本） · <a href="working_trial_proposal_candidate.html">WORKING_TRIAL_PROPOSAL_CANDIDATE.md</a>（面向工程负责人D的 14 天有界联合试做与高主权实习双轨提案）</li>
+<li><em>仓库治理与评审入口</em>：<code title="未纳入预览链接的原始路径: ../../README.md">README.md</code> · <a href="../AGENTS.md">AGENTS.md</a> · <code title="未纳入预览链接的原始路径: ../../DECISION_LOG.tsv">DECISION_LOG.tsv</code> · <code title="未纳入预览链接的原始路径: ../../lanes.md">lanes.md</code> · <a href="../specs/001-project-m-interview-wiki/spec.md">spec.md</a> · <a href="../specs/001-project-m-interview-wiki/plan.md">plan.md</a> · <a href="../specs/001-project-m-interview-wiki/tasks.md">tasks.md</a> · <a href="../specs/001-project-m-interview-wiki/COUNCIL.md">COUNCIL.md</a></li>
+<li><em>证据与双轨进度口径（<code>v1.0.0</code> 已封版）</em>：全文严格区分 <code>[measured]</code>（源码、构建遥测与校验脚本实测）、<code>[documented]</code>（原始 BP、访谈纪要与同行评审 DOI 文献）与 <code>[inferred]</code>（显式假设推演）；截至 <code>S4</code> 封版节点，<strong>任务清单交付完成度 <code>19 / 19 (100.0%)</code></strong>、<strong>独立机器门禁与三异构模型终审验收完成度 <code>19 / 19 (100.0%)</code></strong>（<code>G1–G6</code> 严格全量模式 <code>25 / 25 PASS</code>、<code>0 fail / 0 skip</code>；三席异构模型在 Round 2 <code>#47 / #48 / #52</code> 对统一 <code>7</code> 项 Blocker 达成 <strong><code>3/3 PASS</code> [<code>7/7 已解决</code>]</strong> 收敛签收）。</li>
+</ul>
+<hr>
+<h2 id="4p-sdl-executive-product-summary">第一部分 · 产品、商业 4P、全球 SDL 对标与面试战略精要（Executive Product Summary）</h2>
+<blockquote>
+<p>完整业务推导、术语映射与分面试官作战预案见 <a href="product_manual.html">PRODUCT_MANUAL.md</a> 及五大专题报告 <a href="reports/01-founders-knowledge-tree.html">01</a> · <a href="reports/02-business-4p-and-metrics.html">02</a> · <a href="reports/04-ue4-rsi-interview-playbook.html">04</a> · <a href="reports/05-candidate-sdl-and-global-benchmark.html">05</a>。</p>
+</blockquote>
+<h3 id="11">1.1 北极星演进与三大面试生死线校准</h3>
+<ol>
+<li><em>北极星切换</em>：封存早期面向投资机构的「3 分钟路演 PPT 数字校对」旧北极星，全面升级为面向 Project M 创始科学家与工程高管深度面试的<strong>「可复利四层 OpenLLMWiki 知识图谱 + 商业 4P 与死亡漏斗审计 + 全球五大自驾驶实验室（SDL）六维对标 + UE4-RSI 干湿闭环生产控制面作战室」</strong>。</li>
+<li><em>三条绝对不可触犯的领域事实红线</em>：
+   - <strong>早期阶段法定融资与预算拆分（<code>GR-FIN-3000W</code>）</strong>：对外商业计划书第 18 页与 V6 审计对齐的唯一法定基准为 <strong><code>[金额已脱敏]人民币</code> 早期阶段</strong>——其中 <strong><code>[已脱敏]</code>（<code>[金额已脱敏]</code>）</strong> 投向深圳/上海旗舰无人实验室建设（单晶炉阵列、协作机械臂、自动配料、合成与表征设备），<strong><code>[已脱敏]</code>（<code>[金额已脱敏]</code>）</strong> 投向核心研发团队与市场拓展 <code>[documented]</code>。<code>2026-10-14</code> 访谈纪要第 7 页记录的 <code>[金额已脱敏]</code>（两家一线机构各给 <code>[金额已脱敏]</code> 投资意向书、另约 4 家各 <code>[金额已脱敏]</code> 后期尽调）属于<em>融资安排投资方谈判快照</em>，严禁混写或派生 <code>[金额已脱敏]/ [金额已脱敏]</code> 历史错误拆分。
+   - <strong>创始人职称校准（<code>GR-TITLE-FOUNDER-A</code>）</strong>：物理世界总负责人<strong>创始人A</strong>官方职称为某研究型大学物理系<strong>助理教授、博士生导师（Assistant Professor）</strong>（海外高校博士 → 海外高校 Leslie M. 海外课题组 组博后 → 莱斯大学 Emilia Morosan 组研究科学家 → 某高校物理系独立 PI、2024 青年学者计划计划 RGC Early Career Scheme [ECS] 得主，代表作二维反铁磁高迁移率单晶 $\text{GdTe}_3$），当面尊称「创始人A/创始人A」，书面与复述<strong>严禁误称「副教授」</strong> <code>[documented]</code> [来源: 1级-内部BP Page 9; 2级-论文通讯单位核验]。
+   - <strong>AI 理论边界与某研究机构受限期校准（<code>GR-AI-TOPOGIVITY</code>）</strong>：AI 大脑总架构师<strong>联合创始人B</strong>（国际学术署名 <strong>Advisor</strong>，某高校物理系<strong>助理教授、博导</strong>，海外高校博士、海外高校 海外博后项目 博后）核心学术主线为 <code>230/1651</code> 空间群<strong>对称性指示器</strong>与脆弱拓扑理论，AI 代表作为 <em>Topogivity</em>（<em>Nano Letters</em> 2023，基于 54 种元素拓扑亲和度线性加权符号判据 $g_M &gt; 0$ 的<strong>可解释机器学习化学启发式规则</strong>）及耦合目标约束的 <strong>MCMC 条件生成（<code>&gt;5x</code> 效率）</strong>，绝非通用 LLM 训练或工业级多智能体运行时 Harness 工程；数字世界总设计师<strong>计算顾问C</strong>（某研究机构<strong>研究员、博导</strong>，<code>TaAs</code> 外尔半金属预言者、2024 国家自然科学奖一等奖、<code>Materiae</code>/<code>WannierTools</code>/<code>PXRDGen</code>）团队 <code>550 万种</code> 总库与 <code>20 万种</code> 高精全能带集享有前 <strong>2 年</strong>某研究机构商业受限许可，须在 <strong>2028 年底</strong>切换至公司自有可开放数据库 <code>[documented]</code>。</li>
+</ol>
+<h3 id="12-4p-matteragent-sdl">1.2 商业 4P、死亡漏斗、工程负责人D <code>Project M Agent</code> 与全球五大 SDL 对标速览</h3>
+<ul>
+<li><em>4P 与首期毛利现金流逻辑</em>：依托某高校沉淀的 <strong><code>20+</code> 种</strong>高端单晶扩向 <code>100+</code> 种（粉体线验 <code>0-&gt;1</code> 新相，单晶线 <code>7N 级 Bi2Te3</code> 碲化物验 <code>1-&gt;10</code> 高纯与本征反位/空位缺陷控制），以 <strong><code>[金额已脱敏]/课题组/年</code></strong> 定价直达某研究机构与某高校生态内 <strong><code>若干个</code></strong> 前沿课题组，锁定首期 <strong><code>[金额已脱敏]/年</code></strong> 顶线营收；按 <code>~[已脱敏]</code> 基准毛利率折算，满产稳态<strong>毛利现金贡献为 <code>[金额已脱敏]/年</code></strong>（首年计入 M4–M6 爬坡约贡献 <code>[金额已脱敏]</code>），可覆盖核心研发人力薪酬（<code>~[金额已脱敏]/年</code>）或抵消基准年度毛运营开支（<code>[金额已脱敏]/年</code>）的 <strong><code>[已脱敏]</code></strong>，将 <code>[金额已脱敏]</code> 早期阶段综合跑道延伸至 <code>18–24 个月</code> <code>[inferred]</code>。供给侧通过<strong>模块化并联单晶炉阵列</strong>规避吨级粉体放大死谷；单通道单晶炉受 <code>0.5–2 °C/h</code> 慢冷时间常数约束年产上限约 <code>36.5</code> 炉，故 MVP 年产 <strong><code>[已脱敏]</code> 样本</strong>必为 <code>~[已脱敏] 粉体快筛 + ~[已脱敏] 单晶精长</code> 混排 <code>[inferred]</code>，且生产全过程失败边界数据 <code>100%</code> 留存内部。</li>
+<li><em>工程负责人D方向与全球五大 SDL 坐标</em>：AI 工程负责人<strong>工程负责人D</strong>（海外高校 本科 + 美国量化实盘与多智能体工业评测背景）统管 <code>Project M Agent</code> 四环排产与<strong>快慢双节奏回流</strong>（失败及工艺窗口按批次实时快更子模型 vs 成功单晶约 6 个月慢更基座）。横向对标全球四大标杆：
+  1. <strong>Lila Sciences</strong>（Flagship 孵化，累计融资 <strong><code>$550M</code></strong> = <code>$200M</code> 早期阶段 + <code>$235M</code> A 轮首笔 + <code>$115M</code> NVentures 等参投 A 轮扩募；<strong>Geoffrey von Maltzahn</strong> 任联创兼 CEO、<strong>George Church</strong> 任首席科学家、<strong>Kenneth O. Stanley [Ken Stanley]</strong> 任 <strong>SVP of Open-Endedness</strong> 而非单一 CEO）：无目标 Novelty Search 在单炉 8 天的单晶上会烧穿现金流，但可在局部副相死区引入安全包络内「工艺踏脚石采样」；
+  2. <strong>Periodic Labs</strong>（Liam Fedus + GNoME 一作 Cubuk，<strong><code>$300M</code></strong> 早期阶段）：硅谷镜像度最高（大自然即 RL 环境、主攻超导/散热），但早期纯烧钱零产品收入且以多晶粉末为主；
+  3. <strong>Berkeley A-Lab &amp; Radical AI</strong>（Gerbrand Ceder 阵营，<code>$55M</code> 早期阶段）：创始人A海外高校博后导师 <strong>Leslie M. 海外课题组 与 Robert Palgrave 在 <em>PRX Energy</em>（2024）证伪 A-Lab 自动粉末 XRD 将高温无序固溶体误判为有序新相</strong>（促成 <em>Nature</em> 2026 官方更正 <code>41 -&gt; 36 种</code>），从物理根源确立 <strong>多晶粉末固相烧结 $\neq$ 毫米级 Flux/CVT 拓扑单晶生长</strong>；
+  4. <strong>Orbital Materials / Orbital Industries</strong>（Jonathan Godwin，<code>$66M+</code>）：开源 <code>Orb</code> 势函数引流，果断转向 AI 数据中心无氟液冷实体硬件变现。</li>
+<li><em>双轨高主权入职卡位</em>：靶定 <strong>工程负责人D（<code>Project M Agent</code>）× 团队成员E（<code>Mu-PRO / u-Pro</code>）交叉线</strong>，拒绝被动打杂的普通实习生降维，提供 <strong>Track A（带 60 天转正与 <code>[已脱敏]</code> [股权事项已脱敏]里程碑的高主权 Agent/RSI 架构实习生）</strong> 与 <strong>Track B（占用工程负责人D <code>≤ 4 人时</code>、上限 <code>¥500</code>、去重盲测 <code>≥ 4</code> 名独立湿法实验员且 <code>≥ 3</code> 人主动复用命中的 <code>14 天</code> 有界联合试做直通核心平台工程师）</strong> 双套可执行契约。</li>
+</ul>
+<hr>
+<h2 id="openllmwiki-ue4-to-sdl-rsi-executive-technical-summary">第二部分 · 四层 OpenLLMWiki 架构、UE4-to-SDL 受控 RSI 与可视化图谱（Executive Technical Summary）</h2>
+<blockquote>
+<p>完整 AST 规则、接口规范与验机命令手册见 <a href="technical_manual.html">TECHNICAL_MANUAL.md</a> 及 <a href="reports/03-openllmwiki-expert-corpus-and-distillation.html">03-openllmwiki-expert-corpus-and-distillation.md</a>。</p>
+</blockquote>
+<h3 id="21-ue4-rsi">2.1 四层编译知识引擎与八维 UE4-RSI 生产控制面同构（含湿法随机性边界）</h3>
+<ol>
+<li><em>单向四层 OpenLLMWiki 与精悍技能蒸馏</em>：底层 <code>Layer 0</code> 锁定原始 PDF/DOCX 的 SHA-256 指纹与字节数分毫未改；向上编译为 <strong>20 张连通知识卡片</strong>（<code>11 entity + 3 synthesis + 6 conclusion</code>），由零依赖 <code>[bin/wiki-lint.mjs](../../bin/wiki-lint.mjs)</code> 强制米勒定律（<code>3..7</code> 外链度）、单连通分量（<code>0</code> 孤岛）、4 大必填 H2 章节与 <code>&gt;= 20</code> 字符波普尔证伪条件；<code>03</code> 号报告以 <strong><code>27,284</code> 纯中文字符</strong>（达 <code>10,000</code> 门限 <strong><code>2.73x</code></strong>）按 <code>expert-thinking-distiller</code> 八步法萃取出 <strong><code>48</code> 行有效正文</strong>（含末尾换行 <code>49</code> 行，<code>&lt;= 150</code> 行上限）的 <code>[SKILL.md](../../skills/project-m-interview-strategist/SKILL.md)</code>，其 L6 迁移盲评状态诚实披露为 <strong><code>结构就绪 · 能力增益未测（待独立匿名双盲运行后报告）</code></strong>。</li>
+<li><em>UE4 出包确定性 DAG × 双层受控 RSI 架构蓝图</em>：将候选人经过 <strong><code>179</code> 次</strong>大型商业 UE4 出包遥测验证的八大机制（均值 <strong><code>62m -&gt; 45m</code></strong> 削峰、<strong><code>7 -&gt; 1</code></strong> <code>cmdlet</code> 冷启动融合省 <code>3m</code>、CL 差异前置短路省 <code>5m</code> 且防空表假绿、<strong><code>8 倍</code></strong> 着色器去重与集合守恒式审计、<code>-iterate</code> 双层白名单防线程数 <code>16 -&gt; 17</code> 静默清库、<code>FrozenSec &gt; 900s</code> 双轴熔断、<code>incomplete(20)</code> 压制 <code>needs_approval(11)</code>）与 <strong><code>Hard Chassis × Soft SKILL.md</code></strong> 双层受控 RSI 一对一映射至 <code>Project M Agent</code> 与 <code>Mu-PRO (u-Pro)</code> 产线，并严守三项湿法物理边界：① 承认 Flux/CVT 成核与孪晶的内禀偶然随机性，单炉失败先入观察池，满 <strong>$k \ge 2$ 独立复现炉次</strong>方可进必拒负样本集；② 硬底盘对 <code>(前驱体, 坩埚/衬管, 气氛, 温压曲线)</code> 执行 <strong>Default-Deny 已认证安全白名单包络</strong>；③ 底盘私钥独占签发的 <strong><code>HMAC-SHA256 run_replay</code></strong> 严格界定为开炉前的<strong>回溯安全合规与历史正负批次非矛盾校验</strong>（不冒充未开炉新温区的物理良率证明，实炉良率由 <code>shadow</code> 影子排产裁决），配合实验室局域网受控 HTTPS（<code>mTLS/OIDC</code>）或本地 <code>127.0.0.1</code> 鉴权下的 <strong><code>&lt; 30 秒</code> 湿法实验员四要素带外确认卡</strong>闭环。</li>
+</ol>
+<h3 id="22-1600960">2.2 四组高清架构与知识树可视化图表（<code>1600×960</code> 落盘实图嵌入）</h3>
+<p>以下 4 组图表均同时落盘矢量 <code>.svg</code> 与高清位图 <code>.png</code>（<code>1600×960 px</code>，通过 PNG <code>IHDR</code> 二进制头校验，清单见 <code>[diagrams-manifest.json](./assets/diagrams-manifest.json)</code>）。注：冻结渲染于 <code>S1</code> 的四组架构图完整映射 <code>18</code> 项基线 Spec-Kit 节点（<code>T001..T018</code> 横跨 <code>S0..S4</code>），而 <code>S1</code> 增量扩展的工程负责人D与全球 SDL 对标任务 <code>T019</code>（与 <code>T011</code> 同属 <code>US4</code>）已并入下方 §3.1 全量 <code>19</code> 任务实时执行拓扑图：</p>
+<h4 id="1-spec-kit-fig1-spec-dependency-dag-1600960-437656-b">图 1 · Spec-Kit 基线任务依赖有向无环图（<code>fig1-spec-dependency-dag</code> · <code>1600×960</code> · <code>437,656 B</code>）</h4>
+<p><img alt="图1 Spec依赖有向无环图" src="../deliverables/v1.0.0/assets/fig1-spec-dependency-dag.png"></p>
+<h4 id="2-fig2-session-parallel-plan-1600960-336271-b">图 2 · 会话并行泳道编排计划（<code>fig2-session-parallel-plan</code> · <code>1600×960</code> · <code>336,271 B</code>）</h4>
+<p><img alt="图2 会话并行泳道编排计划" src="../deliverables/v1.0.0/assets/fig2-session-parallel-plan.png"></p>
+<h4 id="3-fig3-data-verification-flow-1600960-451137-b">图 3 · 四层数据编译与确定性门禁验证流（<code>fig3-data-verification-flow</code> · <code>1600×960</code> · <code>451,137 B</code>）</h4>
+<p><img alt="图3 四层数据编译与确定性门禁验证流" src="../deliverables/v1.0.0/assets/fig3-data-verification-flow.png"></p>
+<h4 id="4-project-m-ue4-rsi-fig4-founder-knowledge-tree-1600960-396606-b">图 4 · Project M 凝聚态物理主干、四大团队分支与 UE4-RSI 切入知识树（<code>fig4-founder-knowledge-tree</code> · <code>1600×960</code> · <code>396,606 B</code>）</h4>
+<p><img alt="图4 创始团队主干分支叶片知识树" src="../deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.png"></p>
+<hr>
+<h2 id="rule-14-16">第三部分 · 会话执行拓扑、双口径进度对齐与四象限看板（Rule §14 &amp; §16）</h2>
+<h3 id="31-s0s4-19-t001t019">3.1 <code>S0..S4</code> 全量 19 任务实际执行依赖有向无环图（<code>T001..T019</code>）</h3>
+<pre><code class="language-mermaid">flowchart LR
+  subgraph S0[&quot;S0 · Prompt-Pro 锚定 (1/1 Verified)&quot;]
+    T001[&quot;T001 5+1提纲 &amp; 五槽任务包&quot;]
+  end
+
+  subgraph S1[&quot;S1 · 9工位13任务零冲突并行构建 (13/13 Verified)&quot;]
+    T002[&quot;T002 Layer-0 抽取 &amp; SHA-256&quot;]
+    T003[&quot;T003 20-Slug 契约 &amp; wiki-lint&quot;]
+    T004[&quot;T004 Spec-Kit 10件套&quot;]
+    T005[&quot;T005 团队与物理7卡&quot;]
+    T006[&quot;T006 报告01: 知识树(10.3k字)&quot;]
+    T007[&quot;T007 商业4P与漏斗6卡&quot;]
+    T008[&quot;T008 报告02: [金额已脱敏]与4P(10.4k字)&quot;]
+    T009[&quot;T009 OpenLLMWiki 4卡 &amp; 报告03(27.3k字)&quot;]
+    T010[&quot;T010 L1-L6 蒸馏技能(48L正文)&quot;]
+    T011[&quot;T011 UE4-RSI 3卡 &amp; 报告04(24.5k字)&quot;]
+    T012[&quot;T012 verify-all + 负例 + Playwright脚本&quot;]
+    T013[&quot;T013 4组 1600x960 SVG/PNG图&quot;]
+    T019[&quot;T019 报告05: 工程负责人DSDL对标 &amp; 14天试做契约&quot;]
+  end
+
+  subgraph S2[&quot;S2 · 工作台、双手册与 G1-G5 统验 (3/3 Verified)&quot;]
+    T014[&quot;T014 离线 workbench.html (278.9KB, 5/5 PASS)&quot;]
+    T015[&quot;T015 HANDOFF + 双手册 + README + 决策台账&quot;]
+    T016[&quot;T016 G1-G5 全绿验机 &amp; 8张无头浏览器截图&quot;]
+  end
+
+  subgraph S3S4[&quot;S3-S4 · 三异构模型盲审与收敛封版 (2/2 Verified · 3/3 PASS)&quot;]
+    T017[&quot;T017 3异构模型 R1 盲审 (7 Blockers 汇总)&quot;]
+    T018[&quot;T018 Wave 4A 修复 -&gt; R2 3/3 PASS 收敛 &amp; v1.0.0封版&quot;]
+    T017 --&gt; T018
+  end
+
+  T001 --&gt; T002 &amp; T003 &amp; T004 &amp; T005 &amp; T006 &amp; T007 &amp; T008 &amp; T009 &amp; T010 &amp; T011 &amp; T012 &amp; T013 &amp; T019
+  T002 &amp; T003 &amp; T005 &amp; T006 &amp; T007 &amp; T008 &amp; T009 &amp; T011 &amp; T013 &amp; T019 --&gt; T014
+  T004 &amp; T010 &amp; T019 --&gt; T015
+  T012 &amp; T014 &amp; T015 --&gt; T016
+  T016 --&gt; T017
+</code></pre>
+<h3 id="32-previous-vs-current-delivered-vs-verified">3.2 双口径进度前后对比表（Previous vs Current · Delivered vs Verified）</h3>
+<table>
+<thead>
+<tr>
+<th>统计维度</th>
+<th>上一轮快照（<code>S4 Wave 4A 修复完成节点</code>）</th>
+<th>当前封版快照（<code>S4 Wave 4C · Round 2 3/3 PASS &amp; v1.0.0 Sealed</code>）</th>
+<th>净增量（Before $\rightarrow$ After）与实测凭证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>任务清单交付完成度（Delivered）</strong></td>
+<td><code>18 / 19 (94.7%)</code>（仅 <code>T018</code> 待 Round 2 签收）</td>
+<td><strong><code>19 / 19 (100.0%)</code></strong>（<code>T001</code>–<code>T019</code> 全量勾选 <code>[x]</code>，同步落盘 <code>[COUNCIL_REVIEW.md](./COUNCIL_REVIEW.md)</code> 与 <code>[COUNCIL.md](../../specs/001-project-m-interview-wiki/COUNCIL.md)</code>）</td>
+<td><code>+1</code> 项终审封版闭环，全仓正式定格 <strong>86 个受控文件</strong></td>
+</tr>
+<tr>
+<td><strong>机器与盲审验收完成度（Verified）</strong></td>
+<td><code>18 / 19 (94.7%)</code>（<code>--wave 3</code> <code>23/23</code> 激活项通过）</td>
+<td><strong><code>19 / 19 (100.0%)</code></strong>（严格全量 <code>verify-all.mjs</code> <strong><code>25 / 25 PASS</code>、<code>0 fail / 0 skip</code></strong>，<code>G1–G6</code> 全绿；三席异构模型 Round 2 <strong><code>3/3 PASS</code></strong>）</td>
+<td><code>+1</code> 项终审签收闭环：<code>#47</code>（<code>Gemini Hydrogen High</code>）、<code>#48</code>（<code>Gemini Neon High</code>）、<code>#52</code>（<code>Gemini Helium High</code> 接续 <code>Claude Sonnet 5.5 High</code>）对 <code>7/7</code> Blocker 一致确认 <code>已解决</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-rule-13-16">3.3 目标—当前证据—差距对齐表与三异构模型终审收敛摘要（Rule §13 &amp; §16）</h3>
+<table>
+<thead>
+<tr>
+<th>阶段目标</th>
+<th>当前实测证据</th>
+<th>剩余差距（可执行动作）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G1–G4 知识图谱、万字语料、事实护栏与高清图表</strong></td>
+<td><code>wiki-lint.mjs</code> 退出码 <code>0</code>（20 卡连通 <code>0</code> 孤岛）；<code>test-negative-lint.mjs</code> 退出码 <code>0</code>；<code>03</code> 号报告 <strong><code>27,284</code></strong> 中文字；<code>BP.pdf</code>/<code>访谈纪要.docx</code> SHA-256 零改动；4 对 <code>1600×960</code> SVG/PNG 齐备</td>
+<td><strong>差距 = 0（已封版闭环）</strong></td>
+</tr>
+<tr>
+<td><strong>G5 离线工作台双视口交互验机（<code>T014</code> + <code>T016</code>）</strong></td>
+<td><code>workbench.html</code> 经 <code>[playwright-report.json](./playwright-report.json)</code> 实测 <code>5/5 PASS</code>：桌面 <code>1440×900</code> 全 <code>6</code> 标签与搜索过滤 <code>max_scroll_width=1440</code>、移动 <code>390×844</code> <code>scroll_width=390</code>、<code>0</code> 外部请求、<code>0</code> 报错，落盘 <code>8</code> 张 PNG 截图并经人工视觉核验（<code>#30</code>）</td>
+<td><strong>差距 = 0（已封版闭环）</strong></td>
+</tr>
+<tr>
+<td><strong>G6 三异构模型两轮对抗盲审收敛（<code>T017</code> + <code>T018</code>）</strong></td>
+<td>3 席异构模型完成 R1 盲审（<code>#28/#29/#31</code>）→ Wave 4A 修复（<code>#38–#43</code>）→ R2 逐条复核（<code>#47/#48/#52</code>），<code>PHYS-B1..B3</code>、<code>BIZ-B1..B2</code>、<code>ARCH-B1..B2</code> 共 <strong><code>7/7 全部确认已解决</code>（<code>3/3 PASS</code>，<code>0</code> 未决 Blocker）</strong>，完整记录于 <code>[COUNCIL_REVIEW.md](./COUNCIL_REVIEW.md)</code></td>
+<td><strong>差距 = 0（已封版闭环；后续试做实测数据转入 <code>v1.1.0/</code>）</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-done-next-sprint-v110-blocking-open-questions">3.4 执行四象限看板：Done / Next Sprint (<code>v1.1.0</code>) / Blocking / Open Questions</h3>
+<table>
+<thead>
+<tr>
+<th>象限</th>
+<th>任务与事项清单</th>
+<th>状态与责任归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Done &amp; Verified（全量交付且独立验通封版）</strong></td>
+<td><code>T001</code>（Prompt-Pro 提纲）；<code>T002</code>–<code>T013</code> &amp; <code>T019</code>（<code>S1</code> 全量 <code>13</code> 项：Layer-0 抽取、20 卡图谱、5 大专题报告 <code>86,686</code> 中文字、<code>48</code> 行正文 <code>SKILL.md</code>、验证三脚本、4 对 <code>1600×960</code> 图表、14 天试做契约）；<code>T014</code>–<code>T016</code>（离线 <code>workbench.html</code>、三手册 + <code>README.md</code> + <code>DECISION_LOG.tsv</code>、<code>G1–G5</code> 全绿验机与 <code>8</code> 张截图）；<code>T017</code>–<code>T018</code>（3 异构模型两轮盲审 <code>7/7</code> Blocker 收敛 <strong><code>3/3 PASS</code></strong>，<code>COUNCIL.md</code> &amp; <code>COUNCIL_REVIEW.md</code> 封版）</td>
+<td><strong><code>19 / 19 (100.0%)</code> 全量完成并封版</strong>（<code>S0</code>–<code>S4</code> 全绿）</td>
+</tr>
+<tr>
+<td><strong>Next Sprint（<code>v1.0.0</code> 封版后下一步实战动作）</strong></td>
+<td>1) 候选人携离线 <code>[workbench.html](./workbench.html)</code> 与 <code>[WORKING_TRIAL_PROPOSAL_CANDIDATE.md](./WORKING_TRIAL_PROPOSAL_CANDIDATE.md)</code> 发起与工程负责人D &amp; 团队成员E的技术深聊；<br>2) 若启动 14 天有界联合试做或运行 <code>project-m-interview-strategist</code> 匿名双盲实测，按版本隔离规范在 <code>deliverables/v1.1.0/</code> 开辟新快照回填实测账本，绝不覆写 <code>v1.0.0</code></td>
+<td>候选人（Yuhang）与下游 <code>v1.1.0</code> 特性分支</td>
+</tr>
+<tr>
+<td><strong>Blocking（硬阻断红线）</strong></td>
+<td>1) 严禁触碰根目录原始 PDF（<code>2,778,491 B</code>）与 DOCX（<code>1,741,854 B</code>）及 <code>raw/</code>；2) 严禁在全仓任何文件写入本机用户目录绝对路径或真实密钥；3) <code>workbench.html</code> 必须保持 <code>0</code> 外部 HTTP 请求与双视口 <code>0</code> 横向溢出；4) 三模型评审中单条可验证反例优先级高于 <code>2:1</code> 多数票</td>
+<td>全会话硬约束（由 <code>verify-all.mjs</code> 机械拦截）</td>
+</tr>
+<tr>
+<td><strong>Open Questions（面试/试做 D0 待向团队核实的 3 问）</strong></td>
+<td><strong>Q1（向工程负责人D核实编制轨道）</strong>：当前阶段团队更倾向直接走 <strong>Track B（14 天有界试做直通核心平台/Agent 工程师）</strong>，还是先走 <strong>Track A（带 60 天转正与 <code>[已脱敏]</code> [股权事项已脱敏]锁定条款的高主权架构实习生）</strong>？<br><strong>Q2（向创始人A核实排产物理卡点）</strong>：MVP 年产 <code>[已脱敏]</code> 样本规划中，固相粉体探相与多温区单晶炉精长的精确炉道配比是多少？头号人力瓶颈在手套箱配料封管、慢冷占槽还是后段表征排队？<br><strong>Q3（向团队成员E核实设备网关协议）</strong>：首批进场单晶炉阵列与 XRD 上位机采用开放工业协议（Modbus-TCP / OPC-UA）还是厂商封闭文件导入导出？</td>
+<td>已内置于 <code>[PRODUCT_MANUAL.md](./PRODUCT_MANUAL.md)</code> 反问清单与 <code>[WORKING_TRIAL_PROPOSAL_CANDIDATE.md](./WORKING_TRIAL_PROPOSAL_CANDIDATE.md)</code> D0 启动核对项</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="complete-clickable-file-inventory">第四部分 · 全仓可点击交付物清点与实测四维指标总表（Complete Clickable File Inventory）</h2>
+<blockquote>
+<p>以下全部 <strong>86 个仓内文件</strong>（72 个 UTF-8 文本产物 + 2 个 Layer-0 原始二进制凭证 + 4 个 <code>1600×960</code> 架构 PNG 位图 + 8 个无头 Playwright 实测 PNG 截图）均经本地 Node.js 脚本实测字节数、行数、纯中文字符数（正则 <code>[\u4e00-\u9fff]</code>）及 UTF-8 编码合法性（<code>0</code> 个 <code>\uFFFD</code> 损坏字符、<code>0</code> 处宿主用户路径泄漏）。</p>
+</blockquote>
+<h3 id="41-v100-sealed-86">4.1 分层规模汇总表（<code>v1.0.0</code> Sealed 86 文件实测基线）</h3>
+<table>
+<thead>
+<tr>
+<th>架构分层</th>
+<th>物理目录范围</th>
+<th style="text-align: right;">文件数</th>
+<th style="text-align: right;">纯中文字符数 (字)</th>
+<th style="text-align: right;">总字节数 (Bytes)</th>
+<th style="text-align: right;">总行数 (Lines)</th>
+<th>状态与校验说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Layer 0 · 原始二进制与抽取基线</strong></td>
+<td>根 <code>*.pdf/*.docx</code> + <code>raw/**</code></td>
+<td style="text-align: right;">6（2 二进制 + 4 文本）</td>
+<td style="text-align: right;">15,937</td>
+<td style="text-align: right;">4,599,226（文本 78,881）</td>
+<td style="text-align: right;">798（文本）</td>
+<td>原始 PDF/DOCX SHA-256 100% 匹配，零字节改动</td>
+</tr>
+<tr>
+<td><strong>Layer 1 · 领域与工程实体卡</strong></td>
+<td><code>entity/*.md</code></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">22,988</td>
+<td style="text-align: right;">100,730</td>
+<td style="text-align: right;">608</td>
+<td><code>status: solid</code>，<code>3..7</code> 外链度，含 Wave 4A 物理/随机性加固</td>
+</tr>
+<tr>
+<td><strong>Layer 2 · 米勒定律中观综合卡</strong></td>
+<td><code>synthesis/*.md</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6,586</td>
+<td style="text-align: right;">30,318</td>
+<td style="text-align: right;">208</td>
+<td><code>status: solid</code>，严守米勒定律度约束</td>
+</tr>
+<tr>
+<td><strong>Layer 3 · 波普尔可证伪推论卡</strong></td>
+<td><code>conclusion/*.md</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11,752</td>
+<td style="text-align: right;">49,836</td>
+<td style="text-align: right;">335</td>
+<td><code>falsification_condition &gt;= 20</code> 字符，全图单连通</td>
+</tr>
+<tr>
+<td><strong>Derived · 五大深度专题报告</strong></td>
+<td><code>reports/01..05.md</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><strong>86,686</strong></td>
+<td style="text-align: right;">365,665</td>
+<td style="text-align: right;">1,451</td>
+<td><code>03</code> 号单篇 <strong><code>27,284</code> 字</strong>（达 <code>10,000</code> 门限 <code>2.73x</code>）</td>
+</tr>
+<tr>
+<td><strong>Derived · 蒸馏策略技能包</strong></td>
+<td><code>skills/project-m-interview-strategist/**</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">11,909</td>
+<td style="text-align: right;">51,398</td>
+<td style="text-align: right;">268</td>
+<td><code>SKILL.md</code> <code>48</code> 行有效正文；L6 标 <code>结构就绪 · 能力增益未测</code></td>
+</tr>
+<tr>
+<td><strong>Governance · 根契约、Spec-Kit、Council 与验证器</strong></td>
+<td>根配置 + <code>.specify/**</code> + <code>specs/**</code> + <code>bin/**</code></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">17,327</td>
+<td style="text-align: right;">275,573</td>
+<td style="text-align: right;">5,107</td>
+<td>含 <code>COUNCIL.md</code> (<code>3/3 PASS</code>)、<code>tasks.md</code> (<code>19/19</code>)、<code>D01..D14</code></td>
+</tr>
+<tr>
+<td><strong>Release <code>v1.0.0</code> · 工作台、手册、终审、图表与截图</strong></td>
+<td><code>deliverables/v1.0.0/**</code></td>
+<td style="text-align: right;">27（15 文本 + 12 PNG）</td>
+<td style="text-align: right;"><strong>64,194</strong></td>
+<td style="text-align: right;">4,807,120（文本 722,685）</td>
+<td style="text-align: right;">10,233（文本）</td>
+<td>含 <code>workbench.html</code>、<code>COUNCIL_REVIEW.md</code>、三手册、4 图与 8 截图</td>
+</tr>
+<tr>
+<td><strong>全仓封版总计（86 文件）</strong></td>
+<td>全仓（不含 <code>.git</code>）</td>
+<td style="text-align: right;"><strong>86</strong></td>
+<td style="text-align: right;"><strong>237,379</strong>（<code>.md+.html</code> <strong>229,623</strong>）</td>
+<td style="text-align: right;"><strong>10,279,866</strong>（文本 1,675,086）</td>
+<td style="text-align: right;"><strong>19,008</strong></td>
+<td><strong><code>25/25</code> 门禁全绿 · <code>3/3</code> Council PASS · <code>100%</code> 链接有效</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2 全仓逐文件可点击链接与实测四维明细表</h3>
+<table>
+<thead>
+<tr>
+<th>分层</th>
+<th>可点击文件相对链接</th>
+<th>角色 / 置信度 / 规格</th>
+<th style="text-align: right;">纯中文字数 (字)</th>
+<th style="text-align: right;">字节数 (Bytes)</th>
+<th style="text-align: right;">行数 (Lines)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer 0</td>
+<td><code title="未纳入预览链接的原始路径: ../../Project M%20Technology%20BP.pdf">Project M Technology BP.pdf</code></td>
+<td>原始 19 页 BP 二进制（只读 SHA-256 锁定）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2,778,491</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Layer 0</td>
+<td><code title="未纳入预览链接的原始路径: ../../Project M_访谈纪要_20261014.docx">Project M_访谈纪要_20261014.docx</code></td>
+<td>原始 8 页尽调纪要二进制（只读 SHA-256 锁定）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1,741,854</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Layer 0</td>
+<td><a href="#withheld-raw-document">raw/[已脱敏]</a></td>
+<td>Layer-0 指纹与 <code>[金额已脱敏]</code> 对账清单</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">5,052</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr>
+<td>Layer 0</td>
+<td><a href="#withheld-raw-document">raw/documents/[已脱敏原始凭证]</a></td>
+<td><code>[documented]</code> BP 逐页结构化抽取稿</td>
+<td style="text-align: right;">5,773</td>
+<td style="text-align: right;">26,201</td>
+<td style="text-align: right;">357</td>
+</tr>
+<tr>
+<td>Layer 0</td>
+<td><a href="#withheld-raw-document">raw/documents/[已脱敏原始凭证]</a></td>
+<td><code>[documented]</code> 访谈纪要完整抽取稿</td>
+<td style="text-align: right;">4,467</td>
+<td style="text-align: right;">19,678</td>
+<td style="text-align: right;">159</td>
+</tr>
+<tr>
+<td>Layer 0</td>
+<td><a href="#withheld-raw-document">raw/documents/[已脱敏原始凭证]</a></td>
+<td><code>[documented]</code> V6 一致性审计与北极星切换基线</td>
+<td style="text-align: right;">5,618</td>
+<td style="text-align: right;">27,950</td>
+<td style="text-align: right;">167</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/trunk-symmetry-band-topology.html">entity/trunk-symmetry-band-topology.md</a></td>
+<td><code>physics</code> · <code>solid</code> · 凝聚态四阶主干</td>
+<td style="text-align: right;">2,333</td>
+<td style="text-align: right;">10,068</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/branch-founder-a-experiment.html">entity/branch-founder-a-experiment.md</a></td>
+<td><code>founder</code> · <code>solid</code> · 创始人A（某高校助理教授）</td>
+<td style="text-align: right;">1,896</td>
+<td style="text-align: right;">8,647</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/branch-researcher-c-dft-computation.html">entity/branch-researcher-c-dft-computation.md</a></td>
+<td><code>founder</code> · <code>solid</code> · 计算顾问C（某研究机构研究员）</td>
+<td style="text-align: right;">1,688</td>
+<td style="text-align: right;">7,666</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/branch-founder-b-topogivity-theory.html">entity/branch-founder-b-topogivity-theory.md</a></td>
+<td><code>founder</code> · <code>solid</code> · 联合创始人B（<em>Topogivity</em>）</td>
+<td style="text-align: right;">1,920</td>
+<td style="text-align: right;">8,880</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/branch-engineering-team-upro-execution.html">entity/branch-engineering-team-upro-execution.md</a></td>
+<td><code>founder</code> · <code>solid</code> · 运营负责人F/工程负责人D/团队成员E</td>
+<td style="text-align: right;">2,029</td>
+<td style="text-align: right;">8,715</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/project-m-4p-marketing-mix.html">entity/project-m-4p-marketing-mix.md</a></td>
+<td><code>business</code> · <code>solid</code> · 4P 营销组合</td>
+<td style="text-align: right;">1,866</td>
+<td style="text-align: right;">7,713</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/crystal-conversion-death-funnel.html">entity/crystal-conversion-death-funnel.md</a></td>
+<td><code>business</code> · <code>solid</code> · <code>[金额已脱敏]-&gt;[已脱敏]</code> 死亡漏斗</td>
+<td style="text-align: right;">1,717</td>
+<td style="text-align: right;">7,426</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/three-stage-rocket-commercialization.html">entity/three-stage-rocket-commercialization.md</a></td>
+<td><code>business</code> · <code>solid</code> · 三级火箭商业路径</td>
+<td style="text-align: right;">2,054</td>
+<td style="text-align: right;">9,035</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/openllmwiki-walk-forward-epistemology.html">entity/openllmwiki-walk-forward-epistemology.md</a></td>
+<td><code>rsi</code> · <code>solid</code> · 前向滚动回测认识论</td>
+<td style="text-align: right;">2,321</td>
+<td style="text-align: right;">10,136</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/two-layer-hard-chassis-soft-skill-rsi.html">entity/two-layer-hard-chassis-soft-skill-rsi.md</a></td>
+<td><code>rsi</code> · <code>solid</code> · 硬底盘 × 软技能双层 RSI</td>
+<td style="text-align: right;">2,288</td>
+<td style="text-align: right;">10,276</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>Layer 1</td>
+<td><a href="cards/ue4-packaging-deterministic-dag.html">entity/ue4-packaging-deterministic-dag.md</a></td>
+<td><code>engineering</code> · <code>solid</code> · UE4 179 次构建确定性 DAG</td>
+<td style="text-align: right;">2,876</td>
+<td style="text-align: right;">12,168</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr>
+<td>Layer 2</td>
+<td><a href="cards/project-m-4p-and-unit-economics-moc.html">synthesis/project-m-4p-and-unit-economics-moc.md</a></td>
+<td><code>synthesis</code> · <code>solid</code> · 4P 与 <code>[金额已脱敏]</code> 单位经济 MOC</td>
+<td style="text-align: right;">1,546</td>
+<td style="text-align: right;">8,035</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td>Layer 2</td>
+<td><a href="cards/openllmwiki-to-project-m-knowledge-engine-moc.html">synthesis/openllmwiki-to-project-m-knowledge-engine-moc.md</a></td>
+<td><code>synthesis</code> · <code>solid</code> · OpenLLMWiki 材料知识引擎 MOC</td>
+<td style="text-align: right;">2,371</td>
+<td style="text-align: right;">10,572</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td>Layer 2</td>
+<td><a href="cards/ue4-rsi-to-self-driving-crystal-lab-moc.html">synthesis/ue4-rsi-to-self-driving-crystal-lab-moc.md</a></td>
+<td><code>synthesis</code> · <code>solid</code> · UE4-RSI 到无人单晶实验室 MOC</td>
+<td style="text-align: right;">2,669</td>
+<td style="text-align: right;">11,711</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td><a href="cards/physics-trunk-dominates-interview-vocabulary.html">conclusion/physics-trunk-dominates-interview-vocabulary.md</a></td>
+<td><code>conclusion</code> · <code>solid</code> · 物理主干主导词汇推论</td>
+<td style="text-align: right;">1,665</td>
+<td style="text-align: right;">7,497</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td><a href="cards/topogivity-is-ml-rule-not-llm-engineering.html">conclusion/topogivity-is-ml-rule-not-llm-engineering.md</a></td>
+<td><code>conclusion</code> · <code>solid</code> · <em>Topogivity</em> 互补边界推论</td>
+<td style="text-align: right;">1,793</td>
+<td style="text-align: right;">7,898</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td><a href="cards/academic-flywheel-lowers-stage1-cac-but-caps-tam.html">conclusion/academic-flywheel-lowers-stage1-cac-but-caps-tam.md</a></td>
+<td><code>conclusion</code> · <code>solid</code> · 学术飞轮低 CAC 与 TAM 推论</td>
+<td style="text-align: right;">1,875</td>
+<td style="text-align: right;">7,439</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td><a href="cards/negative-synthesis-data-is-true-defensible-moat.html">conclusion/negative-synthesis-data-is-true-defensible-moat.md</a></td>
+<td><code>conclusion</code> · <code>solid</code> · 失败合成负样本护城河推论</td>
+<td style="text-align: right;">1,802</td>
+<td style="text-align: right;">7,519</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td><a href="cards/walk-forward-backtesting-prevents-materials-hallucination.html">conclusion/walk-forward-backtesting-prevents-materials-hallucination.md</a></td>
+<td><code>conclusion</code> · <code>solid</code> · 前向回测阻断晶格幻觉推论</td>
+<td style="text-align: right;">2,244</td>
+<td style="text-align: right;">9,165</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td><a href="cards/non-technical-operator-rsi-bridges-wetlab-automation.html">conclusion/non-technical-operator-rsi-bridges-wetlab-automation.md</a></td>
+<td><code>conclusion</code> · <code>solid</code> · 非编程操作员 RSI 桥梁推论</td>
+<td style="text-align: right;">2,373</td>
+<td style="text-align: right;">10,318</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td>Report</td>
+<td><a href="reports/01-founders-knowledge-tree.html">reports/01-founders-knowledge-tree.md</a></td>
+<td>创始团队知识树与 12 词生存表（<code>T006</code> + <code>PHYS-B1..B3</code> 加固）</td>
+<td style="text-align: right;">10,280</td>
+<td style="text-align: right;">45,017</td>
+<td style="text-align: right;">195</td>
+</tr>
+<tr>
+<td>Report</td>
+<td><a href="reports/02-business-4p-and-metrics.html">reports/02-business-4p-and-metrics.md</a></td>
+<td>商业 4P、<code>[金额已脱敏]</code> 对账与风险审计（<code>T008</code> + <code>BIZ-B1</code> 加固）</td>
+<td style="text-align: right;">10,360</td>
+<td style="text-align: right;">44,204</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr>
+<td>Report</td>
+<td><a href="reports/03-openllmwiki-expert-corpus-and-distillation.html">reports/03-openllmwiki-expert-corpus-and-distillation.md</a></td>
+<td><code>&gt;=10,000</code> 字专家语料与 L1–L6 蒸馏（<code>T009</code> + <code>ARCH-B1</code> 加固）</td>
+<td style="text-align: right;"><strong>27,284</strong></td>
+<td style="text-align: right;">119,305</td>
+<td style="text-align: right;">434</td>
+</tr>
+<tr>
+<td>Report</td>
+<td><a href="reports/04-ue4-rsi-interview-playbook.html">reports/04-ue4-rsi-interview-playbook.md</a></td>
+<td>UE4-RSI 同构与 12 题作战手册（<code>T011</code> + <code>ARCH-B1</code> 加固）</td>
+<td style="text-align: right;">24,659</td>
+<td style="text-align: right;">96,301</td>
+<td style="text-align: right;">367</td>
+</tr>
+<tr>
+<td>Report</td>
+<td><a href="reports/05-candidate-sdl-and-global-benchmark.html">reports/05-candidate-sdl-and-global-benchmark.md</a></td>
+<td>工程负责人D无人实验室与全球五大 SDL 对标（<code>T019</code> + <code>BIZ-B2</code> 加固）</td>
+<td style="text-align: right;">14,103</td>
+<td style="text-align: right;">60,838</td>
+<td style="text-align: right;">212</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><a href="../skills/project-m-interview-strategist/SKILL.md">skills/project-m-interview-strategist/SKILL.md</a></td>
+<td><code>&lt;150</code> 行精悍目标策略技能（<code>48</code> 行有效正文 / <code>49</code> 行含尾换行）</td>
+<td style="text-align: right;">1,957</td>
+<td style="text-align: right;">7,949</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><a href="../skills/project-m-interview-strategist/references/expert-glossary-and-decisions.md">skills/project-m-interview-strategist/references/expert-glossary-and-decisions.md</a></td>
+<td>L1 跨界术语表与 L4 9 条决策规则</td>
+<td style="text-align: right;">3,461</td>
+<td style="text-align: right;">15,103</td>
+<td style="text-align: right;">62</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><a href="../skills/project-m-interview-strategist/references/blind-eval-cases.md">skills/project-m-interview-strategist/references/blind-eval-cases.md</a></td>
+<td>物理隔离 L6 双盲迁移题库与错账回归表（禁运行态加载）</td>
+<td style="text-align: right;">3,474</td>
+<td style="text-align: right;">14,386</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><a href="../skills/project-m-interview-strategist/references/sdl-global-benchmark-and-intern-pitch.md">skills/project-m-interview-strategist/references/sdl-global-benchmark-and-intern-pitch.md</a></td>
+<td>全球 SDL 对标与双轨试做面试参谋卡（<code>T019</code>）</td>
+<td style="text-align: right;">3,017</td>
+<td style="text-align: right;">13,960</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="../deliverables/v1.0.0/workbench.html">workbench.html</a></td>
+<td>离线单文件交互工作台与面试模拟器（<code>T014</code>, <code>5/5</code> Playwright PASS）</td>
+<td style="text-align: right;">28,808</td>
+<td style="text-align: right;">278,874</td>
+<td style="text-align: right;">4,062</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="handoff.html">HANDOFF.md</a></td>
+<td>统一交付交接总览手册（本文件，<code>v1.0.0</code> 封版）</td>
+<td style="text-align: right;">6,039</td>
+<td style="text-align: right;">44,542</td>
+<td style="text-align: right;">264</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="product_manual.html">PRODUCT_MANUAL.md</a></td>
+<td>产品、4P、全球 SDL 与面试决策手册（<code>T015</code> + Wave 4A 对齐）</td>
+<td style="text-align: right;">9,007</td>
+<td style="text-align: right;">41,352</td>
+<td style="text-align: right;">199</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="technical_manual.html">TECHNICAL_MANUAL.md</a></td>
+<td>技术架构、UE4-RSI 规范与验机手册（<code>T015</code> + Wave 4C 对齐）</td>
+<td style="text-align: right;">5,455</td>
+<td style="text-align: right;">30,827</td>
+<td style="text-align: right;">192</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="council_review.html">COUNCIL_REVIEW.md</a></td>
+<td>三席异构模型两轮对抗盲审终审账本（<code>3/3 PASS</code>，<code>T018</code>）</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">10,871</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="working_trial_proposal_candidate.html">WORKING_TRIAL_PROPOSAL_CANDIDATE.md</a></td>
+<td>面向工程负责人D 14 天有界试做与高主权实习提案（<code>T019</code>）</td>
+<td style="text-align: right;">3,908</td>
+<td style="text-align: right;">19,419</td>
+<td style="text-align: right;">217</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="prompt_pro_brief.html">PROMPT_PRO_BRIEF.md</a></td>
+<td><code>S0</code> Prompt-Pro 5+1 提纲与五槽任务包（<code>T001</code>）</td>
+<td style="text-align: right;">3,140</td>
+<td style="text-align: right;">15,478</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="prompt_pro_delta_sdl.html">PROMPT_PRO_DELTA_SDL.md</a></td>
+<td><code>T019</code> 工程负责人D与全球 SDL 增量任务包契约</td>
+<td style="text-align: right;">2,973</td>
+<td style="text-align: right;">15,456</td>
+<td style="text-align: right;">74</td>
+</tr>
+<tr>
+<td>Release</td>
+<td><a href="../deliverables/v1.0.0/playwright-report.json">playwright-report.json</a> · <a href="../deliverables/v1.0.0/verification-report.json">verification-report.json</a></td>
+<td><code>T016</code> 无头浏览器验机报告（<code>13,483 B</code>）与 Wave 2 门禁账本（<code>96,799 B</code>）</td>
+<td style="text-align: right;">1,575</td>
+<td style="text-align: right;">110,282</td>
+<td style="text-align: right;">3,580</td>
+</tr>
+<tr>
+<td>Diagram</td>
+<td><a href="../deliverables/v1.0.0/assets/diagrams-manifest.json">assets/diagrams-manifest.json</a></td>
+<td>4 组 <code>1600×960</code> SVG/PNG 哈希与尺寸清单（<code>T013</code>）</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,835</td>
+<td style="text-align: right;">131</td>
+</tr>
+<tr>
+<td>Diagram</td>
+<td><a href="../deliverables/v1.0.0/assets/fig1-spec-dependency-dag.svg">assets/fig1-spec-dependency-dag.svg</a> · <a href="../deliverables/v1.0.0/assets/fig1-spec-dependency-dag.png">PNG</a></td>
+<td>图 1：Spec 基线任务依赖 DAG（PNG <code>437,656 B</code>）</td>
+<td style="text-align: right;">423</td>
+<td style="text-align: right;">39,045</td>
+<td style="text-align: right;">340</td>
+</tr>
+<tr>
+<td>Diagram</td>
+<td><a href="../deliverables/v1.0.0/assets/fig2-session-parallel-plan.svg">assets/fig2-session-parallel-plan.svg</a> · <a href="../deliverables/v1.0.0/assets/fig2-session-parallel-plan.png">PNG</a></td>
+<td>图 2：会话并行泳道图（PNG <code>336,271 B</code>）</td>
+<td style="text-align: right;">465</td>
+<td style="text-align: right;">40,465</td>
+<td style="text-align: right;">397</td>
+</tr>
+<tr>
+<td>Diagram</td>
+<td><a href="../deliverables/v1.0.0/assets/fig3-data-verification-flow.svg">assets/fig3-data-verification-flow.svg</a> · <a href="../deliverables/v1.0.0/assets/fig3-data-verification-flow.png">PNG</a></td>
+<td>图 3：数据编译与门禁验证流（PNG <code>451,137 B</code>）</td>
+<td style="text-align: right;">778</td>
+<td style="text-align: right;">40,046</td>
+<td style="text-align: right;">340</td>
+</tr>
+<tr>
+<td>Diagram</td>
+<td><a href="../deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.svg">assets/fig4-founder-knowledge-tree.svg</a> · <a href="../deliverables/v1.0.0/assets/fig4-founder-knowledge-tree.png">PNG</a></td>
+<td>图 4：创始团队知识结构树（PNG <code>396,606 B</code>）</td>
+<td style="text-align: right;">1,378</td>
+<td style="text-align: right;">32,193</td>
+<td style="text-align: right;">313</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td><a href="../deliverables/v1.0.0/assets/screenshots/workbench-overview-desktop.png">workbench-overview-desktop.png</a> · <a href="../deliverables/v1.0.0/assets/screenshots/workbench-mobile.png">workbench-mobile.png</a></td>
+<td><code>G5</code> 桌面总览（<code>1440×900</code>, <code>355,293 B</code>）与移动视口（<code>390×844</code>, <code>205,942 B</code>）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">561,235</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td><a href="../deliverables/v1.0.0/assets/screenshots/workbench-tab-1-overview.png">tab-1</a> · <a href="../deliverables/v1.0.0/assets/screenshots/workbench-tab-2-founders.png">tab-2</a> · <a href="../deliverables/v1.0.0/assets/screenshots/workbench-tab-3-business-4p.png">tab-3</a> · <a href="../deliverables/v1.0.0/assets/screenshots/workbench-tab-4-sdl-benchmark.png">tab-4</a> · <a href="../deliverables/v1.0.0/assets/screenshots/workbench-tab-5-interview-rsi.png">tab-5</a> · <a href="../deliverables/v1.0.0/assets/screenshots/workbench-tab-6-wiki-governance.png">tab-6</a></td>
+<td><code>G5</code> 六大功能标签页 <code>1440×900</code> 实测截图集（共 6 张 PNG）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1,901,530</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><code title="未纳入预览链接的原始路径: ../../README.md">README.md</code></td>
+<td>仓库根门户与 20 卡快速导航（<code>v1.0.0</code> 封版）</td>
+<td style="text-align: right;">1,936</td>
+<td style="text-align: right;">13,452</td>
+<td style="text-align: right;">91</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><a href="../AGENTS.md">AGENTS.md</a></td>
+<td>智能体认识论宪法与三大领域防翻车红线（<code>T003</code>）</td>
+<td style="text-align: right;">1,746</td>
+<td style="text-align: right;">7,952</td>
+<td style="text-align: right;">74</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><code title="未纳入预览链接的原始路径: ../../DECISION_LOG.tsv">DECISION_LOG.tsv</code></td>
+<td><code>D01..D14</code> 决策与首次成功率度量账本（<code>v1.0.0</code> 封版）</td>
+<td style="text-align: right;">1,456</td>
+<td style="text-align: right;">8,147</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><code title="未纳入预览链接的原始路径: ../../lanes.md">lanes.md</code></td>
+<td>三条活跃道并发治理与熔断台账（<code>T003</code>）</td>
+<td style="text-align: right;">923</td>
+<td style="text-align: right;">5,200</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><code title="未纳入预览链接的原始路径: ../../design.md">design.md</code></td>
+<td>四层 OpenLLMWiki × UE4-RSI 架构设计原理（<code>T003</code>）</td>
+<td style="text-align: right;">931</td>
+<td style="text-align: right;">3,978</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><code title="未纳入预览链接的原始路径: ../../schema.md">schema.md</code> · <code title="未纳入预览链接的原始路径: ../../schema.json">schema.json</code></td>
+<td>20 卡元数据与拓扑契约（<code>schema.json</code>: <code>3,103 B / 117 L</code>）</td>
+<td style="text-align: right;">1,274</td>
+<td style="text-align: right;">6,893</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><a href="../canonical-terms.json">canonical-terms.json</a></td>
+<td>冻结 20 标准 Slug 与三大强制护栏注册表</td>
+<td style="text-align: right;">996</td>
+<td style="text-align: right;">11,655</td>
+<td style="text-align: right;">229</td>
+</tr>
+<tr>
+<td>Gov</td>
+<td><code title="未纳入预览链接的原始路径: ../../package.json">package.json</code></td>
+<td>Node ESM 清单与快捷验收脚本入口</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">770</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><code title="未纳入预览链接的原始路径: ../../.specify/feature.json">.specify/feature.json</code> · <code title="未纳入预览链接的原始路径: ../../.specify/memory/constitution.md">constitution.md</code></td>
+<td>活动特性指针（<code>63 B / 4 L</code>）与 7 大宪法原则</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">5,491</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/spec.md">specs/001-project-m-interview-wiki/spec.md</a></td>
+<td>特性需求规范（US1–US5, FR-001..015, SC-001..006）</td>
+<td style="text-align: right;">4,613</td>
+<td style="text-align: right;">20,404</td>
+<td style="text-align: right;">161</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/plan.md">specs/001-project-m-interview-wiki/plan.md</a></td>
+<td>架构计划、Mermaid 拓扑与零冲突写权限矩阵</td>
+<td style="text-align: right;">281</td>
+<td style="text-align: right;">16,873</td>
+<td style="text-align: right;">242</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/tasks.md">specs/001-project-m-interview-wiki/tasks.md</a></td>
+<td><code>S0..S4</code> 任务清单（<strong><code>19/19 [100%]</code> 全量完成封版</strong>）</td>
+<td style="text-align: right;">189</td>
+<td style="text-align: right;">15,265</td>
+<td style="text-align: right;">107</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/COUNCIL.md">specs/001-project-m-interview-wiki/COUNCIL.md</a></td>
+<td>三异构模型盲审与收敛总账（R1 <code>7</code> Blocker $\rightarrow$ R2 <strong><code>3/3 PASS</code></strong>）</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">11,019</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/research.md">specs/001-project-m-interview-wiki/research.md</a></td>
+<td>Phase 0 架构与领域事实消歧档案</td>
+<td style="text-align: right;">1,978</td>
+<td style="text-align: right;">9,608</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/data-model.md">specs/001-project-m-interview-wiki/data-model.md</a></td>
+<td>实体 Schema、状态机与 20 卡注册映射</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">8,484</td>
+<td style="text-align: right;">107</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/quickstart.md">specs/001-project-m-interview-wiki/quickstart.md</a></td>
+<td>端到端离线验证运行手册</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">3,788</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>Spec-Kit</td>
+<td><a href="../specs/001-project-m-interview-wiki/checklists/requirements.md">checklists/requirements.md</a> · <a href="../specs/001-project-m-interview-wiki/contracts/deliverable-schema.json">deliverable-schema.json</a></td>
+<td>需求核对单（<code>2,932 B</code>）与交付物机器契约（<code>5,970 B</code>）</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">8,902</td>
+<td style="text-align: right;">286</td>
+</tr>
+<tr>
+<td>QA Bin</td>
+<td><code title="未纳入预览链接的原始路径: ../../bin/wiki-lint.mjs">bin/wiki-lint.mjs</code></td>
+<td>零依赖 AST 与米勒定律单连通图校验器（<code>T003</code>）</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">21,442</td>
+<td style="text-align: right;">653</td>
+</tr>
+<tr>
+<td>QA Bin</td>
+<td><code title="未纳入预览链接的原始路径: ../../bin/test-negative-lint.mjs">bin/test-negative-lint.mjs</code></td>
+<td>隔离临时目录故意失败负例自检器（<code>T012</code>）</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">6,596</td>
+<td style="text-align: right;">213</td>
+</tr>
+<tr>
+<td>QA Bin</td>
+<td><code title="未纳入预览链接的原始路径: ../../bin/verify-all.mjs">bin/verify-all.mjs</code></td>
+<td>全仓四维指标、事实护栏与二进制 SHA-256 校验器</td>
+<td style="text-align: right;">412</td>
+<td style="text-align: right;">62,336</td>
+<td style="text-align: right;">1,714</td>
+</tr>
+<tr>
+<td>QA Bin</td>
+<td><code title="未纳入预览链接的原始路径: ../../bin/verify-workbench-playwright.mjs">bin/verify-workbench-playwright.mjs</code></td>
+<td>离线无头 Chromium/Edge 双视口交互验机器</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">24,152</td>
+<td style="text-align: right;">661</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="prompt-pro-roi-rule-9-6">第五部分 · 长期目标与短期行动矩阵、Prompt-Pro ROI 对照表及免责声明（Rule §9 &amp; §6）</h2>
+<h3 id="51">5.1 长期目标与短期行动双表</h3>
+<table>
+<thead>
+<tr>
+<th>长期目标编号与定义</th>
+<th>完成标准（Measurable Outcome）</th>
+<th>当前所处阶段</th>
+<th>硬核依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LT-1 · 零事实硬伤的跨界面试作战知识库</strong></td>
+<td><code>[金额已脱敏]</code>（<code>[金额已脱敏]/ [金额已脱敏]</code>）、创始人A<strong>助理教授</strong>、联合创始人B <strong>Topogivity</strong> 边界与某研究机构 <code>2 年</code> 受限期全仓 <code>100%</code> 一致，<code>20</code> 卡单连通 <code>0</code> 孤岛</td>
+<td><strong><code>v1.0.0</code> 已封版（<code>G1–G6</code> 全绿，<code>3/3</code> Council PASS）</strong></td>
+<td><code>[canonical-terms.json](../../canonical-terms.json)</code> · <code>[COUNCIL_REVIEW.md](./COUNCIL_REVIEW.md)</code></td>
+</tr>
+<tr>
+<td><strong>LT-2 · 切入工程负责人D × 团队成员E干湿闭环生产控制面核心席位</strong></td>
+<td>以离线可演示 <code>workbench.html</code> + <code>14 天</code> 有界联合试做契约（或高主权转正架构实习提案）跳过低杠杆打杂通道，锁定核心工程所有权与 <code>[已脱敏]</code> [股权事项已脱敏]锚点</td>
+<td><strong><code>v1.0.0</code> 弹药 100% 就绪（即刻发起 D0 技术约谈）</strong></td>
+<td><code>[WORKING_TRIAL_PROPOSAL_CANDIDATE.md](./WORKING_TRIAL_PROPOSAL_CANDIDATE.md)</code> · <code>04/05</code> 报告</td>
+</tr>
+<tr>
+<td><strong>LT-3 · 可向 <code>v1.1.0+</code> 复利演进的自主材料知识与受控 RSI 引擎原型</strong></td>
+<td>试做期实测批次与湿法实验员 <code>&lt; 30 秒</code> 行为日志可直接编译入 <code>deliverables/v1.1.0/</code>，不破坏 <code>v1.0.0</code> 基线</td>
+<td><strong>架构、门禁与版本隔离契约已封版就绪</strong></td>
+<td><code>[TECHNICAL_MANUAL.md](./TECHNICAL_MANUAL.md)</code> §3–§4</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>短期行动编号与内容</th>
+<th>服务的长期目标</th>
+<th>确定性验收命令 / 判据</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SA-1 · 完成 <code>T014–T016</code> 工作台、双手册/总览与无头 Playwright <code>G1–G5</code> 统验</strong></td>
+<td><code>LT-1</code>, <code>LT-2</code>, <code>LT-3</code></td>
+<td><code>verify-workbench-playwright.mjs</code> <code>5/5 PASS</code> + <code>verify-all.mjs</code> <code>G1–G5 PASS</code></td>
+<td><strong>已完成并独立验通 (<code>#30</code>)</strong></td>
+</tr>
+<tr>
+<td><strong>SA-2 · 完成 <code>T017</code> 三异构模型 R1 盲审汇总与 Wave 4A 统一 7 项 Blocker 修复</strong></td>
+<td><code>LT-1</code>, <code>LT-3</code></td>
+<td><code>COUNCIL.md</code> 登记 <code>PHYS-B1..B3</code>/<code>BIZ-B1..B2</code>/<code>ARCH-B1..B2</code> 并全量修复</td>
+<td><strong>已完成并验通 (<code>#38–#43</code>)</strong></td>
+</tr>
+<tr>
+<td><strong>SA-3 · 完成 <code>T018</code> 三异构模型同一批 Blocker Round 2 复核与 <code>v1.0.0</code> 封版</strong></td>
+<td><code>LT-1</code>, <code>LT-3</code></td>
+<td><code>COUNCIL_REVIEW.md</code> Round 2 <strong><code>3/3 PASS</code></strong> + 严格模式 <code>verify-all.mjs</code> <strong><code>25/25 PASS</code></strong></td>
+<td><strong>已完成并正式封版 (<code>#47/#48/#52</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-prompt-pro-roi-1-2-1-2">5.2 Prompt-Pro 路线取舍与 ROI 四列对照表（固定标签：<code>我1 / 我2 / 你1 / 你2</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>代价（时间与算力开销，估算）</th>
+<th>影响（面试抗压度与议价能力）</th>
+<th>ROI 综合评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>我1：交付四层 OpenLLMWiki（20 卡）+ 五大万字报告（<code>[金额已脱敏]</code> 纯中文字）+ 全球五大 SDL 对标 + 14 天试做契约 + 离线 <code>workbench.html</code> 与确定性门禁（当前执行方案）</strong></td>
+<td>约 <code>3.0–4.0 小时</code> 多智能体零冲突编排、AST/Playwright 自动化验机与 <code>3</code> 席异构模型两轮盲审算力开销（估算）</td>
+<td>彻底锁死 <code>[金额已脱敏]</code> / 助理教授 / <em>Topogivity</em> / Ken Stanley SVP / 海外课题组 <em>PRX Energy</em> 批判等全部高精度谈资，交付可直接向工程负责人D、团队成员E、创始人A现场离线演示的活系统作品</td>
+<td><strong>极高</strong>（一次性沉淀逾 <code>[金额已脱敏]</code> 纯中文字可复利资产，将非物理跨界背景转化为稀缺的生产控制面工程壁垒，估算核心岗位破局胜率增益 <code>3×–4×</code>）</td>
+</tr>
+<tr>
+<td><strong>我2：仅生成一份静态单页问答速查表与泛泛海外行业新闻摘要（省力退化方案）</strong></td>
+<td>约 <code>25–40 分钟</code> 单轮文本拼凑，零代码门禁、零负例自证、零可交互原型（估算）</td>
+<td>面对顶刊物理学者与量化/<code>Mu-PRO</code> 架构师追问 <code>[金额已脱敏]</code> Capex 排产极限、HMAC 防自评旁路或 A-Lab PXRD 无序相教训时迅速露怯，沦为普通海投简历</td>
+<td><strong>低</strong>（虽省 <code>~3 小时</code> 构建成本，但丧失差异化系统作品锚点，极高概率错失一号平台工程席位）</td>
+</tr>
+<tr>
+<td><strong>你1：吃透双手册核心生存词表 + 携离线 <code>workbench.html</code> 与「14 天有界联合试做契约（或高主权转正架构实习提案）」主动约谈工程负责人D &amp; 团队成员E</strong></td>
+<td>面试前投入 <code>90–120 分钟</code> 演练三档自述稿与 12 道攻防问答；若启动 14 天试做投入 <code>40–56 人时</code>、费用上限 <code>¥500</code>（估算）</td>
+<td>完美避开凝聚态公式推导短板，用量化同源无泄漏前向回测、UE4 <code>179</code> 次构建确定性 DAG 与 <code>&lt; 30 秒</code> 湿法实验员防呆台精准击中 M1–M6 产线最痛断层，直指核心编制与 <code>[已脱敏]</code> [股权事项已脱敏]</td>
+<td><strong>最高（强烈推荐首选路径）</strong>（试做风险受 <code>14 天</code> 硬上限封顶，一旦双门达标即确立准创始工程骨干地位）</td>
+</tr>
+<tr>
+<td><strong>你2：临时突击硬啃固体物理推导，或按普通校招/社招投递「常规打杂实习生」被动等派活</strong></td>
+<td>啃物理教材沉没 <code>20–40 小时</code> 或入职后陷入 <code>3–6 个月</code> 低主权外围清洗脚本打杂（估算）</td>
+<td>在三位顶刊科学家面前物理推导仍处业余水位，或被归入净消耗工程负责人D带教带宽的辅助学生人力池，彻底丧失架构定义权与早期[股权事项已脱敏]议价权</td>
+<td><strong>极低（负收益）</strong>（放大短板、掩盖核心工业管线与受控 RSI 长板，已在 <code>D01/D08/D11</code> 决策中明确否决）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_1">第六部分 · 来源分级免责声明与核心交付总结</h2>
+<blockquote>
+<p>免责声明（依据方法论 §6）：本文档引用的 Project M 融资计划（[金额已脱敏]早期阶段及 [金额已脱敏]/ [金额已脱敏]分配、[金额已脱敏]融资安排 投资意向书 快照）、股权结构、数据库受限期及团队履历均溯源至一级项目原始档案；凝聚态代表作与 A-Lab / Novelty Search 学术批判均溯源至二级同行评审 DOI 文献；海外未上市企业（Lila Sciences、Periodic Labs、Radical AI、Orbital Industries）公开融资额、高管头衔及市场设备/单晶目录价格均经多源交叉核验并标为三级来源仅供参考；凡标注 <code>[inferred]</code> 或“估算”之单位经济、炉道混排比例与面试胜率增益均基于显式物理与工程假设推演，不构成任何投资建议或法律承诺。</p>
+</blockquote>
+<ul>
+<li><strong><code>v1.0.0</code> 全链路 <code>19/19 (100%)</code> 交付与三异构模型 <code>3/3 PASS</code> 封版完成</strong>：已全面同步封版 <strong><a href="handoff.html">HANDOFF.md</a></strong>、<strong><a href="product_manual.html">PRODUCT_MANUAL.md</a></strong>、<strong><a href="technical_manual.html">TECHNICAL_MANUAL.md</a></strong>、<strong><a href="council_review.html">COUNCIL_REVIEW.md</a></strong>、<strong><code title="未纳入预览链接的原始路径: ../../README.md">README.md</code></strong>、<strong><code title="未纳入预览链接的原始路径: ../../DECISION_LOG.tsv">DECISION_LOG.tsv</code></strong>（<code>D01..D14</code>）、<strong><a href="../specs/001-project-m-interview-wiki/tasks.md">tasks.md</a></strong>（<code>19/19 = 100%</code> 全勾选）及 <strong><a href="../specs/001-project-m-interview-wiki/COUNCIL.md">COUNCIL.md</a></strong>（<code>7/7</code> Blocker <code>已解决</code> · <code>3/3 PASS</code>）。</li>
+<li><strong>核心事实与学术红线 100% 焊死</strong>：全仓严守 <strong><code>[金额已脱敏]</code> 早期阶段法定基准（<code>[金额已脱敏][已脱敏]</code> 无人实验室 / <code>[金额已脱敏][已脱敏]</code> 团队市场；消歧 <code>[金额已脱敏]</code> 投资意向书 快照；厘清 <code>[金额已脱敏]/年</code> 毛利现金贡献）</strong>、<strong>创始人A某高校物理系助理教授（博导，2024 RGC ECS）职称</strong>、<strong>联合创始人B（Advisor）<em>Topogivity</em> 54 元素线性符号判据（$g_M &gt; 0$）可解释机器学习化学规则边界</strong>以及<strong>计算顾问C团队某研究机构数据库 2 年商业受限与 2028 自建切换窗口</strong>。</li>
+<li><strong>跨界王牌与湿法物理边界严密咬合</strong>：以 <strong>UE4 <code>179</code> 次构建确定性 DAG（<code>62m -&gt; 45m</code>）+ <code>Hard Chassis × Soft SKILL.md</code> 受控 RSI</strong> 对齐工程负责人D量化实盘母语与团队成员E <code>Mu-PRO (u-Pro)</code> 管线，显式划清<strong>湿法成核内禀随机性（$k \ge 2$ 复现拉黑）</strong>、<strong>Default-Deny 已认证化学-容器安全包络</strong>与<strong>离线 <code>HMAC-SHA256 run_replay</code> 回溯安全/历史非矛盾校验边界</strong>，配合 <strong>14 天有界联合试做双轨提案</strong>构建零破绽面试壁垒。</li>
+</ul></article>
+</main>
+</body>
+</html>

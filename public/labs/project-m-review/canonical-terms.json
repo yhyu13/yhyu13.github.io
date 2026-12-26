@@ -1,0 +1,311 @@
+{
+  "version": "1.0.0",
+  "domain": "Project M Condensed-Matter AI Scientist, 4P Business Audit & UE4-RSI Interview War-Room",
+  "canonical_slugs": [
+    "trunk-symmetry-band-topology",
+    "branch-founder-a-experiment",
+    "branch-researcher-c-dft-computation",
+    "branch-founder-b-topogivity-theory",
+    "branch-engineering-team-upro-execution",
+    "project-m-4p-marketing-mix",
+    "crystal-conversion-death-funnel",
+    "three-stage-rocket-commercialization",
+    "openllmwiki-walk-forward-epistemology",
+    "two-layer-hard-chassis-soft-skill-rsi",
+    "ue4-packaging-deterministic-dag",
+    "project-m-4p-and-unit-economics-moc",
+    "openllmwiki-to-project-m-knowledge-engine-moc",
+    "ue4-rsi-to-self-driving-crystal-lab-moc",
+    "physics-trunk-dominates-interview-vocabulary",
+    "topogivity-is-ml-rule-not-llm-engineering",
+    "academic-flywheel-lowers-stage1-cac-but-caps-tam",
+    "negative-synthesis-data-is-true-defensible-moat",
+    "walk-forward-backtesting-prevents-materials-hallucination",
+    "non-technical-operator-rsi-bridges-wetlab-automation"
+  ],
+  "cards": [
+    {
+      "slug": "trunk-symmetry-band-topology",
+      "layer": "entity",
+      "category": "physics",
+      "owner_task": "T005",
+      "canonical_zh": "凝聚态知识主干：空间群对称性、能带拓扑、DFT 与单晶量子输运",
+      "canonical_en": "Condensed-Matter Trunk: Symmetry -> Band Topology -> DFT -> Single-Crystal Transport",
+      "aliases": [
+        "凝聚态物理主干",
+        "拓扑量子材料主干",
+        "Symmetry-Topology-DFT-Crystal Trunk"
+      ]
+    },
+    {
+      "slug": "branch-founder-a-experiment",
+      "layer": "entity",
+      "category": "founder",
+      "owner_task": "T005",
+      "canonical_zh": "创始人A实验分支：拓扑单晶生长、微纳器件与量子输运真值（某高校物理系助理教授）",
+      "canonical_en": "Founder A Experimental Branch (某高校 Assistant Professor)",
+      "aliases": [
+        "创始人A",
+        "Founder A",
+        "物理世界总负责人",
+        "GdTe3 单晶与量子输运"
+      ]
+    },
+    {
+      "slug": "branch-researcher-c-dft-computation",
+      "layer": "entity",
+      "category": "founder",
+      "owner_task": "T005",
+      "canonical_zh": "计算顾问C计算分支：第一性原理高通量计算与 Materiae/WannierTools 数字底座",
+      "canonical_en": "Advisor C First-Principles DFT & Materiae Branch (IOP CAS)",
+      "aliases": [
+        "计算顾问C",
+        "Advisor C",
+        "数字世界总设计师",
+        "Materiae",
+        "WannierTools"
+      ]
+    },
+    {
+      "slug": "branch-founder-b-topogivity-theory",
+      "layer": "entity",
+      "category": "founder",
+      "owner_task": "T005",
+      "canonical_zh": "联合创始人B理论与快筛分支：解析能带拓扑与 Topogivity 机器学习化学规则",
+      "canonical_en": "Co-founder B Band-Topology Theory & Topogivity Chemical Heuristic Branch",
+      "aliases": [
+        "联合创始人B",
+        "Co-founder B",
+        "Topogivity",
+        "AI大脑总架构师"
+      ]
+    },
+    {
+      "slug": "branch-engineering-team-upro-execution",
+      "layer": "entity",
+      "category": "founder",
+      "owner_task": "T005",
+      "canonical_zh": "工程与商业落地分支：运营负责人F商业转化、工程负责人D Project M Agent 与团队成员E u-Pro 软硬集成",
+      "canonical_en": "Engineering & Commercial Execution Branch (Operations Lead F, Engineering Lead D, Team Member E u-Pro)",
+      "aliases": [
+        "团队成员E",
+        "工程负责人D",
+        "运营负责人F",
+        "u-Pro",
+        "Project M Agent"
+      ]
+    },
+    {
+      "slug": "project-m-4p-marketing-mix",
+      "layer": "entity",
+      "category": "business",
+      "owner_task": "T007",
+      "canonical_zh": "Project M 4P 营销组合：高端科研单晶切入、课题组年包定价与学术署名飞轮",
+      "canonical_en": "Project M 4P Marketing Mix (Product, Price, Place, Promotion)",
+      "aliases": [
+        "4P营销矩阵",
+        "科研单晶B2R商业组合",
+        "4P Marketing Mix"
+      ]
+    },
+    {
+      "slug": "crystal-conversion-death-funnel",
+      "layer": "entity",
+      "category": "business",
+      "owner_task": "T007",
+      "canonical_zh": "材料发现转化死亡漏斗：[金额已脱敏]虚拟结构到个位数工业量产的物理断层",
+      "canonical_en": "Crystal Discovery-to-Manufacturing Death Funnel (2.2M -> 48k -> 5k -> <10)",
+      "aliases": [
+        "晶格结构军备竞赛漏斗",
+        "[金额已脱敏]到5000死亡漏斗",
+        "Synthesis Bottleneck Funnel"
+      ]
+    },
+    {
+      "slug": "three-stage-rocket-commercialization",
+      "layer": "entity",
+      "category": "business",
+      "owner_task": "T007",
+      "canonical_zh": "三级火箭商业化路径：科研单晶现金流 → Project M Fab 专利供货 → MatterSense 生态云",
+      "canonical_en": "Three-Stage Rocket Commercialization Roadmap (Stage 1/2/3)",
+      "aliases": [
+        "三级火箭",
+        "Project M Fab",
+        "MatterSense",
+        "[金额已脱敏]早期阶段里程碑"
+      ]
+    },
+    {
+      "slug": "openllmwiki-walk-forward-epistemology",
+      "layer": "entity",
+      "category": "rsi",
+      "owner_task": "T009",
+      "canonical_zh": "OpenLLMWiki 前向滚动回测认识论：不可变证据、阻断穿越与踩空偏差强制写回",
+      "canonical_en": "OpenLLMWiki Walk-Forward Epistemology & Deviation Writeback",
+      "aliases": [
+        "前向滚动回测",
+        "Walk-Forward Backtesting",
+        "偏差强制写回",
+        "No Look-Ahead Bias"
+      ]
+    },
+    {
+      "slug": "two-layer-hard-chassis-soft-skill-rsi",
+      "layer": "entity",
+      "category": "rsi",
+      "owner_task": "T009",
+      "canonical_zh": "硬代码安全底盘 × 软 SKILL.md 元技能双层分离非参数递归自改进",
+      "canonical_en": "Two-Layer Hard-Chassis x Soft-Skill Non-Parametric RSI Architecture",
+      "aliases": [
+        "双层分离RSI",
+        "Hard-Chassis x Soft-Skill",
+        "非参数自改进",
+        "确定性回放消融门禁"
+      ]
+    },
+    {
+      "slug": "ue4-packaging-deterministic-dag",
+      "layer": "entity",
+      "category": "engineering",
+      "owner_task": "T011",
+      "canonical_zh": "UE4 引擎打包确定性 DAG 治理：179 次构建遥测归因、阶段剪枝与变体去重",
+      "canonical_en": "UE4 Packaging Deterministic DAG Governance (179-Build Telemetry, 62m -> 45m)",
+      "aliases": [
+        "UE4打包自动化",
+        "Cook/Pak确定性DAG",
+        "7合1启动合并",
+        "8倍Shader去重"
+      ]
+    },
+    {
+      "slug": "project-m-4p-and-unit-economics-moc",
+      "layer": "synthesis",
+      "category": "synthesis",
+      "owner_task": "T007",
+      "canonical_zh": "Project M 4P 战略与 [金额已脱敏]早期阶段单位经济综合网络 (MOC)",
+      "canonical_en": "Project M 4P Strategy & 30M-RMB Seed Unit Economics MOC",
+      "aliases": [
+        "商业4P与单位经济MOC",
+        "[金额已脱敏]实验室Capex张力网络"
+      ]
+    },
+    {
+      "slug": "openllmwiki-to-project-m-knowledge-engine-moc",
+      "layer": "synthesis",
+      "category": "synthesis",
+      "owner_task": "T009",
+      "canonical_zh": "OpenLLMWiki 认识论到 Project M 干湿闭环知识引擎映射网络 (MOC)",
+      "canonical_en": "OpenLLMWiki Epistemology to Project M Dry-Wet Knowledge Engine MOC",
+      "aliases": [
+        "OpenLLMWiki材料知识引擎MOC",
+        "失败合成数据回写枢纽"
+      ]
+    },
+    {
+      "slug": "ue4-rsi-to-self-driving-crystal-lab-moc",
+      "layer": "synthesis",
+      "category": "synthesis",
+      "owner_task": "T011",
+      "canonical_zh": "UE4 确定性管线与 Agentic RSI 到无人单晶实验室八维同构网络 (MOC)",
+      "canonical_en": "UE4 Deterministic Pipeline & RSI to Self-Driving Crystal Lab Isomorphism MOC",
+      "aliases": [
+        "UE4-RSI与无人单晶实验室同构MOC",
+        "跨界工程切入枢纽"
+      ]
+    },
+    {
+      "slug": "physics-trunk-dominates-interview-vocabulary",
+      "layer": "conclusion",
+      "category": "conclusion",
+      "owner_task": "T005",
+      "canonical_zh": "对称性-能带拓扑-DFT-单晶输运主干主导创始团队话语体系，工程沟通须对齐物理不变量",
+      "canonical_en": "Physics Trunk Dominates Founder Vocabulary; Engineering Must Map to Physical Invariants",
+      "aliases": [
+        "物理主干主导面试词汇推论"
+      ]
+    },
+    {
+      "slug": "topogivity-is-ml-rule-not-llm-engineering",
+      "layer": "conclusion",
+      "category": "conclusion",
+      "owner_task": "T005",
+      "canonical_zh": "Topogivity 本质是可解释化学启发式快筛规则而非大模型 Agent 工程，恰留出生产级管线互补位",
+      "canonical_en": "Topogivity Is an Interpretable ML Chemical Rule, Not LLM/Agent Harness Engineering",
+      "aliases": [
+        "Topogivity边界与工程互补推论"
+      ]
+    },
+    {
+      "slug": "academic-flywheel-lowers-stage1-cac-but-caps-tam",
+      "layer": "conclusion",
+      "category": "conclusion",
+      "owner_task": "T007",
+      "canonical_zh": "顶级期刊共署飞轮将第一级科研单晶获客成本压至近零，但全球高校客群天花板倒逼工业跃迁",
+      "canonical_en": "Academic Co-Authorship Flywheel Lowers Stage-1 CAC Near Zero But Caps TAM",
+      "aliases": [
+        "学术飞轮低CAC与TAM天花板推论"
+      ]
+    },
+    {
+      "slug": "negative-synthesis-data-is-true-defensible-moat",
+      "layer": "conclusion",
+      "category": "conclusion",
+      "owner_task": "T007",
+      "canonical_zh": "结构化失败合成样本与炉台工艺窗口边界（而非可复制的公开 DFT 结构库）才是真正护城河",
+      "canonical_en": "Structured Negative Synthesis Data & Process Windows Form the True Defensible Moat",
+      "aliases": [
+        "失败合成负样本护城河推论"
+      ]
+    },
+    {
+      "slug": "walk-forward-backtesting-prevents-materials-hallucination",
+      "layer": "conclusion",
+      "category": "conclusion",
+      "owner_task": "T009",
+      "canonical_zh": "前向滚动回测与批次偏差强制写回能阻断生成式晶体幻觉在湿实验排产中的级联放大",
+      "canonical_en": "Walk-Forward Backtesting & Batch Deviation Writeback Prevent Materials Hallucination Escalation",
+      "aliases": [
+        "前向回测阻断材料幻觉推论"
+      ]
+    },
+    {
+      "slug": "non-technical-operator-rsi-bridges-wetlab-automation",
+      "layer": "conclusion",
+      "category": "conclusion",
+      "owner_task": "T011",
+      "canonical_zh": "面向非编程操作员的硬底盘×软技能 RSI 是打通湿实验技术员与自动化炉台排产的关键桥梁",
+      "canonical_en": "Non-Technical Operator Hard-Chassis x Soft-Skill RSI Bridges Wet-Lab Technicians & Automation",
+      "aliases": [
+        "非技术操作员RSI打通湿实验自动化推论"
+      ]
+    }
+  ],
+  "mandatory_guardrails": [
+    {
+      "id": "GR-FIN-3000W",
+      "canonical": "[金额已脱敏]人民币早期阶段（[金额已脱敏][已脱敏] 旗舰无人实验室 + [金额已脱敏][已脱敏] 团队与市场）",
+      "forbidden_drift": [
+        "[金额已脱敏]早期阶段基准",
+        "[金额已脱敏]/ [金额已脱敏]拆分"
+      ],
+      "provenance": "Project M Technology BP.pdf Page 18 & WorkBuddy V6 数据一致性审计报告（注：2026-10-14 访谈纪要 Page 7 中 [金额已脱敏]系两家一线机构各拟投 [金额已脱敏] 投资意向书 的融资安排谈判快照）"
+    },
+    {
+      "id": "GR-TITLE-FOUNDER-A",
+      "canonical": "创始人A：某研究型大学物理系助理教授、博士生导师 (Assistant Professor)",
+      "forbidden_drift": [
+        "创始人A副教授",
+        "Associate Professor Founder A"
+      ],
+      "provenance": "Project M Technology BP.pdf Page 9 & 某高校物理系公开教职档案"
+    },
+    {
+      "id": "GR-AI-TOPOGIVITY",
+      "canonical": "联合创始人B AI 代表作 Topogivity：基于元素化学组分预测拓扑特性的可解释机器学习规则（建立在解析能带拓扑理论之上）",
+      "forbidden_drift": [
+        "联合创始人B主攻 LLM 训练或通用多智能体系统工程"
+      ],
+      "provenance": "Project M Technology BP.pdf Page 9 & Topogivity 同行评审论文"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project M 商业 4P、单位经济模型与风险审计总览图谱 (4P &amp; Unit Economics MOC) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Synthesis MOC</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>Project M 商业 4P、单位经济模型与风险审计总览图谱 (4P &amp; Unit Economics MOC)</h1>
+  <p class="details-inline">来源：synthesis/project-m-4p-and-unit-economics-moc.md</p>
+  <div class="meta-box"><div><strong>title</strong>：Project M 商业 4P、单位经济模型与风险审计总览图谱 (4P &amp; Unit Economics MOC)</div><div><strong>confidence</strong>：[inferred]</div><div><strong>layer</strong>：synthesis</div><div><strong>category</strong>：synthesis</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：project-m-4p-and-unit-economics-moc</div><div><strong>sources (3)</strong>：3 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#project-m-4p">Project M 商业 4P、单位经济模型与风险审计总览图谱</a><ul>
+<li><a href="#_1">核心命题与定义</a><ul>
+<li><a href="#_2">跨卡片因果拓扑与核心经济指标总表</a></li>
+</ul>
+</li>
+<li><a href="#_3">证据与溯源</a></li>
+<li><a href="#_4">铁人反方辩护与失效边界</a></li>
+<li><a href="#_5">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_1">核心命题与定义</h2>
+<p>本综合知识图谱（Map of Content, MOC）将Project M的物理研发漏斗、4P 营销组合、[金额已脱敏]早期阶段资本预算与炉台物理吞吐率耦合为一套可复现验算的 <em>硬科技单位经济与风险审计模型</em>。其核心综合判断是：Project M 用“学术单晶直销 + 模块化单晶炉阵列”极其聪明地解决了硬科技初创企业头两年的现金流造血与冷启动获客难题（温网 LTV/CAC 高达 36 倍以上），但公司能否从一家年营收封顶 [金额已脱敏]的“精品科研晶体工坊”跃迁为百亿级 AI 材料平台，完全取决于 <em>[金额已脱敏]紧约束资本开支下的混合排产吞吐效率</em> 以及 <em>高信噪比负样本数据壁垒能否在 2028 年受限期届满前转化为工业级配方定价权</em>。</p>
+<h3 id="_2">跨卡片因果拓扑与核心经济指标总表</h3>
+<pre><code>[crystal-conversion-death-funnel] (&gt;[金额已脱敏]虚拟结构 → &lt;0.001%工业转化瓶颈)
+        │
+        ├── 商业切入 ──▶ [project-m-4p-marketing-mix] (若干课题组 × [金额已脱敏]/年 = [金额已脱敏]首期收入)
+        │                       │
+        │                       ▼
+        │               [academic-flywheel-lowers-stage1-cac-but-caps-tam]
+        │               (顶刊署名使温网CAC仅~[金额已脱敏], 但全球B2R科研单晶天花板约[金额已脱敏]/年)
+        │
+        └── 壁垒沉淀 ──▶ [negative-synthesis-data-is-true-defensible-moat]
+                        (内部截留未成相/杂相/温区失配数据, 支撑跨越三级火箭裂谷)
+                                │
+                                ▼
+                        [three-stage-rocket-commercialization]
+                        ([金额已脱敏]早期阶段: [金额已脱敏]实验室+[金额已脱敏]团队 → Project M Fab → MatterSense)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>核心经营与财务指标</th>
+<th>取值或测算区间</th>
+<th>单位口径</th>
+<th>证据性质与关键假设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期阶段融资规模（P0 纠偏后基线）</td>
+<td>[已脱敏]</td>
+<td>万元人民币</td>
+<td><code>[documented]</code> BP 法定基线（修正 V3 误写之 [金额已脱敏]）</td>
+</tr>
+<tr>
+<td>无人实验室设备资本开支（[已脱敏]）</td>
+<td>[已脱敏]</td>
+<td>万元人民币</td>
+<td><code>[documented]</code> 单晶炉阵列、机械臂、自动配料与 XRD/输运表征</td>
+</tr>
+<tr>
+<td>核心团队与市场拓展预算（[已脱敏]）</td>
+<td>[已脱敏]</td>
+<td>万元人民币</td>
+<td><code>[documented]</code> 研发工程团队薪酬、市场拓展与某研究机构数据许可</td>
+</tr>
+<tr>
+<td>第一级目标客户与客单价（ACV）</td>
+<td>约若干组 × [已脱敏]</td>
+<td>万元人民币/组/年</td>
+<td><code>[documented]</code> 首期目标年采购现金流 [金额已脱敏]</td>
+</tr>
+<tr>
+<td>科研单晶业务稳态毛利率</td>
+<td>[已脱敏]（中值 [已脱敏]）</td>
+<td>百分比</td>
+<td><code>[inferred]</code> 扣除 5N–7N 原料、石英管封接、炉电及表征损耗</td>
+</tr>
+<tr>
+<td>学术温网获客成本（CAC）与回收期</td>
+<td>约 [金额已脱敏]/ 回收期 1.14</td>
+<td>万元 / 月</td>
+<td><code>[inferred]</code> 依托某研究机构与某高校学术共同体及顶刊论文致谢</td>
+</tr>
+<tr>
+<td>客户生命周期毛利总值（LTV）</td>
+<td>[已脱敏]（对应 LTV/CAC 36.8x）</td>
+<td>万元人民币/组</td>
+<td><code>[inferred]</code> 按 3.5 年自然科学基金周期与 [已脱敏] 毛利率折算</td>
+</tr>
+<tr>
+<td>单通道单晶炉年有效运行批次</td>
+<td>36.5</td>
+<td>批次/通道/年</td>
+<td><code>[inferred]</code> 按 [已脱敏] 年稼动率（292 炉天）与平均 8 天/炉生长周期</td>
+</tr>
+<tr>
+<td>[已脱敏] 批次 MVP 年吞吐混合配比</td>
+<td>约 [已脱敏] 粉体 + [已脱敏] 单晶</td>
+<td>批次/年</td>
+<td><code>[inferred]</code> 纯慢速单晶需 137 通道，故必由快筛粉体与高纯单晶混排</td>
+</tr>
+<tr>
+<td>早期阶段综合现金跑道（Runway）</td>
+<td>18–24</td>
+<td>月</td>
+<td><code>[inferred]</code> 需叠加首期单晶毛利回血与分期设备采购控制净烧钱率</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">证据与溯源</h2>
+<ol>
+<li><em>实体层事实锚点</em>：本图谱聚合了 <a href="project-m-4p-marketing-mix.html">project-m-4p-marketing-mix</a> 中的若干个课题组定价模型、<a href="crystal-conversion-death-funnel.html">crystal-conversion-death-funnel</a> 中的四阶转化率断层（[金额已脱敏]→ [金额已脱敏]→ [已脱敏] → 数十种），以及 <a href="three-stage-rocket-commercialization.html">three-stage-rocket-commercialization</a> 中经三方审计锁定之 [金额已脱敏]融资拆分与 [已脱敏]（内部 [已脱敏] + [已脱敏] 投后[股权事项已脱敏]）股权架构 <code>[documented]</code> <code>[来源: 2级-raw/documents/[已脱敏原始凭证]]</code>。</li>
+<li><em>物理实验约束锚点</em>：单晶生长周期与表征瓶颈关联至 <a href="branch-founder-a-experiment.html">branch-founder-a-experiment</a> 所代表的助熔剂法（Flux）、化学气相输运法（CVT）与布里奇曼法（Bridgman）真实热力学缓慢降温动力学；设备单价区间交叉验证自国际主流光学浮区炉（[金额已脱敏]人民币）、布里奇曼生长炉（[金额已脱敏]人民币）及落地式高通量粉末 XRD 衍射仪（[金额已脱敏]人民币）公开市场行情 <code>[来源: 3级-Quantum Design / MTI / Rigaku 设备市场报价, 仅供参考]</code>。</li>
+<li><em>结论层收敛指向</em>：上述单位经济核算直接导出两条核心推论——其一见 <a href="academic-flywheel-lowers-stage1-cac-but-caps-tam.html">academic-flywheel-lowers-stage1-cac-but-caps-tam</a>，阐明为何极佳的早期 LTV/CAC 不能掩盖科研市场总容量天花板；其二见 <a href="negative-synthesis-data-is-true-defensible-moat.html">negative-synthesis-data-is-true-defensible-moat</a>，论证为何内部标准化负样本与排产软件管线是决定估值倍数的胜负手。</li>
+</ol>
+<h2 id="_4">铁人反方辩护与失效边界</h2>
+<p>针对本综合经济模型，资深硬科技投资人最犀利的反驳是：<em>早期把 [已脱敏] 毛利率的科研单晶现金流与平台级 AI 研发混在同一个损益表里，容易诱发组织资源错配——为了完成千万级科研营收指标，最优秀的工程师和炉台被迫沦为定制代工产线，挤占了探索颠覆性新物相（如固态电解质与新型靶材）的试错炉时</em>。</p>
+<ul>
+<li><em>产能挤占悖论</em>：30–40 个单晶炉通道每年满负荷仅能产出约 1,100–1,460 炉单晶。若若干个高校课题组订单消耗掉其中 [已脱敏] 炉以上产能，留给内部 AI 自主探索未知高风险配方的单晶炉时将不足 30% <code>[inferred]</code>。</li>
+<li><em>边界化解条件</em>：唯有通过软件调度层（Project M Agent）把常规成熟 SKU（既有 20+ 种单晶）的配料、控温与常规 XRD 质检完全标准化并交由初级实验员值守，把博士级科学家与探索炉台解放出来专注新物相攻关，才能避免沦为传统材料代工厂。</li>
+</ul>
+<h2 id="_5">面试与决策挂钩</h2>
+<p>本图谱为候选人提供了一套跨职能对话的“商业-工程翻译器”：</p>
+<ul>
+<li>对商务与运营（运营负责人F）：用 <em>炉台天稼动率（Furnace-Day Utilization）</em> 和 <em>单批次合格交付率</em> 解释工程工具如何直接保护 [金额已脱敏]首期营收的毛利率与交付准时率。</li>
+<li>对 AI 与硬件负责人（工程负责人D、团队成员E）：用 <em>[已脱敏] 批次混排吞吐约束</em> 和 <em>[金额已脱敏]设备预算紧平衡</em> 论证为何异构设备状态机监控、异常中断自动告警及零代码实验员交互界面是首年 M6 与 M9–12 里程碑最急迫的基础设施补位。</li>
+</ul></article>
+</main>
+</body>
+</html>

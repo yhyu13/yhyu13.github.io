@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>创始人A实验分支：探索性单晶生长、磁性拓扑量子输运与微纳器件验证 (Founder A Experimental Branch) · Project M Review</title>
+<style>
+:root { --paper:#f7f5f0; --card:#ffffff; --ink:#1d2430; --muted:#5c6673; --line:#e3dfd5; --accent:#9a3b26; --accent-soft:#f6ebe7; --chip:#eeeae1; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top:0; z-index: 10; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--ink); font-size:12px; margin-right:6px; }
+.badge.warn { background:var(--accent-soft); color:var(--accent); }
+.wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 64px; }
+.reading { max-width: 860px; }
+h1 { font-size: 30px; line-height:1.3; margin: 0 0 12px; letter-spacing:-0.01em; }
+h2 { font-size: 22px; margin: 34px 0 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p, li { font-size: 15.5px; }
+pre { background:#1e2530; color:#f1f3f5; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.55; max-width:100%; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius:4px; word-break: break-word; }
+pre code { background: transparent; padding:0; color: inherit; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse: collapse; margin: 14px 0; background: var(--card); font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align:left; vertical-align: top; }
+th { background: #f1eee7; }
+img, svg { max-width:100%; height:auto; }
+blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: #3a2a26; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition: border-color .15s; display:block; color:var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration:none; }
+.card h3 { margin:0 0 6px; font-size:16.5px; color:var(--ink); }
+.card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+.card .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; align-items:center; }
+.hero img { border:1px solid var(--line); border-radius:8px; display:block; width:100%; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:10px; margin-right:8px; }
+.btn:hover { text-decoration:none; filter:brightness(0.94); }
+.btn.secondary { background:var(--chip); color:var(--ink); }
+.meta-box { background:#f2efe8; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; margin: 14px 0 22px; }
+.meta-box div { margin: 3px 0; word-break: break-word; }
+details.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin: 12px 0 24px; }
+details.toc summary { cursor:pointer; font-weight:600; font-size:14px; }
+details.toc ul { margin: 8px 0 4px; padding-left: 20px; }
+details.toc li { font-size: 13.5px; margin: 2px 0; }
+.details-inline { font-size:13px; color:var(--muted); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding:16px; }
+  .wrap { padding: 20px 14px 48px; }
+  h1 { font-size: 24px; }
+  .topbar-inner { padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div><a href="../../index.html">← 返回 Review Desk</a> &nbsp;·&nbsp; <a href="../../deliverables/v1.0.0/workbench.html">打开交互工作台</a></div>
+    <div><span class="badge">Entity 卡</span><span class="badge warn">Review · noindex</span></div>
+  </div>
+</div>
+<main class="wrap reading">
+  <h1>创始人A实验分支：探索性单晶生长、磁性拓扑量子输运与微纳器件验证 (Founder A Experimental Branch)</h1>
+  <p class="details-inline">来源：entity/branch-founder-a-experiment.md</p>
+  <div class="meta-box"><div><strong>title</strong>：创始人A实验分支：探索性单晶生长、磁性拓扑量子输运与微纳器件验证 (Founder A Experimental Branch)</div><div><strong>confidence</strong>：[documented]</div><div><strong>layer</strong>：entity</div><div><strong>category</strong>：founder</div><div><strong>status</strong>：solid</div><div><strong>id</strong>：branch-founder-a-experiment</div><div><strong>sources (2)</strong>：2 条来源锚点（详见原文 sources 字段）</div></div>
+  <details class="toc"><summary>本文目录</summary><div class="toc">
+<ul>
+<li><a href="#_1">创始人A实验分支：探索性单晶生长、磁性拓扑量子输运与微纳器件验证</a><ul>
+<li><a href="#_2">核心命题与定义</a></li>
+<li><a href="#_3">证据与溯源</a></li>
+<li><a href="#_4">铁人反方辩护与失效边界</a></li>
+<li><a href="#_5">面试与决策挂钩</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+  <article><h2 id="_2">核心命题与定义</h2>
+<p>创始人A（Founder A）是Project M的创始人、科研团队带头人及“物理世界总负责人”，在三位科学家联合创始人 [已脱敏] 初始股权池（[已脱敏]）中居于首位核心发起人位置。他在团队知识树中承载的是<strong>物理主干第 4 阶（实验合成、晶体生长、极端物性表征与微纳器件验证）</strong>，核心使命是把数字世界筛出的晶体结构真正从高温熔体或气相中长成高纯单晶，并将合成过程中的成功与失败实验边界转化为 AI 可学习的物理真值（Ground Truth）。</p>
+<p><em>【面试一级红线纠偏：严禁误称“副教授”】</em>：
+根据商业计划书第 9 页一级原始记载（其 2023 年以来发表的 2 级同行评审论文通讯/署名单位亦为 某高校 Department of Physics；外部某高校官网公开教职页面属 3 级检索线索仅供参考，因仓内未离线归档官网快照故按官网快照未核实处理），创始人A现任某研究型大学（某高校）物理系<strong>助理教授（Assistant Professor）、博士生导师</strong>，主理量子材料与器件综合实验室（Integrated Laboratory for Quantum Materials and Devices），并于 2024 年获青年学者计划计划资助（RGC Early Career Scheme, ECS，BP 中译为“青年学者计划（2024）”）[来源: 1级-内部BP <code>raw/documents/[已脱敏原始凭证]</code> Page 9; 2级-DOI:10.1038/s41467-023-40767-z]。某高校助理教授即具备独立博导（PI）资格，切忌按内地习惯想当然在面试中称呼“雷副教授”，标准得体称呼应为<em>“创始人A”</em>或<em>“创始人A”</em>。</p>
+<h2 id="_3">证据与溯源</h2>
+<ul>
+<li><em>学术履历统一时间线证据</em>：创始人A博士毕业于美国海外高校（海外高校 University，2017 年）材料科学与工程系（注：与硬件工程负责人团队成员E系同校同系校友）；2017–2020 年在海外高校（海外高校 University）化学系从事博士后研究（合作导师为拓扑材料化学权威 Leslie M. 海外课题组 教授，其 2020 年《Science Advances》$\text{GdTe}_3$ 代表作第一单位即为海外高校化学系）；2020 年后转赴莱斯大学（海外高校 University）物理与天文学系任研究科学家（Research Scientist，合作导师为强关联磁性单晶专家 Emilia Morosan 教授，其 2023 年《Nature Communications》$\text{EuGa}_4$ 论文共同署名莱斯大学与某高校），随后全职任教于某研究型大学物理系任助理教授（各段具体月份交接点仓内未核实）[来源: 1级-内部BP Page 9; 1级-访谈纪要 Section 5; 2级-DOI:10.1126/sciadv.aay6407; 2级-DOI:10.1038/s41467-023-40767-z]。</li>
+<li><em>四大代表性学术叶片（同行评审 2 级证据）</em>：
+  1. <em>二维范德瓦尔斯反铁磁高迁移率单晶（$\text{GdTe}_3$）</em>：以第一作者在《Science Advances》发表 <em>High mobility in a van der Waals layered antiferromagnetic metal</em>（2020），在层状反铁磁碲化物单晶 $\text{GdTe}_3$ 中实现超 60,000 $\text{cm}^2\text{V}^{-1}\text{s}^{-1}$ 量级的低温超高载流子迁移率与超薄机械剥离能力，打通二维磁性自旋电子学材料瓶颈 [来源: 2级-DOI:10.1126/sciadv.aay6407]。
+  2. <em>方形晶格（Square-Net）与磁性外尔半金属输运</em>：系统梳理方形晶格拓扑半金属家族（<em>Annual Review of Materials Research</em> 2021）[来源: 2级-DOI:10.1146/annurev-matsci-070218-010114]，并在磁性方形晶格单晶 $\text{EuGa}_4$ 中揭示外尔节线环态、朗道量子化与巨磁阻效应（<em>Nature Communications</em> 2023）[来源: 2级-DOI:10.1038/s41467-023-40767-z]。
+  3. <em>电荷密度波（CDW）能带工程</em>：通过电荷密度波有序态对狄拉克半金属实施能带重构与输运调控（<em>Advanced Materials</em> 2021）[来源: 2级-DOI:10.1002/adma.202101591]。
+  4. <em>微纳器件加工与约瑟夫森结量子验证</em>：不止步于长出块体单晶，进一步通过微纳光刻与异质结制备，在 $\text{Al–MoTe}_2\text{–Al}$ 约瑟夫森结中观测狄拉克费米子多重安德列夫反射相位调控（<em>PNAS</em> 2022）[来源: 2级-DOI:10.1073/pnas.2203178119]。</li>
+<li><em>商业与实验室底座证据</em>：访谈纪要披露，创始人A某高校课题组过去约 3 年已成功优化 20 余种高端量子与功能单晶（覆盖稀土碲化物、磁性半金属等，且与 BP 第 11 页 7N 级 $\text{Bi}_2\text{Te}_3$ 及相关碲化物高纯单晶管线一脉相承），构成公司第一级火箭面向约若干个国内外高校课题组销售科研单晶（预计年采购规模 [金额已脱敏]至 [金额已脱敏]）的现货与工艺基座 [来源: 1级-访谈纪要 <code>raw/documents/[已脱敏原始凭证]</code> Section 3]。</li>
+</ul>
+<h2 id="_4">铁人反方辩护与失效边界</h2>
+<ul>
+<li><em>最强反方辩护（Steelman）</em>：第一，顶尖单晶生长在学术界长期被称为“炼丹手艺（Black Art）”——石英安瓿真空封管气压、助熔剂配比微小偏移、炉膛局部自然对流温场差异（哪怕 $\pm 2\ ^\circ\text{C}$）都可能导致目标相变为副相或孪晶；第二，即便在 BP 第 11 页主推的“7N 级 $\text{Bi}_2\text{Te}_3$ 及相关碲化物高纯单晶管线”中，<em>7N 原料纯度仅能消除外源杂质，却无法自动消除本征点缺陷（如 $\text{Bi}<em>{\text{Te}}$ 反位缺陷与 Te 空位 $V</em>{\text{Te}}$）、非化学计量比偏移（off-stoichiometry）及生长方法/温场过冷动力学引发的高浓度体态载流子</em>；第三，[金额已脱敏]早期阶段中拨付实验室建设的 [已脱敏]（[金额已脱敏]）资金，在覆盖多温区炉台阵列、手套箱机械臂与自动 XRD 表征设备后，很难在首年实现全工序零人工干预。</li>
+<li><em>边界回应与失效条件</em>：创始人A在访谈中并未盲目鼓吹“一步到位全通用黑灯工厂”，而是务实提出：第一，前期 MVP 规划年产约 [已脱敏] 个实验样本，按材料类别与合成方法拆分小样本子模型，重点围绕同类炉台工艺的温度梯度迭代；第二，商业扩产放弃重资产粉体吨级线，选择可通过复制单晶炉台阵列线性扩产的高纯单晶路线；第三，高频采集失败样本、杂相与条件不适配数据来划定工艺窗口边界 [来源: 1级-访谈纪要 Section 2, 3]。其真正的工程风险边界在于：<strong>半自动过渡期内，人工湿法操作（配料、封管、离心甩滤、解理贴电极）如果缺乏低摩擦的结构化采集与防呆校验，负样本就会因人为漏记而丧失信噪比</strong>。</li>
+</ul>
+<h2 id="_5">面试与决策挂钩</h2>
+<ul>
+<li><em>与创始人A对话的核心切入点</em>：创始人A最痛的日常不是“不知道算什么能带”，而是<strong>“博士生/技术员执行 [已脱敏] 炉次并行合成时，如何保证配方指令不下错、炉温异常可追溯、长坏的杂相批次不用写长篇周报就能在 30 秒内完成归因入库”</strong>。</li>
+<li><em>精准共鸣案例投射</em>：应将 UE4 引擎打包管线中“面向非编程策划/QA 的低心智负担交互卡片 + 确定性环境白名单校验 + 179 次构建日志瓶颈归因”直接映射为湿法实验室的<strong>“实验员友好型半自动人机闭环（Human-in-the-Loop Wet-Lab Harness）”</strong>，强调在机械臂尚未 100% 接管封管与解理前，先用软件防呆与结构化回流锁住 [金额已脱敏]硬件投资的数据良率。</li>
+</ul>
+<blockquote>
+<p>免责声明：本卡片引用的外部学术论文与高校公开信息均已标注来源等级（2级为期刊 DOI，3级为官网信息且经2级论文交叉核验，仅供参考）。</p>
+</blockquote></article>
+</main>
+</body>
+</html>
