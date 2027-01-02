@@ -291,48 +291,57 @@
     }
 
     .book-card[data-book="identity"] {
-      --x: 10%;
+      --x: 9.2%;
       --y: 42%;
-      --w: min(19vw, 300px);
-      --r: -8deg;
-      --yaw: -7deg;
+      --w: min(15.4vw, 260px);
+      --r: -7deg;
+      --yaw: -6deg;
       z-index: 1;
     }
 
     .book-card[data-book="craft"] {
-      --x: 30%;
-      --y: 32%;
-      --w: min(21vw, 330px);
+      --x: 25.6%;
+      --y: 33%;
+      --w: min(17vw, 286px);
       --r: .8deg;
       --yaw: -3deg;
       z-index: 3;
     }
 
     .book-card[data-book="archive"] {
-      --x: 50%;
+      --x: 42%;
       --y: 44%;
-      --w: min(19vw, 300px);
-      --r: 8deg;
-      --yaw: 7deg;
+      --w: min(15.6vw, 262px);
+      --r: 6.5deg;
+      --yaw: 5deg;
       z-index: 2;
     }
 
     .book-card[data-book="decks"] {
-      --x: 70%;
+      --x: 58.2%;
       --y: 34%;
-      --w: min(19vw, 300px);
-      --r: -5deg;
-      --yaw: 4deg;
+      --w: min(15.6vw, 262px);
+      --r: -4.5deg;
+      --yaw: 3deg;
       z-index: 2;
     }
 
     .book-card[data-book="courses"] {
-      --x: 90%;
-      --y: 40%;
-      --w: min(19vw, 300px);
-      --r: 6deg;
-      --yaw: 5deg;
+      --x: 74.5%;
+      --y: 42%;
+      --w: min(15.6vw, 262px);
+      --r: 5deg;
+      --yaw: 4deg;
       z-index: 2;
+    }
+
+    .book-card[data-book="papers"] {
+      --x: 90.8%;
+      --y: 35%;
+      --w: min(15.8vw, 266px);
+      --r: -3.5deg;
+      --yaw: -4deg;
+      z-index: 3;
     }
 
     .book-card:hover,
@@ -591,6 +600,10 @@
 
     .book-card[data-book="archive"] .cover-copy {
       --cover-ink: #293024;
+    }
+
+    .book-card[data-book="papers"] .cover-copy {
+      --cover-ink: #2a151b;
     }
 
     .open-badge {
@@ -1220,43 +1233,51 @@
       }
 
       .book-card[data-book="identity"] {
-        --x: 9.8%;
+        --x: 9.2%;
         --y: 41%;
-        --w: min(16.5vw, 272px);
-        --r: -6deg;
-        --yaw: -5deg;
+        --w: min(14vw, 232px);
+        --r: -5.5deg;
+        --yaw: -4.5deg;
       }
 
       .book-card[data-book="craft"] {
-        --x: 29%;
+        --x: 25.5%;
         --y: 33%;
-        --w: min(19vw, 300px);
+        --w: min(15.6vw, 256px);
         --r: .6deg;
         --yaw: -2deg;
       }
 
       .book-card[data-book="archive"] {
-        --x: 50%;
+        --x: 41.8%;
         --y: 43%;
-        --w: min(17vw, 272px);
-        --r: 6deg;
-        --yaw: 5deg;
+        --w: min(14.4vw, 238px);
+        --r: 5.5deg;
+        --yaw: 4deg;
       }
 
       .book-card[data-book="decks"] {
-        --x: 71%;
+        --x: 58.2%;
         --y: 35%;
-        --w: min(19vw, 272px);
-        --r: -4deg;
+        --w: min(14.6vw, 240px);
+        --r: -3.5deg;
         --yaw: 3deg;
       }
 
       .book-card[data-book="courses"] {
-        --x: 90.2%;
-        --y: 40%;
-        --w: min(16.5vw, 272px);
-        --r: 5deg;
-        --yaw: 4deg;
+        --x: 74.5%;
+        --y: 42%;
+        --w: min(14.4vw, 238px);
+        --r: 4.5deg;
+        --yaw: 3.5deg;
+      }
+
+      .book-card[data-book="papers"] {
+        --x: 90.8%;
+        --y: 36%;
+        --w: min(14.4vw, 238px);
+        --r: -3deg;
+        --yaw: -3.5deg;
       }
 
       .detail-panel {
@@ -1378,6 +1399,14 @@
         --w: 16vw;
         --r: 4deg;
         --yaw: 3deg;
+      }
+
+      .book-card[data-book="papers"] {
+        --x: 92%;
+        --y: 38%;
+        --w: 16vw;
+        --r: -2.5deg;
+        --yaw: -2deg;
       }
 
       /* Mobile shelf: a native horizontal rail with snap points. The covers
@@ -1600,6 +1629,12 @@
         --r: 3deg;
       }
 
+      .book-card[data-book="papers"] {
+        --y: 31%;
+        --w: 12vw;
+        --r: -2deg;
+      }
+
       [data-mode="detail"] .book-card.selected {
         top: 86px;
         width: min(18vw, 100px);
@@ -1608,7 +1643,8 @@
       [data-mode="detail"] .detail-panel,
       [data-mode="detail"] .deck-shelf,
       [data-mode="detail"] .course-shelf,
-      [data-mode="detail"] .craft-shelf {
+      [data-mode="detail"] .craft-shelf,
+      [data-mode="detail"] .paper-shelf {
         margin-top: 250px;
       }
     }
@@ -1667,6 +1703,14 @@
         --w: 22vw;
         --r: 4deg;
         --yaw: 3deg;
+      }
+
+      .book-card[data-book="papers"] {
+        --x: 94%;
+        --y: 42%;
+        --w: 22vw;
+        --r: -2.5deg;
+        --yaw: -2deg;
       }
 
       [data-mode="detail"] .book-card.selected {

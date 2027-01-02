@@ -1,4 +1,4 @@
-export type ManualId = "identity" | "craft" | "archive" | "decks" | "courses";
+export type ManualId = "identity" | "craft" | "archive" | "decks" | "courses" | "papers";
 
 export type ManualStep = {
   title: string;
@@ -248,6 +248,35 @@ export const MANUALS: Manual[] = [
     review:
       "课程材料版权归各课程的原作者所有：CS2680 归 Harvard SEAS 与授课教师，人脉课归 University of Michigan 与 Coursera。这里是个人学习的整理，不是原站的分发。",
     actions: [{ label: "Browse courses", href: "/courses" }],
+  },
+  {
+    id: "papers",
+    kicker: "Field Manual · VI",
+    coverTitle: "Papers",
+    subtitle: "Research · Preprints",
+    footer: "Monographs · Code · PDF",
+    coverColor: "#633f48",
+    coverInk: "#2a151b",
+    year: "2017–2027",
+    description:
+      "Reproducible research monographs and working papers. Every study ships with a plain-English manuscript PDF, a visual & numerical supplement, an isolated Docker container, and a bilingual field glossary.",
+    stepsLabel: "How to read this volume",
+    steps: [
+      {
+        title: "Open a monograph room",
+        body: "Read the plain-English abstract, flip through the embedded manuscript or supplement PDF on the desk, and inspect high-resolution empirical plates.",
+      },
+      {
+        title: "Reproduce from one container",
+        body: "Every figure and metric comes with its public GitHub repository, Linux Docker command, and cross-CPU floating-point verification.",
+      },
+    ],
+    excerptLabel: "Standard",
+    excerpt: "Paper + Supplement + Docker + Plain-English Glossary",
+    reviewLabel: "Before you leave",
+    review:
+      "A claim on this shelf must point to the exact script, seed count, and exit code that produced its figure.",
+    actions: [{ label: "Enter Paper Room", href: "/papers" }],
   },
 ];
 

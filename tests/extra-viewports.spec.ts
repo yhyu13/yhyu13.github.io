@@ -18,9 +18,9 @@ const VIEWPORTS: ViewportSpec[] = [
   { name: "phone-landscape-812x375", width: 812, height: 375, hasTouch: true },
 ];
 
-const ROUTES = ["/", "/craft", "/archive", "/decks", "/courses"] as const;
+const ROUTES = ["/", "/craft", "/archive", "/decks", "/courses", "/papers"] as const;
 
-const BOOKS = ["identity", "craft", "archive", "decks", "courses"] as const;
+const BOOKS = ["identity", "craft", "archive", "decks", "courses", "papers"] as const;
 
 const PANEL_MARKER: Record<string, string> = {
   "/": ".gallery",
@@ -28,6 +28,7 @@ const PANEL_MARKER: Record<string, string> = {
   "/archive": ".detail-panel",
   "/decks": ".deck-shelf",
   "/courses": ".course-shelf",
+  "/papers": ".paper-shelf",
 };
 
 async function settle(page: Page, route: string) {
@@ -66,7 +67,7 @@ for (const viewport of VIEWPORTS) {
         await expect(page.locator(".brand")).toBeVisible();
 
         if (route === "/") {
-          await expect(page.locator(".book-card")).toHaveCount(5);
+          await expect(page.locator(".book-card")).toHaveCount(6);
           for (const book of BOOKS) {
             await expect(page.locator(`.book-card[data-book="${book}"]`)).toBeVisible();
           }

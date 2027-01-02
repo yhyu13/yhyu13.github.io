@@ -11,6 +11,9 @@ const DeckShelf = lazy(() =>
 const CourseShelf = lazy(() =>
   import("../components/CourseShelf").then((m) => ({ default: m.CourseShelf })),
 );
+const PaperShelf = lazy(() =>
+  import("../components/PaperShelf").then((m) => ({ default: m.PaperShelf })),
+);
 const CraftPanel = lazy(() =>
   import("../components/CraftPanel").then((m) => ({ default: m.CraftPanel })),
 );
@@ -383,6 +386,10 @@ export function Library({ openId }: LibraryProps) {
         <Suspense fallback={null}>
           <CourseShelf />
         </Suspense>
+      ) : openId === "papers" ? (
+        <Suspense fallback={null}>
+          <PaperShelf />
+        </Suspense>
       ) : openId === "craft" && selected ? (
         <Suspense fallback={null}>
           <CraftPanel manual={selected} />
@@ -455,7 +462,7 @@ export function Library({ openId }: LibraryProps) {
             open
             onClose={() => setShareOpen(false)}
             fallbackTitle="Hang Yu · Field Manuals"
-            fallbackDescription="五本书、七十二份讲义、三门课、九个作品与八篇长文——一处索引可搜。"
+            fallbackDescription="六本书、研究论文室、七十二份讲义、三门课、九个作品与十一篇长文——一处索引可搜。"
           />
         </Suspense>
       ) : null}

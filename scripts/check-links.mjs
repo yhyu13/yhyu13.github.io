@@ -23,8 +23,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(root, "public");
 const DATA = join(root, "src", "data");
 
-const SPA_ROUTES = ["/", "/identity", "/craft", "/archive", "/decks", "/courses", "/browse", "/weekly"];
-// /courses/<slug> is covered by the "/courses" prefix.
+const SPA_ROUTES = ["/", "/identity", "/craft", "/archive", "/decks", "/courses", "/papers", "/browse", "/weekly"];
+// /courses/<slug> and /papers/<slug> are covered by their prefixes.
 
 const EXTERNAL = /^(https?:|mailto:|data:|\/\/)/;
 
@@ -91,7 +91,7 @@ for (const file of walk(DATA, [".ts", ".tsx"])) {
   const literals = code.matchAll(/["'](\/[A-Za-z0-9\-._/]+)["']/g);
   for (const [, ref] of literals) {
     if (EXTERNAL.test(ref) || ref.startsWith("#")) continue;
-    if (/\.(png|css|js|mjs|ts|tsx)$/.test(ref) && !ref.startsWith("/courses") && !ref.startsWith("/uploads") && !ref.startsWith("/decks") && !ref.startsWith("/archive"))
+    if (/\.(png|css|js|mjs|ts|tsx)$/.test(ref) && !ref.startsWith("/courses") && !ref.startsWith("/papers") && !ref.startsWith("/uploads") && !ref.startsWith("/decks") && !ref.startsWith("/archive"))
       continue; // source-internal paths, not site URLs
     if (isRoute(ref)) continue;
     const r = resolveRef(file, ref);

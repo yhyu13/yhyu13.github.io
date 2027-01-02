@@ -3,6 +3,7 @@ import { COURSES } from "./courses";
 import { CRAFT_WORKS } from "./craft";
 import { DECKS } from "./decks";
 import { MANUALS } from "./manuals";
+import { PAPERS } from "./papers";
 
 /**
  * One inventory of everything the site can be linked to, with the text that
@@ -24,7 +25,7 @@ export type ShareEntry = {
   /** Absolute image URL for og:image; empty falls back to the site card. */
   image?: string;
   /** Grouping used in the index and in error messages. */
-  kind: "deck" | "course" | "work" | "note" | "volume" | "index" | "weekly";
+  kind: "paper" | "deck" | "course" | "work" | "note" | "volume" | "index" | "weekly";
 };
 
 export const SITE = "https://yhyu13.github.io";
@@ -37,6 +38,14 @@ const blurb = (value: string, max = 150) => {
   const stop = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf("，"), cut.lastIndexOf(". "), cut.lastIndexOf(";"));
   return `${(stop > max * 0.6 ? cut.slice(0, stop + 1) : cut).trim()}…`;
 };
+
+const paperEntries: ShareEntry[] = PAPERS.map((paper) => ({
+  path: `/papers/${paper.slug}`,
+  title: `${paper.title} ${paper.subtitle}`,
+  description: blurb(paper.blurb),
+  image: `${SITE}/og/paper-${paper.slug}.jpg`,
+  kind: "paper",
+}));
 
 const deckEntries: ShareEntry[] = DECKS.map((deck) => ({
   path: `/decks/${deck.slug}`,
@@ -76,6 +85,7 @@ const volumeDescriptions: Record<string, string> = {
   archive: "2017 年的两份复现笔记，与 2026 年的九篇研究长文。",
   decks: "72 份视频讲义：每份都能翻页读、下载 PDF。",
   courses: "三门课的完整学习包：讲义、讲解视频、逐字转写。",
+  papers: "可复现研究论文室：平实英文正文 PDF、3DGS 视觉与浮点复现附录、Docker 仓库与中英大白话名词表。",
 };
 
 const manualEntries: ShareEntry[] = MANUALS.map((manual) => ({
@@ -90,7 +100,7 @@ export const SHARE_ENTRIES: ShareEntry[] = [
   {
     path: "/browse",
     title: "Everything on this site",
-    description: `一处索引：${DECKS.length} 个 deck、${COURSES.length} 门课、${CRAFT_WORKS.length} 个作品、${ARCHIVE_POSTS.length} 篇长文，可搜索。`,
+    description: `一处索引：${PAPERS.length} 篇论文、${DECKS.length} 个 deck、${COURSES.length} 门课、${CRAFT_WORKS.length} 个作品、${ARCHIVE_POSTS.length} 篇长文，可搜索。`,
     image: `${SITE}/og/index.jpg`,
     kind: "index",
   },
@@ -102,6 +112,7 @@ export const SHARE_ENTRIES: ShareEntry[] = [
     kind: "weekly",
   },
   ...manualEntries,
+  ...paperEntries,
   ...deckEntries,
   ...courseEntries,
   ...workEntries,
