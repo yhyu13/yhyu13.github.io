@@ -240,6 +240,11 @@
   text-transform: uppercase;
 }
 
+.browse-kind-paper {
+  border-color: rgba(196, 132, 146, 0.65);
+  color: #e2b2bc;
+}
+
 .browse-kind-deck {
   border-color: rgba(97, 124, 132, 0.6);
   color: #9fb6bd;

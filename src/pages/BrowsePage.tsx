@@ -4,8 +4,9 @@ import { ARCHIVE_POSTS } from "../data/archivePosts";
 import { COURSES } from "../data/courses";
 import { CRAFT_WORKS } from "../data/craft";
 import { DECKS } from "../data/decks";
+import { PAPERS } from "../data/papers";
 
-type Kind = "deck" | "course" | "work" | "note";
+type Kind = "paper" | "deck" | "course" | "work" | "note";
 
 type Entry = {
   key: string;
@@ -28,6 +29,7 @@ const slugWords = (value: string) =>
     .toLowerCase();
 
 const KIND_LABEL: Record<Kind, string> = {
+  paper: "Paper",
   deck: "Deck",
   course: "Course",
   work: "Work",
@@ -35,6 +37,7 @@ const KIND_LABEL: Record<Kind, string> = {
 };
 
 const KIND_PLURAL: Record<Kind, string> = {
+  paper: "papers",
   deck: "decks",
   course: "courses",
   work: "works",
@@ -43,6 +46,27 @@ const KIND_PLURAL: Record<Kind, string> = {
 
 /** Every published thing on the site, flattened into one list. */
 const ENTRIES: Entry[] = [
+  ...PAPERS.map((paper) => ({
+    key: `paper:${paper.slug}`,
+    kind: "paper" as const,
+    title: `${paper.title} ${paper.subtitle}`,
+    meta: [paper.callNumber, paper.year, paper.authors].filter(Boolean).join(" · "),
+    description: paper.blurb,
+    href: `/papers/${paper.slug}`,
+    haystack: [
+      paper.title,
+      paper.subtitle,
+      paper.blurb,
+      paper.callNumber,
+      paper.year,
+      paper.affiliation,
+      ...paper.domains,
+      slugWords(paper.slug),
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase(),
+  })),
   ...DECKS.map((deck) => ({
     key: `deck:${deck.slug}`,
     kind: "deck" as const,
@@ -104,6 +128,7 @@ const ENTRIES: Entry[] = [
 
 const TOTAL = ENTRIES.length;
 const COUNT: Record<Kind, number> = {
+  paper: ENTRIES.filter((e) => e.kind === "paper").length,
   deck: ENTRIES.filter((e) => e.kind === "deck").length,
   course: ENTRIES.filter((e) => e.kind === "course").length,
   work: ENTRIES.filter((e) => e.kind === "work").length,
@@ -111,7 +136,7 @@ const COUNT: Record<Kind, number> = {
 };
 
 type Filter = "all" | Kind;
-const FILTERS: Filter[] = ["all", "deck", "course", "work", "note"];
+const FILTERS: Filter[] = ["all", "paper", "deck", "course", "work", "note"];
 
 function score(entry: Entry, needle: string) {
   if (!needle) return 0;
@@ -247,7 +272,7 @@ export function BrowsePage() {
         <p className="browse-kicker">Field Manual · Index</p>
         <h1 className="browse-title">Everything on this site</h1>
         <p className="browse-lede">
-          {TOTAL} 项：{COUNT.deck} 个 deck、{COUNT.course} 门课、{COUNT.work} 个作品、{COUNT.note} 篇长文。
+          {TOTAL} 项：{COUNT.paper} 篇论文、{COUNT.deck} 个 deck、{COUNT.course} 门课、{COUNT.work} 个作品、{COUNT.note} 篇长文。
           按标题、来源、分类、简介或路径搜。
         </p>
 
@@ -258,7 +283,7 @@ export function BrowsePage() {
               ref={inputRef}
               type="search"
               value={query}
-              placeholder="搜索 deck / 课程 / 作品 / 长文…"
+              placeholder="搜索论文 / deck / 课程 / 作品 / 长文…"
               aria-label="Search everything on this site"
               autoComplete="off"
               spellCheck={false}
@@ -320,7 +345,8 @@ export function BrowsePage() {
         )}
 
         <p className="browse-foot">
-          这不是搜索引擎：只索引本站已发布的 {TOTAL} 项。{COUNT.deck} 个 deck 的 PDF 都在{" "}
+          这不是搜索引擎：只索引本站已发布的 {TOTAL} 项。{COUNT.paper} 篇研究论文在{" "}
+          <Link to="/papers">Papers</Link>，{COUNT.deck} 个 deck 的 PDF 在{" "}
           <Link to="/decks">Video Slides</Link>，{COUNT.course} 门课的讲义在 <Link to="/courses">Courses</Link>，
           作品在 <Link to="/craft">Craft</Link>，长文在 <Link to="/archive">Archive</Link>。
         </p>

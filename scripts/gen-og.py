@@ -136,7 +136,17 @@ def main():
         kind = entry["kind"]
         title = entry["title"]
         desc = entry["description"]
-        if kind == "deck":
+        if kind == "paper":
+            slug = path.rsplit("/", 1)[-1]
+            out = os.path.join(OG, f"paper-{slug}.jpg")
+            pdf_dir = os.path.join(PUBLIC, "papers", slug, "files")
+            pdfs = [os.path.join(pdf_dir, fn) for fn in sorted(os.listdir(pdf_dir)) if fn.lower().endswith(".pdf")] if os.path.isdir(pdf_dir) else []
+            if pdfs:
+                from_pdf(pdfs[0], out, "RESEARCH MONOGRAPH · HANG YU", "")
+                made += 1
+                continue
+            card("RESEARCH MONOGRAPH", title, desc, out, title_size=54)
+        elif kind == "deck":
             slug = path.rsplit("/", 1)[-1]
             pdf = os.path.join(PUBLIC, "decks", f"{slug}.pdf")
             out = os.path.join(OG, f"deck-{slug}.jpg")
@@ -169,7 +179,7 @@ def main():
             vid = path.rsplit("/", 1)[-1] or "identity"
             card("FIELD MANUAL", title, desc, os.path.join(OG, f"volume-{vid}.jpg"))
         elif kind == "index":
-            card(f"INDEX · {sum(1 for e in entries if e.get('kind') in ('deck', 'course', 'work', 'note'))} ITEMS", title, desc, os.path.join(OG, "index.jpg"))
+            card(f"INDEX · {sum(1 for e in entries if e.get('kind') in ('paper', 'deck', 'course', 'work', 'note'))} ITEMS", title, desc, os.path.join(OG, "index.jpg"))
         made += 1
     print(f"og cards: {made} written to public/og")
 

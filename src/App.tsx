@@ -12,6 +12,10 @@ const CoursePage = lazy(() =>
   import("./pages/CoursePage").then((m) => ({ default: m.CoursePage })),
 );
 
+const PaperPage = lazy(() =>
+  import("./pages/PaperPage").then((m) => ({ default: m.PaperPage })),
+);
+
 // Archive posts are reading pages with a lot of JSX; they belong in their own
 // chunk so the shelf routes do not carry them.
 const ArticlePage = lazy(() =>
@@ -161,6 +165,15 @@ export default function App() {
         element={
           <Suspense fallback={null}>
             <CoursePage />
+          </Suspense>
+        }
+      />
+      <Route path="/papers" element={<Library openId="papers" />} />
+      <Route
+        path="/papers/:slug"
+        element={
+          <Suspense fallback={null}>
+            <PaperPage />
           </Suspense>
         }
       />

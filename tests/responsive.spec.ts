@@ -14,6 +14,7 @@ const ROUTES = [
   { path: "/archive", name: "archive-detail" },
   { path: "/decks", name: "decks-detail" },
   { path: "/courses", name: "courses-detail" },
+  { path: "/papers", name: "papers-detail" },
 ] as const;
 
 for (const viewport of VIEWPORTS) {

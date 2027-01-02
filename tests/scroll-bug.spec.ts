@@ -10,6 +10,7 @@ test.describe("mobile detail vertical scroll", () => {
     ["/archive", ".detail-scroll"],
     ["/courses", ".course-shelf"],
     ["/decks", ".deck-shelf"],
+    ["/papers", ".paper-shelf"],
   ] as const) {
     test(`${path} scrolls down and back to the top`, async ({ page }) => {
       await page.goto(`${BASE}${path}`);
